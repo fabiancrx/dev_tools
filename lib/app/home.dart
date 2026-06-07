@@ -103,8 +103,18 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
                 children: [
                   Icon(match.icon, size: 18),
                   const SizedBox(width: 8),
-                  Builder(
-                    builder: (ctx) => Text('Clipboard looks like ${match.name(ctx)}'),
+                  Expanded(
+                    child: Builder(
+                      builder: (ctx) {
+                        final excerpt = widget.clipboardRecognizer.matchedExcerpt;
+                        return Text(
+                          excerpt != null
+                              ? '${match.name(ctx)}: "$excerpt"'
+                              : 'Clipboard looks like ${match.name(ctx)}',
+                          overflow: TextOverflow.ellipsis,
+                        );
+                      },
+                    ),
                   ),
                 ],
               ),

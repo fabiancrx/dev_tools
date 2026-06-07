@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:file_picker/file_picker.dart';
@@ -34,9 +35,23 @@ class OutputTextField extends StatefulWidget {
 }
 
 class _OutputTextFieldState extends State<OutputTextField> {
-  bool _wrap = true;
+  bool get _wrap => AppSettings.instance.outputWrap;
 
   TextStyle get _style => widget.style ?? const TextStyle(fontFamily: 'monospace');
+
+  @override
+  void initState() {
+    super.initState();
+    AppSettings.instance.addListener(_onSettingsChanged);
+  }
+
+  void _onSettingsChanged() => setState(() {});
+
+  @override
+  void dispose() {
+    AppSettings.instance.removeListener(_onSettingsChanged);
+    super.dispose();
+  }
 
   Future<void> _copy() => pasteContentToClipboard(widget.controller.text);
 
@@ -65,7 +80,7 @@ class _OutputTextFieldState extends State<OutputTextField> {
             MenuSeparator(),
             MenuAction(
               title: _wrap ? 'Disable line wrap' : 'Enable line wrap',
-              callback: () => setState(() => _wrap = !_wrap),
+              callback: () => AppSettings.instance.setOutputWrap(!_wrap),
             ),
           ]),
           child: _wrap ? _wrappedField() : _scrollableField(),

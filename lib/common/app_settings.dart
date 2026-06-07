@@ -5,6 +5,7 @@ const _kAutoRun = 'auto_run';
 const _kCompactMode = 'compact_mode';
 const _kAccentVariant = 'accent_variant';
 const _kCodeEditorTheme = 'code_editor_theme';
+const _kOutputWrap = 'output_wrap';
 
 class AppSettings extends ChangeNotifier {
   AppSettings._();
@@ -24,12 +25,16 @@ class AppSettings extends ChangeNotifier {
   String? _codeEditorTheme;
   String? get codeEditorTheme => _codeEditorTheme;
 
+  bool _outputWrap = true;
+  bool get outputWrap => _outputWrap;
+
   static Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     instance._autoRun = prefs.getBool(_kAutoRun) ?? true;
     instance._compactMode = prefs.getBool(_kCompactMode) ?? false;
     instance._accentVariant = prefs.getString(_kAccentVariant);
     instance._codeEditorTheme = prefs.getString(_kCodeEditorTheme);
+    instance._outputWrap = prefs.getBool(_kOutputWrap) ?? true;
   }
 
   Future<void> setAutoRun(bool value) async {
@@ -58,6 +63,14 @@ class AppSettings extends ChangeNotifier {
     } else {
       await prefs.setString(_kAccentVariant, value);
     }
+  }
+
+  Future<void> setOutputWrap(bool value) async {
+    if (_outputWrap == value) return;
+    _outputWrap = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kOutputWrap, value);
   }
 
   Future<void> setCodeEditorTheme(String? value) async {

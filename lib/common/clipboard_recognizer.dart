@@ -11,6 +11,14 @@ class ClipboardRecognizer extends ChangeNotifier {
 
   ToolDescriptor? get match => _match;
 
+  /// The clipboard text that produced the current [match], truncated to 60 chars.
+  String? get matchedExcerpt {
+    final t = _lastChecked;
+    if (t == null || _match == null) return null;
+    final trimmed = t.trim().replaceAll(RegExp(r'\s+'), ' ');
+    return trimmed.length <= 60 ? trimmed : '${trimmed.substring(0, 57)}…';
+  }
+
   /// Returns the best-matching descriptor for [text], or null if none apply.
   /// Pure-function, used by both [check] and the quick-transform tray action.
   static ToolDescriptor? detectBest(String text) {

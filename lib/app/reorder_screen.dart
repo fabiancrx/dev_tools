@@ -34,8 +34,10 @@ class ReorderScreen extends StatelessWidget {
       ),
       body: ListView(
         children: [
+          _SectionHeader('Appearance'),
           _AppearanceSection(),
           const Divider(height: 1),
+          _SectionHeader('Tools'),
           ListTile(
             leading: const Icon(Icons.reorder),
             title: const Text('Customize tools'),
@@ -44,6 +46,7 @@ class ReorderScreen extends StatelessWidget {
             onTap: () => _showToolsDialog(context, notifier),
           ),
           const Divider(height: 1),
+          _SectionHeader('Behavior'),
           ListenableBuilder(
             listenable: AppSettings.instance,
             builder: (context, _) => SwitchListTile(
@@ -54,9 +57,21 @@ class ReorderScreen extends StatelessWidget {
               onChanged: AppSettings.instance.setAutoRun,
             ),
           ),
+          ListenableBuilder(
+            listenable: AppSettings.instance,
+            builder: (context, _) => SwitchListTile(
+              secondary: const Icon(Icons.wrap_text),
+              title: const Text('Wrap output'),
+              subtitle: const Text('Wrap long lines in output fields'),
+              value: AppSettings.instance.outputWrap,
+              onChanged: AppSettings.instance.setOutputWrap,
+            ),
+          ),
           const Divider(height: 1),
+          _SectionHeader('Keyboard'),
           const _ShortcutsSection(),
           const Divider(height: 1),
+          _SectionHeader('About'),
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: const Text('Licenses'),
@@ -333,6 +348,28 @@ class _ShortcutsSection extends StatelessWidget {
             ShortcutChip(label: shortcuts[i]),
           ],
         ],
+      ),
+    );
+  }
+}
+
+// ── Section header ────────────────────────────────────────────────────────────
+
+class _SectionHeader extends StatelessWidget {
+  final String title;
+  const _SectionHeader(this.title);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
+      child: Text(
+        title.toUpperCase(),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+              letterSpacing: 1.1,
+              fontWeight: FontWeight.w600,
+            ),
       ),
     );
   }
