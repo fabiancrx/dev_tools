@@ -75,11 +75,12 @@ class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
                     return Row(
                       children: [
                         Expanded(
-                          child: TextField(
-                            controller: TextEditingController(text: uuid),
-                            readOnly: true,
-                            style: const TextStyle(fontFamily: 'monospace'),
+                          child: InputDecorator(
                             decoration: const InputDecoration(isDense: true),
+                            child: SelectableText(
+                              uuid,
+                              style: const TextStyle(fontFamily: 'monospace'),
+                            ),
                           ),
                         ),
                         Padding(

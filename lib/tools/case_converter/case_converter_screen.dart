@@ -71,10 +71,9 @@ class _CaseConverterScreenState extends State<CaseConverterScreen> {
                 return Row(
                   children: [
                     Expanded(
-                      child: TextField(
-                        controller: TextEditingController(text: value),
-                        readOnly: true,
+                      child: InputDecorator(
                         decoration: InputDecoration(labelText: style.label),
+                        child: SelectableText(value),
                       ),
                     ),
                     Padding(

@@ -124,11 +124,12 @@ class _HashRow extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: TextField(
-            controller: TextEditingController(text: value),
-            readOnly: true,
-            style: const TextStyle(fontFamily: 'monospace'),
+          child: InputDecorator(
             decoration: InputDecoration(labelText: label),
+            child: SelectableText(
+              value,
+              style: const TextStyle(fontFamily: 'monospace'),
+            ),
           ),
         ),
         Padding(
