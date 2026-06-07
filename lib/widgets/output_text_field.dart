@@ -1,12 +1,13 @@
 import 'dart:io';
 
 import 'package:dash_tools/tools/clipboard_service.dart';
+import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:super_context_menu/super_context_menu.dart';
 
-/// A read-only output text field with a right-click menu offering
-/// Copy / Save to file / Toggle line wrap.
+/// A read-only output text field with a persistent copy button and a
+/// right-click menu offering Copy / Save to file / Toggle line wrap.
 ///
 /// Line-wrap state is local to the widget (not persisted) and toggles
 /// between the standard wrapping TextField and a horizontally-scrollable
@@ -35,9 +36,9 @@ class OutputTextField extends StatefulWidget {
 class _OutputTextFieldState extends State<OutputTextField> {
   bool _wrap = true;
 
-  Future<void> _copy() {
-    return pasteContentToClipboard(widget.controller.text);
-  }
+  TextStyle get _style => widget.style ?? const TextStyle(fontFamily: 'monospace');
+
+  Future<void> _copy() => pasteContentToClipboard(widget.controller.text);
 
   Future<void> _saveToFile() async {
     final path = await FilePicker.saveFile(
@@ -55,17 +56,26 @@ class _OutputTextFieldState extends State<OutputTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return ContextMenuWidget(
-      menuProvider: (_) => Menu(children: [
-        MenuAction(title: 'Copy', callback: _copy),
-        MenuAction(title: 'Save to file…', callback: _saveToFile),
-        MenuSeparator(),
-        MenuAction(
-          title: _wrap ? 'Disable line wrap' : 'Enable line wrap',
-          callback: () => setState(() => _wrap = !_wrap),
+    return Stack(
+      children: [
+        ContextMenuWidget(
+          menuProvider: (_) => Menu(children: [
+            MenuAction(title: 'Copy', callback: _copy),
+            MenuAction(title: 'Save to file…', callback: _saveToFile),
+            MenuSeparator(),
+            MenuAction(
+              title: _wrap ? 'Disable line wrap' : 'Enable line wrap',
+              callback: () => setState(() => _wrap = !_wrap),
+            ),
+          ]),
+          child: _wrap ? _wrappedField() : _scrollableField(),
         ),
-      ]),
-      child: _wrap ? _wrappedField() : _scrollableField(),
+        Positioned(
+          top: 4,
+          right: 4,
+          child: CopyButton(showText: false, copyCallback: _copy),
+        ),
+      ],
     );
   }
 
@@ -74,19 +84,26 @@ class _OutputTextFieldState extends State<OutputTextField> {
       controller: widget.controller,
       readOnly: true,
       textAlignVertical: TextAlignVertical.top,
-      decoration: InputDecoration(labelText: widget.label, alignLabelWithHint: true),
+      decoration: InputDecoration(
+        labelText: widget.label,
+        alignLabelWithHint: true,
+        // Right-pad so the copy button doesn't overlap text.
+        contentPadding: const EdgeInsets.fromLTRB(12, 12, 56, 12),
+      ),
       expands: true,
       maxLines: null,
       minLines: null,
-      style: widget.style,
+      style: _style,
     );
   }
 
   Widget _scrollableField() {
-    // Standard text-field chrome, but the inner content scrolls horizontally
-    // and never wraps. Read-only because TextField has no built-in nowrap.
     return InputDecorator(
-      decoration: InputDecoration(labelText: widget.label, alignLabelWithHint: true),
+      decoration: InputDecoration(
+        labelText: widget.label,
+        alignLabelWithHint: true,
+        contentPadding: const EdgeInsets.fromLTRB(12, 12, 56, 12),
+      ),
       child: ListenableBuilder(
         listenable: widget.controller,
         builder: (context, _) => Scrollbar(
@@ -96,7 +113,7 @@ class _OutputTextFieldState extends State<OutputTextField> {
             child: SingleChildScrollView(
               child: SelectableText(
                 widget.controller.text,
-                style: widget.style ?? const TextStyle(fontFamily: 'monospace'),
+                style: _style,
               ),
             ),
           ),
