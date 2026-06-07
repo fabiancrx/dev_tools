@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 const _kAutoRun = 'auto_run';
 const _kCompactMode = 'compact_mode';
 const _kAccentVariant = 'accent_variant';
+const _kCodeEditorTheme = 'code_editor_theme';
 
 class AppSettings extends ChangeNotifier {
   AppSettings._();
@@ -19,11 +20,16 @@ class AppSettings extends ChangeNotifier {
   String? _accentVariant;
   String? get accentVariant => _accentVariant;
 
+  /// The id of the selected editor theme from [kEditorThemes], or null to follow system brightness.
+  String? _codeEditorTheme;
+  String? get codeEditorTheme => _codeEditorTheme;
+
   static Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     instance._autoRun = prefs.getBool(_kAutoRun) ?? true;
     instance._compactMode = prefs.getBool(_kCompactMode) ?? false;
     instance._accentVariant = prefs.getString(_kAccentVariant);
+    instance._codeEditorTheme = prefs.getString(_kCodeEditorTheme);
   }
 
   Future<void> setAutoRun(bool value) async {
@@ -51,6 +57,18 @@ class AppSettings extends ChangeNotifier {
       await prefs.remove(_kAccentVariant);
     } else {
       await prefs.setString(_kAccentVariant, value);
+    }
+  }
+
+  Future<void> setCodeEditorTheme(String? value) async {
+    if (_codeEditorTheme == value) return;
+    _codeEditorTheme = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    if (value == null) {
+      await prefs.remove(_kCodeEditorTheme);
+    } else {
+      await prefs.setString(_kCodeEditorTheme, value);
     }
   }
 }

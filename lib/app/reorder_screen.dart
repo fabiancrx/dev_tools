@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:dash_tools/app/tray.dart';
 import 'package:dash_tools/common/app_settings.dart';
+import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/platform_keys.dart';
 import 'package:dash_tools/common/tool_order.dart';
 import 'package:dash_tools/widgets/adaptive_navigation.dart';
@@ -121,7 +122,7 @@ class _ToolsDialog extends StatelessWidget {
                     buildDefaultDragHandles: false,
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     itemCount: tools.length,
-                    onReorder: notifier.reorder,
+                    onReorderItem: notifier.reorder,
                     itemBuilder: (context, index) {
                       final tool = tools[index];
                       final visible = !notifier.isHidden(tool.id);
@@ -215,6 +216,26 @@ class _AppearanceSection extends StatelessWidget {
                       ],
                     ),
                   ),
+                ],
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.code),
+              title: const Text('Code editor theme'),
+              subtitle: const Text('Syntax highlighting theme for code editors'),
+              trailing: DropdownButton<String?>(
+                value: AppSettings.instance.codeEditorTheme,
+                onChanged: AppSettings.instance.setCodeEditorTheme,
+                items: [
+                  const DropdownMenuItem<String?>(
+                    value: null,
+                    child: Text('Follow system'),
+                  ),
+                  for (final t in kEditorThemes)
+                    DropdownMenuItem<String?>(
+                      value: t.id,
+                      child: Text(t.label),
+                    ),
                 ],
               ),
             ),

@@ -7,9 +7,9 @@ import 'package:dash_tools/tools/yaml/yaml_formatter.dart';
 import 'package:dash_tools/tools/yaml/yaml_formatter_controller.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
+import 'package:dash_tools/common/app_settings.dart';
+import 'package:dash_tools/common/editor_themes.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_highlight/themes/androidstudio.dart';
-import 'package:flutter_highlight/themes/atom-one-light.dart';
 import 'package:re_highlight/languages/yaml.dart';
 
 const _kCacheKey = 'yaml_formatter';
@@ -38,6 +38,7 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (mounted && v != null && v.isNotEmpty) _inputController.text = v;
     });
+    AppSettings.instance.addListener(_onSettingsChanged);
   }
 
   void _onInput() {
@@ -45,18 +46,19 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
     ToolInputCache.save(_kCacheKey, _inputController.text);
   }
 
+  void _onSettingsChanged() => setState(() {});
+
   @override
   void dispose() {
+    AppSettings.instance.removeListener(_onSettingsChanged);
     _inputController.dispose();
     _outputController.dispose();
     _controller.dispose();
     super.dispose();
   }
 
-  Map<String, TextStyle> get _theme => switch (Theme.of(context).brightness) {
-        Brightness.light => atomOneLightTheme,
-        Brightness.dark => androidstudioTheme,
-      };
+  Map<String, TextStyle> get _theme =>
+      resolveEditorTheme(AppSettings.instance.codeEditorTheme, Theme.of(context).brightness);
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +87,7 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
                   border: Border.all(color: Theme.of(context).colorScheme.outline),
                 ),
                 child: CodeForge(
+                  key: ValueKey(AppSettings.instance.codeEditorTheme),
                   editorTheme: _theme,
                   language: langYaml,
                   controller: _inputController,
@@ -110,6 +113,7 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
           border: Border.all(color: Theme.of(context).colorScheme.outline),
         ),
         child: CodeForge(
+          key: ValueKey(AppSettings.instance.codeEditorTheme),
           editorTheme: _theme,
           language: langYaml,
           controller: _outputController,
