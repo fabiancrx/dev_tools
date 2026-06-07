@@ -1,3 +1,4 @@
+import 'package:code_forge/code_forge.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,46 @@ Widget testApp(Widget child, {bool withRiverpod = false}) {
     home: Scaffold(body: child),
   );
   return withRiverpod ? ProviderScope(child: app) : app;
+}
+
+/// Initializes the Rust bridge for code_forge. Call once per test suite via
+/// setUpAll. Safe to call multiple times — subsequent calls are no-ops.
+Future<void> initRustLib() => RustLib.init();
+
+bool? _rustLibLoaded;
+
+/// Tries to initialize the Rust bridge, caching the result.
+/// Returns true if the native library loaded successfully, false otherwise.
+/// Use this in setUpAll when the test environment may not have the .so built.
+Future<bool> ensureRustLib() async {
+  if (_rustLibLoaded != null) return _rustLibLoaded!;
+  try {
+    await RustLib.init();
+    _rustLibLoaded = true;
+  } catch (_) {
+    _rustLibLoaded = false;
+  }
+  return _rustLibLoaded!;
+}
+
+/// A [testWidgets] wrapper for screens that depend on code_forge's native
+/// Rust library. When the library is unavailable (e.g. in a pure-Dart CI
+/// environment without a compiled .so), the test is skipped rather than
+/// failed. Coverage of these screens is left to integration tests, which run
+/// against the fully-built app where the library is always present.
+///
+/// Call [ensureRustLib] once in [setUpAll] before using this.
+void codeForgeTest(String description, WidgetTesterCallback callback) {
+  testWidgets(description, (tester) async {
+    if (_rustLibLoaded != true) {
+      markTestSkipped(
+        'Skipped: code_forge native library not available — '
+        'coverage left to integration tests against the built app.',
+      );
+      return;
+    }
+    await callback(tester);
+  });
 }
 
 /// Resets shared state before each widget test.

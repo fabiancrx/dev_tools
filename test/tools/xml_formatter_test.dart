@@ -133,9 +133,11 @@ void main() {
       expect(queryXpath(kSampleXml, '//nonexistent'), '<!-- no matches -->');
     });
 
-    test('returns scalar for string() function', () {
-      final result = queryXpath(kSampleXml, 'string(//title[1])');
-      expect(result, 'Everyday Italian');
+    test('returns scalar for count() function', () {
+      // string() and parenthesised predicates are not supported by xml 6.x;
+      // count() returns XPathNumber which exercises the same `_ => result.string` branch.
+      final result = queryXpath(kSampleXml, 'count(//book)');
+      expect(result, '2');
     });
 
     test('throws on invalid XPath expression', () {

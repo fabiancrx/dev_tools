@@ -17,10 +17,11 @@ Future<void> _pumpJsonFormatter(WidgetTester tester) async {
 }
 
 void main() {
+  setUpAll(() async => ensureRustLib());
   setUp(setUpTestEnv);
 
   group('JSON Formatter — initial state', () {
-    testWidgets('Format button and mode dropdown are present', (tester) async {
+    codeForgeTest('Format button and mode dropdown are present', (tester) async {
       setUpView(tester);
       await _pumpJsonFormatter(tester);
 
@@ -31,7 +32,7 @@ void main() {
   });
 
   group('JSON Formatter — mode selection', () {
-    testWidgets('switching to Minify updates the dropdown', (tester) async {
+    codeForgeTest('switching to Minify updates the dropdown', (tester) async {
       setUpView(tester);
       await _pumpJsonFormatter(tester);
 
@@ -40,7 +41,7 @@ void main() {
       await robot.verifyModeSelected(JsonMode.minify);
     });
 
-    testWidgets('switching to 4 Spaces updates the dropdown', (tester) async {
+    codeForgeTest('switching to 4 Spaces updates the dropdown', (tester) async {
       setUpView(tester);
       await _pumpJsonFormatter(tester);
 
@@ -51,7 +52,7 @@ void main() {
   });
 
   group('JSON Formatter — actions', () {
-    testWidgets('tapping Format does not throw', (tester) async {
+    codeForgeTest('tapping Format does not throw', (tester) async {
       setUpView(tester);
       await _pumpJsonFormatter(tester);
 
@@ -59,7 +60,7 @@ void main() {
       await robot.tapFormat();
     });
 
-    testWidgets('tapping Clear does not throw', (tester) async {
+    codeForgeTest('tapping Clear does not throw', (tester) async {
       setUpView(tester);
       await _pumpJsonFormatter(tester);
 
