@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'url_encoder.dart';
 
 class UrlEncoderController extends ChangeNotifier {
+  static const sample = 'https://example.com/search?q=hello world&lang=en&filter=active';
+
   String _input = '';
   String _output = '';
   UrlEncodeMode _mode = UrlEncodeMode.encode;

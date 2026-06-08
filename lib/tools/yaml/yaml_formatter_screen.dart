@@ -37,7 +37,12 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
       }
     });
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputController.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputController.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputController.text = kSampleYaml;
+      }
     });
     AppSettings.instance.addListener(_onSettingsChanged);
   }

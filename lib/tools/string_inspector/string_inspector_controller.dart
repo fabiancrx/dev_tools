@@ -4,6 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'string_inspector.dart';
 
 class StringInspectorController extends ChangeNotifier {
+  static const sample =
+      'The quick brown fox jumps over the lazy dog.\n'
+      'Pack my box with five dozen liquor jugs.\n'
+      'How vexingly quick daft zebras jump!';
+
   String _input = '';
   StringStats _stats = StringStats.empty;
 

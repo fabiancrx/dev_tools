@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'case_converter.dart';
 
 class CaseConverterController extends ChangeNotifier {
+  static const sample = 'the quick brown fox jumps over the lazy dog';
+
   String _input = '';
   Map<CaseStyle, String> _results = {for (final s in CaseStyle.values) s: ''};
 

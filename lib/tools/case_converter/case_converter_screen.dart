@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/case_converter/case_converter.dart';
@@ -25,7 +26,12 @@ class _CaseConverterScreenState extends State<CaseConverterScreen> {
     super.initState();
     _inputTec.addListener(_onInput);
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputTec.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputTec.text = CaseConverterController.sample;
+      }
     });
   }
 

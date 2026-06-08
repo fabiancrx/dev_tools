@@ -10,8 +10,10 @@ class JsonEscapeController extends ChangeNotifier {
   static const _encoder = JsonEncoder();
 
   JsonEscapeController() {
-    _input = _populatedText;
-    _output = _computeOutput(_input);
+    if (AppSettings.instance.sampleOnFirstOpen) {
+      _input = _populatedText;
+      _output = _computeOutput(_input);
+    }
   }
 
   String _input = '';

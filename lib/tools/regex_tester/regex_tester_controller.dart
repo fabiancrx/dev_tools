@@ -2,6 +2,11 @@ import 'package:dash_tools/tools/regex_tester/regex_tester.dart';
 import 'package:flutter/foundation.dart';
 
 class RegexTesterController extends ChangeNotifier {
+  static const samplePattern = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}';
+  static const sampleInput =
+      'Reach us at support@example.com or billing@company.org\n'
+      'Not valid: user@, @domain.com, plain-address';
+
   String _pattern = '';
   String _input = '';
   RegexResult _result = RegexResult.empty;

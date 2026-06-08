@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/regex_tester/regex_tester.dart';
@@ -35,10 +36,20 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
       ToolInputCache.save(_kCacheKeyInput, _inputTec.text);
     });
     ToolInputCache.load(_kCacheKeyPattern).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _patternTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _patternTec.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _patternTec.text = RegexTesterController.samplePattern;
+      }
     });
     ToolInputCache.load(_kCacheKeyInput).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputTec.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputTec.text = RegexTesterController.sampleInput;
+      }
     });
     _controller.addListener(() {
       _inputTec.setRanges(

@@ -8,8 +8,10 @@ class HtmlEntityController extends ChangeNotifier {
   static const _sample = '<div class="hero">\n  <h1>Hello &amp; Welcome!</h1>\n  <p>Price: \$100 &gt; \$50</p>\n</div>';
 
   HtmlEntityController() {
-    _input = _sample;
-    _output = _computeOutput(_input);
+    if (AppSettings.instance.sampleOnFirstOpen) {
+      _input = _sample;
+      _output = _computeOutput(_input);
+    }
   }
 
   String _input = '';

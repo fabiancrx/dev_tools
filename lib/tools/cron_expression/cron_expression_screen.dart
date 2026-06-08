@@ -28,7 +28,7 @@ class CronExpressionScreen extends StatefulWidget {
 
 class _CronExpressionScreenState extends State<CronExpressionScreen> {
   final _controller = CronExpressionController();
-  late final _inputTec = _CronFieldController(text: '*/5 * * * *');
+  late final _inputTec = _CronFieldController();
   late final _inputFocus = FocusNode();
   bool _showReference = false;
 
@@ -37,7 +37,12 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
     super.initState();
     _inputTec.addListener(_onInput);
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputTec.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputTec.text = CronExpressionController.sample;
+      }
     });
   }
 

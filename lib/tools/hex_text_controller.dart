@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:flutter/foundation.dart';
 
 enum HexTextConvertMode { hexToText, textToHex }
@@ -9,7 +10,7 @@ class HexTextController extends ChangeNotifier {
     _output = _computeOutput(_input);
   }
 
-  String _input = _initialInput;
+  String _input = AppSettings.instance.sampleOnFirstOpen ? _initialInput : '';
   String _output = '';
 
   HexTextConvertMode _mode = HexTextConvertMode.hexToText;

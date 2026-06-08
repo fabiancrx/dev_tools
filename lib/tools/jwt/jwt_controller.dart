@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dash_tools/common/app_logger.dart';
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:flutter/foundation.dart';
 
@@ -8,7 +9,7 @@ class JwtController extends ChangeNotifier {
   static const _sampleSecret = 'a-string-secret-at-least-256-bits-long';
 
   JwtController() {
-    populate();
+    if (AppSettings.instance.sampleOnFirstOpen) populate();
   }
 
   // ── Decode state ──────────────────────────────────────────────────────────

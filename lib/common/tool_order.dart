@@ -43,9 +43,8 @@ class ToolOrderNotifier extends ChangeNotifier {
   }
 
   Future<void> reorder(int oldIndex, int newIndex) async {
-    final adjusted = newIndex > oldIndex ? newIndex - 1 : newIndex;
     final item = _tools.removeAt(oldIndex);
-    _tools.insert(adjusted, item);
+    _tools.insert(newIndex, item);
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_kOrderKey, _tools.map((t) => t.id).toList());

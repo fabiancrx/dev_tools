@@ -6,6 +6,7 @@ const _kCompactMode = 'compact_mode';
 const _kAccentVariant = 'accent_variant';
 const _kCodeEditorTheme = 'code_editor_theme';
 const _kOutputWrap = 'output_wrap';
+const _kSampleOnFirstOpen = 'sample_on_first_open';
 
 class AppSettings extends ChangeNotifier {
   AppSettings._();
@@ -28,6 +29,9 @@ class AppSettings extends ChangeNotifier {
   bool _outputWrap = true;
   bool get outputWrap => _outputWrap;
 
+  bool _sampleOnFirstOpen = true;
+  bool get sampleOnFirstOpen => _sampleOnFirstOpen;
+
   static Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     instance._autoRun = prefs.getBool(_kAutoRun) ?? true;
@@ -35,6 +39,7 @@ class AppSettings extends ChangeNotifier {
     instance._accentVariant = prefs.getString(_kAccentVariant);
     instance._codeEditorTheme = prefs.getString(_kCodeEditorTheme);
     instance._outputWrap = prefs.getBool(_kOutputWrap) ?? true;
+    instance._sampleOnFirstOpen = prefs.getBool(_kSampleOnFirstOpen) ?? true;
   }
 
   Future<void> setAutoRun(bool value) async {
@@ -71,6 +76,14 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kOutputWrap, value);
+  }
+
+  Future<void> setSampleOnFirstOpen(bool value) async {
+    if (_sampleOnFirstOpen == value) return;
+    _sampleOnFirstOpen = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kSampleOnFirstOpen, value);
   }
 
   Future<void> setCodeEditorTheme(String? value) async {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dash_tools/common/app_logger.dart';
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/tools/base64/dart_logo.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -9,7 +10,7 @@ import 'package:super_clipboard/super_clipboard.dart';
 
 class Base64ImageController extends ChangeNotifier {
   Base64ImageController() {
-    populate();
+    if (AppSettings.instance.sampleOnFirstOpen) populate();
   }
 
   String _inputText = '';

@@ -5,9 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'cron_expression.dart' as cron;
 
 class CronExpressionController extends ChangeNotifier {
-  static const _defaultExpression = '*/5 * * * *';
+  static const sample = '*/5 * * * *';
 
-  String _input = _defaultExpression;
+  String _input = '';
   List<DateTime> _nextRuns = [];
   String _description = '';
   String _error = '';

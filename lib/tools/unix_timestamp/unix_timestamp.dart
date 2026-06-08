@@ -1,3 +1,12 @@
+import 'package:timezone/timezone.dart' as tz;
+
+// Requires tz.initializeTimeZones() to be called before any conversion.
+class TimezoneRow {
+  final String label;
+  final String formatted;
+  const TimezoneRow({required this.label, required this.formatted});
+}
+
 class TimestampConversion {
   final int seconds;
   final int milliseconds;
@@ -7,6 +16,7 @@ class TimestampConversion {
   final String rfc3339;
   final String rfc7231;
   final String relativeDisplay;
+  final List<TimezoneRow> zones;
 
   const TimestampConversion({
     required this.seconds,
@@ -17,6 +27,7 @@ class TimestampConversion {
     required this.rfc3339,
     required this.rfc7231,
     required this.relativeDisplay,
+    required this.zones,
   });
 }
 
@@ -39,6 +50,18 @@ TimestampConversion? fromIso8601(String iso) {
   }
 }
 
+const _displayZones = [
+  ('Los Angeles', 'America/Los_Angeles'),
+  ('New York', 'America/New_York'),
+  ('London', 'Europe/London'),
+  ('Paris', 'Europe/Paris'),
+  ('Moscow', 'Europe/Moscow'),
+  ('India', 'Asia/Kolkata'),
+  ('Singapore', 'Asia/Singapore'),
+  ('Tokyo', 'Asia/Tokyo'),
+  ('Sydney', 'Australia/Sydney'),
+];
+
 TimestampConversion _build(DateTime dt, int ms) => TimestampConversion(
       seconds: ms ~/ 1000,
       milliseconds: ms,
@@ -48,7 +71,25 @@ TimestampConversion _build(DateTime dt, int ms) => TimestampConversion(
       rfc3339: _formatRfc3339(dt),
       rfc7231: _formatRfc7231(dt),
       relativeDisplay: _relativeTime(dt),
+      zones: _displayZones.map(((String, String) z) {
+        final tzdt = tz.TZDateTime.from(dt, tz.getLocation(z.$2));
+        return TimezoneRow(label: z.$1, formatted: _formatZoneDateTime(tzdt));
+      }).toList(),
     );
+
+String _formatZoneDateTime(tz.TZDateTime dt) {
+  final offset = dt.timeZoneOffset;
+  final sign = offset.isNegative ? '-' : '+';
+  final h = offset.inHours.abs().toString().padLeft(2, '0');
+  final m = (offset.inMinutes.abs() % 60).toString().padLeft(2, '0');
+  final date = '${dt.year.toString().padLeft(4, '0')}-'
+      '${dt.month.toString().padLeft(2, '0')}-'
+      '${dt.day.toString().padLeft(2, '0')}';
+  final time = '${dt.hour.toString().padLeft(2, '0')}:'
+      '${dt.minute.toString().padLeft(2, '0')}:'
+      '${dt.second.toString().padLeft(2, '0')}';
+  return '$date $time (UTC$sign$h:$m)';
+}
 
 TimestampConversion now() => fromMilliseconds(DateTime.now().millisecondsSinceEpoch);
 

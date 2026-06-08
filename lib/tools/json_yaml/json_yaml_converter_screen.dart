@@ -39,7 +39,12 @@ class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
       }
     });
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputController.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputController.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputController.text = JsonYamlConverterController.sample;
+      }
     });
     AppSettings.instance.addListener(_onSettingsChanged);
   }

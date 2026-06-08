@@ -1,5 +1,6 @@
 import 'package:code_forge/code_forge.dart';
 import 'package:dash_tools/common/app_settings.dart';
+import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/common/code_field.dart';
 import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/extensions.dart';
@@ -11,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:re_highlight/languages/json.dart';
 import 'package:yaru/yaru.dart';
 import 'json_screen_controller.dart';
+
+const _kCacheKey = 'json_formatter';
 
 class JsonFormatterScreen extends StatefulWidget {
   const JsonFormatterScreen({super.key});
@@ -34,9 +37,21 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   @override
   void initState() {
     super.initState();
-    _populate();
-    _outputController.addListener(_clearError);
+    _outputController.addListener(_onOutput);
     AppSettings.instance.addListener(_onSettingsChanged);
+    ToolInputCache.load(_kCacheKey).then((v) {
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _outputController.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _populate();
+      }
+    });
+  }
+
+  void _onOutput() {
+    _clearError();
+    ToolInputCache.save(_kCacheKey, _outputController.text);
   }
 
   void _onSettingsChanged() => setState(() {});
@@ -44,7 +59,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   @override
   void dispose() {
     AppSettings.instance.removeListener(_onSettingsChanged);
-    _outputController.removeListener(_clearError);
+    _outputController.removeListener(_onOutput);
     _outputController.dispose();
     _queryController.dispose();
     _controller.dispose();

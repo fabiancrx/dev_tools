@@ -5,6 +5,18 @@ import 'package:flutter/foundation.dart';
 import 'json_yaml_converter.dart';
 
 class JsonYamlConverterController extends ChangeNotifier {
+  static const sample = '{\n'
+      '  "server": {\n'
+      '    "host": "localhost",\n'
+      '    "port": 8080,\n'
+      '    "debug": false\n'
+      '  },\n'
+      '  "database": {\n'
+      '    "name": "app_db",\n'
+      '    "pool_size": 5\n'
+      '  }\n'
+      '}';
+
   JsonYamlMode _mode = JsonYamlMode.jsonToYaml;
   String _input = '';
   String _output = '';

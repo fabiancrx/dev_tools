@@ -37,7 +37,12 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
       }
     });
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputController.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputController.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputController.text = dockerRunSample.trim();
+      }
     });
     AppSettings.instance.addListener(_onSettingsChanged);
   }

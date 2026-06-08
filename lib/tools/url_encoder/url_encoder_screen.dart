@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/l10n/l10n.dart';
@@ -32,7 +33,12 @@ class _UrlEncoderScreenState extends State<UrlEncoderScreen> {
       }
     });
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputTec.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputTec.text = UrlEncoderController.sample;
+      }
     });
   }
 

@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'hash_generator.dart';
 
 class HashGeneratorController extends ChangeNotifier {
+  static const sample = 'The quick brown fox jumps over the lazy dog';
+
   String _input = '';
   String _hmacKey = '';
   HashAlgorithm _algorithm = HashAlgorithm.sha256;

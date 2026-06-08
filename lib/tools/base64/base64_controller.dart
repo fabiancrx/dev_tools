@@ -25,13 +25,13 @@ enum Codec {
 }
 
 class Base64Controller extends ChangeNotifier {
-  static const _initialInput = 'aguacate';
+  static const sample = '{"user": "alice", "role": "admin", "exp": 1893456000}';
 
   Base64Controller() {
     _output = _computeOutput(_input);
   }
 
-  String _input = _initialInput;
+  String _input = '';
   String _output = '';
 
   Base64ConverterMode _mode = Base64ConverterMode.encode;

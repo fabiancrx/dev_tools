@@ -67,6 +67,16 @@ class ReorderScreen extends StatelessWidget {
               onChanged: AppSettings.instance.setOutputWrap,
             ),
           ),
+          ListenableBuilder(
+            listenable: AppSettings.instance,
+            builder: (context, _) => SwitchListTile(
+              secondary: const Icon(Icons.article_outlined),
+              title: const Text('Sample input on first open'),
+              subtitle: const Text('Pre-fill tools with an example when opened for the first time'),
+              value: AppSettings.instance.sampleOnFirstOpen,
+              onChanged: AppSettings.instance.setSampleOnFirstOpen,
+            ),
+          ),
           const Divider(height: 1),
           _SectionHeader('Keyboard'),
           const _ShortcutsSection(),

@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:flutter/foundation.dart';
 
 class NumberConverterController extends ChangeNotifier {
@@ -12,7 +13,7 @@ class NumberConverterController extends ChangeNotifier {
   String get binary => _binary;
 
   NumberConverterController() {
-    _setFromDecimal(95);
+    if (AppSettings.instance.sampleOnFirstOpen) _setFromDecimal(95);
   }
 
   void convertFromHex(String value) {

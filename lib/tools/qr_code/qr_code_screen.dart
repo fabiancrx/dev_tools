@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/qr_code/qr_code_controller.dart';
@@ -30,7 +31,12 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
     super.initState();
     _inputTec.addListener(_onInput);
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputTec.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputTec.text = QrCodeController.sample;
+      }
     });
   }
 

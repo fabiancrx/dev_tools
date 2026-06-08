@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
@@ -30,7 +31,12 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
     _inputTec.addListener(_onInput);
     _hmacTec.addListener(_onHmac);
     ToolInputCache.load(_kCacheInput).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) {
+        _inputTec.text = v;
+      } else if (AppSettings.instance.sampleOnFirstOpen) {
+        _inputTec.text = HashGeneratorController.sample;
+      }
     });
     ToolInputCache.load(_kCacheHmac).then((v) {
       if (mounted && v != null && v.isNotEmpty) _hmacTec.text = v;
