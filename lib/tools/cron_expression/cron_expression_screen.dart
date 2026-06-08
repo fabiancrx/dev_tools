@@ -8,6 +8,17 @@ import 'package:intl/intl.dart';
 
 const _kCacheKey = 'cron_expression';
 
+// One colour per cron field — minute, hour, day-of-month, month, day-of-week.
+// Used both in the input controller (text colouring) and the breakdown chips.
+const _kFieldColors = [
+  Color(0xFF29B6F6), // minute      — blue
+  Color(0xFF66BB6A), // hour        — green
+  Color(0xFFFFA726), // day-of-month — orange
+  Color(0xFFAB47BC), // month       — purple
+  Color(0xFF26A69A), // day-of-week — teal
+];
+const _kFieldLabels = ['min', 'hour', 'day', 'mon', 'wkd'];
+
 class CronExpressionScreen extends StatefulWidget {
   const CronExpressionScreen({super.key});
 
@@ -17,7 +28,7 @@ class CronExpressionScreen extends StatefulWidget {
 
 class _CronExpressionScreenState extends State<CronExpressionScreen> {
   final _controller = CronExpressionController();
-  late final _inputTec = TextEditingController(text: '*/5 * * * *');
+  late final _inputTec = _CronFieldController(text: '*/5 * * * *');
   late final _inputFocus = FocusNode();
   bool _showReference = false;
 
@@ -65,7 +76,6 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                           decoration: InputDecoration(
                             labelText: 'Cron expression',
                             hintText: '*/5 * * * *',
-                            helperText: 'min  hour  day  month  weekday',
                             suffixIcon: ClearTextIcon(
                               controller: _inputTec,
                               focusNode: _inputFocus,
@@ -93,6 +103,12 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                       ),
                     ],
                   ),
+                  // B — field breakdown chips
+                  ListenableBuilder(
+                    listenable: _inputTec,
+                    builder: (_, _) => _FieldBreakdown(expression: _inputTec.text),
+                  ),
+                  // Description / error
                   ListenableBuilder(
                     listenable: _controller,
                     builder: (_, _) {
@@ -129,27 +145,37 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
                           itemCount: runs.length,
-                          itemBuilder: (_, index) => Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 3),
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: 28,
-                                  child: Text(
-                                    '${index + 1}.',
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall,
-                                    textAlign: TextAlign.right,
+                          itemBuilder: (_, index) {
+                            final run = runs[index].toLocal();
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 3),
+                              child: Row(
+                                children: [
+                                  SizedBox(
+                                    width: 28,
+                                    child: Text(
+                                      '${index + 1}.',
+                                      style: Theme.of(context).textTheme.bodySmall,
+                                      textAlign: TextAlign.right,
+                                    ),
                                   ),
-                                ),
-                                AppSpacing.gapBox,
-                                Text(
-                                  DateFormat("EEE, MMM d 'at' HH:mm").format(runs[index].toLocal()),
-                                  style: AppTheme.of(context).monoStyle,
-                                ),
-                              ],
-                            ),
-                          ),
+                                  AppSpacing.gapBox,
+                                  Text(
+                                    DateFormat("EEE, MMM d 'at' HH:mm").format(run),
+                                    style: AppTheme.of(context).monoStyle,
+                                  ),
+                                  const SizedBox(width: 12),
+                                  // C — relative time
+                                  Text(
+                                    _relativeStr(run),
+                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
                         );
                       },
                     ),
@@ -171,6 +197,119 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
       ),
     );
   }
+}
+
+// ── A: Colour-coded input controller ─────────────────────────────────────────
+
+/// Colours each of the 5 cron fields with a distinct hue.
+/// Falls back to plain monochrome text when the expression isn't exactly 5
+/// whitespace-separated tokens (e.g. while the user is mid-edit).
+class _CronFieldController extends TextEditingController {
+  _CronFieldController({super.text});
+
+  @override
+  TextSpan buildTextSpan({
+    required BuildContext context,
+    TextStyle? style,
+    required bool withComposing,
+  }) {
+    final raw = text;
+    final wordMatches = RegExp(r'\S+').allMatches(raw).toList();
+    if (wordMatches.length != 5) return TextSpan(text: raw, style: style);
+
+    final spans = <TextSpan>[];
+    int cursor = 0;
+    for (int i = 0; i < 5; i++) {
+      final m = wordMatches[i];
+      if (m.start > cursor) {
+        spans.add(TextSpan(text: raw.substring(cursor, m.start), style: style));
+      }
+      spans.add(TextSpan(
+        text: raw.substring(m.start, m.end),
+        style: (style ?? const TextStyle()).copyWith(color: _kFieldColors[i]),
+      ));
+      cursor = m.end;
+    }
+    if (cursor < raw.length) {
+      spans.add(TextSpan(text: raw.substring(cursor), style: style));
+    }
+    return TextSpan(children: spans);
+  }
+}
+
+// ── B: Field breakdown chips ──────────────────────────────────────────────────
+
+class _FieldBreakdown extends StatelessWidget {
+  final String expression;
+  const _FieldBreakdown({required this.expression});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = expression.trim().split(RegExp(r'\s+'));
+    if (tokens.length != 5) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          for (int i = 0; i < 5; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
+            _FieldChip(value: tokens[i], label: _kFieldLabels[i], color: _kFieldColors[i]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _FieldChip extends StatelessWidget {
+  final String value;
+  final String label;
+  final Color color;
+  const _FieldChip({required this.value, required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.12),
+            border: Border.all(color: color.withValues(alpha: 0.4)),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Text(
+            value,
+            style: TextStyle(
+              fontFamily: 'monospace',
+              fontSize: 13,
+              color: color,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+        ),
+      ],
+    );
+  }
+}
+
+// ── C: Relative time helper ───────────────────────────────────────────────────
+
+String _relativeStr(DateTime run) {
+  final diff = run.difference(DateTime.now());
+  if (diff.inDays >= 14) return 'in ${diff.inDays ~/ 7}w';
+  if (diff.inDays >= 1) return 'in ${diff.inDays}d';
+  if (diff.inHours >= 1) return 'in ${diff.inHours}h';
+  if (diff.inMinutes >= 1) return 'in ${diff.inMinutes}m';
+  return 'soon';
 }
 
 // ── Reference panel ───────────────────────────────────────────────────────────
