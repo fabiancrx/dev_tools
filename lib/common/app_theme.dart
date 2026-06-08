@@ -11,6 +11,9 @@ abstract final class AppSpacing {
 
   /// Insets inside [FlexActionBar] — symmetric 4px to keep the bar optically balanced.
   static const EdgeInsets actionBarInsets = EdgeInsets.symmetric(horizontal: 4, vertical: 4);
+
+  /// 8×8 gap widget — drop-in const spacer for Row and Column children.
+  static const Widget gapBox = SizedBox.square(dimension: gap);
 }
 
 /// App-level theme extension registered in [MaterialApp.theme] and [MaterialApp.darkTheme].

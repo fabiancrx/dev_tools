@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/url_encoder/url_encoder.dart';
@@ -66,7 +67,7 @@ class _UrlEncoderScreenState extends State<UrlEncoderScreen> {
                     onChanged: (_) => _controller.setMode(e),
                     title: Text(e == UrlEncodeMode.encode ? 'Encode' : 'Decode'),
                   )),
-              const SizedBox.square(dimension: 8),
+              AppSpacing.gapBox,
               YaruPopupMenuButton<UrlEncodeType>(
                 child: Text(_controller.type == UrlEncodeType.component ? 'Component' : 'Full URL'),
                 itemBuilder: (_) => UrlEncodeType.values

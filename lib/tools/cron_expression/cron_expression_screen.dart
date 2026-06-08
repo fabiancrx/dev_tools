@@ -142,7 +142,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                                     textAlign: TextAlign.right,
                                   ),
                                 ),
-                                const SizedBox.square(dimension: 8),
+                                AppSpacing.gapBox,
                                 Text(
                                   DateFormat("EEE, MMM d 'at' HH:mm").format(runs[index].toLocal()),
                                   style: AppTheme.of(context).monoStyle,

@@ -1,9 +1,9 @@
+import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/case_converter/case_converter.dart';
 import 'package:dash_tools/tools/case_converter/case_converter_controller.dart';
-import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
-import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/copyable_value.dart';
 import 'package:flutter/material.dart';
 
 const _kCacheKey = 'case_converter';
@@ -64,27 +64,11 @@ class _CaseConverterScreenState extends State<CaseConverterScreen> {
             builder: (_, _) => ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
               itemCount: CaseStyle.values.length,
-              separatorBuilder: (_, _) => const SizedBox.square(dimension: 8),
+              separatorBuilder: (_, _) => AppSpacing.gapBox,
               itemBuilder: (_, index) {
                 final style = CaseStyle.values[index];
                 final value = _controller.results[style] ?? '';
-                return Row(
-                  children: [
-                    Expanded(
-                      child: InputDecorator(
-                        decoration: InputDecoration(labelText: style.label),
-                        child: SelectableText(value),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      child: CopyButton(
-                        showText: false,
-                        copyCallback: () => pasteContentToClipboard(value),
-                      ),
-                    ),
-                  ],
-                );
+                return CopyableValue(label: style.label, value: value, decorated: true);
               },
             ),
           ),

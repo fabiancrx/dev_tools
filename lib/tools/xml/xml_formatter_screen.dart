@@ -1,6 +1,6 @@
 import 'package:code_forge/code_forge.dart';
-import 'package:dash_tools/common/code_field.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
+import 'package:dash_tools/widgets/code_editor_field.dart';
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/xml/xml_formatter.dart';
@@ -102,22 +102,10 @@ class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
         builder: (context, _) => Column(
           children: [
             Expanded(
-              child: Container(
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Theme.of(context).colorScheme.outline),
-                ),
-                child: CodeForge(
-                  key: ValueKey(AppSettings.instance.codeEditorTheme),
-                  editorTheme: _theme,
-                  language: langXml,
-                  controller: _inputController,
-                  lineWrap: false,
-                  enableGutter: true,
-                  enableFolding: true,
-                  finderBuilder: (context, controller) => CodeFindPanelView(controller: controller),
-                ),
+              child: CodeEditorField(
+                controller: _inputController,
+                language: langXml,
+                editorTheme: _theme,
               ),
             ),
             if (_controller.parseError case final e?) ...[
@@ -132,23 +120,11 @@ class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
         builder: (context, _) => Column(
           children: [
             Expanded(
-              child: Container(
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Theme.of(context).colorScheme.outline),
-                ),
-                child: CodeForge(
-                  key: ValueKey(AppSettings.instance.codeEditorTheme),
-                  editorTheme: _theme,
-                  language: langXml,
-                  controller: _outputController,
-                  readOnly: true,
-                  lineWrap: false,
-                  enableGutter: true,
-                  enableFolding: true,
-                  finderBuilder: (context, controller) => CodeFindPanelView(controller: controller),
-                ),
+              child: CodeEditorField(
+                controller: _outputController,
+                language: langXml,
+                editorTheme: _theme,
+                readOnly: true,
               ),
             ),
             const SizedBox(height: 6),

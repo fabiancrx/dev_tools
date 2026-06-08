@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:flutter/material.dart';
@@ -29,19 +30,17 @@ class CopyableValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return decorated ? _decoratedLayout(context) : _flatLayout(context);
+    final mono = AppTheme.of(context).monoStyle;
+    return decorated ? _decoratedLayout(context, mono) : _flatLayout(context, mono);
   }
 
-  Widget _decoratedLayout(BuildContext context) {
+  Widget _decoratedLayout(BuildContext context, TextStyle mono) {
     return Row(
       children: [
         Expanded(
           child: InputDecorator(
             decoration: InputDecoration(labelText: label),
-            child: SelectableText(
-              value,
-              style: const TextStyle(fontFamily: 'monospace'),
-            ),
+            child: SelectableText(value, style: mono),
           ),
         ),
         Padding(
@@ -55,19 +54,14 @@ class CopyableValue extends StatelessWidget {
     );
   }
 
-  Widget _flatLayout(BuildContext context) {
+  Widget _flatLayout(BuildContext context, TextStyle mono) {
     return Row(
       children: [
         SizedBox(
           width: labelWidth,
           child: Text(label, style: Theme.of(context).textTheme.labelLarge),
         ),
-        Expanded(
-          child: SelectableText(
-            value,
-            style: const TextStyle(fontFamily: 'monospace'),
-          ),
-        ),
+        Expanded(child: SelectableText(value, style: mono)),
         CopyButton(
           showText: false,
           copyCallback: () => pasteContentToClipboard(value),

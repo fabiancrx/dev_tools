@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/base64/base64_controller.dart';
 import 'package:dash_tools/widgets/output_text_field.dart';
@@ -51,7 +52,7 @@ class _Base64ConverterScreenState extends State<Base64ConverterScreen> {
                     onChanged: (_) => _controller.setMode(e),
                     title: Text(e.localizedName(l10n)),
                   )),
-              const SizedBox.square(dimension: 8),
+              AppSpacing.gapBox,
               Tooltip(
                 message: l10n.encoding,
                 child: YaruPopupMenuButton(

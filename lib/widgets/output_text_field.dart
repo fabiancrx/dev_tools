@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dash_tools/common/app_settings.dart';
+import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:file_picker/file_picker.dart';
@@ -36,8 +37,6 @@ class OutputTextField extends StatefulWidget {
 
 class _OutputTextFieldState extends State<OutputTextField> {
   bool get _wrap => AppSettings.instance.outputWrap;
-
-  TextStyle get _style => widget.style ?? const TextStyle(fontFamily: 'monospace');
 
   @override
   void initState() {
@@ -83,7 +82,7 @@ class _OutputTextFieldState extends State<OutputTextField> {
               callback: () => AppSettings.instance.setOutputWrap(!_wrap),
             ),
           ]),
-          child: _wrap ? _wrappedField() : _scrollableField(),
+          child: _wrap ? _wrappedField(context) : _scrollableField(context),
         ),
         Positioned(
           top: 4,
@@ -94,7 +93,8 @@ class _OutputTextFieldState extends State<OutputTextField> {
     );
   }
 
-  Widget _wrappedField() {
+  Widget _wrappedField(BuildContext context) {
+    final style = widget.style ?? AppTheme.of(context).monoStyle;
     return TextField(
       controller: widget.controller,
       readOnly: true,
@@ -108,11 +108,12 @@ class _OutputTextFieldState extends State<OutputTextField> {
       expands: true,
       maxLines: null,
       minLines: null,
-      style: _style,
+      style: style,
     );
   }
 
-  Widget _scrollableField() {
+  Widget _scrollableField(BuildContext context) {
+    final style = widget.style ?? AppTheme.of(context).monoStyle;
     return InputDecorator(
       decoration: InputDecoration(
         labelText: widget.label,
@@ -126,10 +127,7 @@ class _OutputTextFieldState extends State<OutputTextField> {
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: SingleChildScrollView(
-              child: SelectableText(
-                widget.controller.text,
-                style: _style,
-              ),
+              child: SelectableText(widget.controller.text, style: style),
             ),
           ),
         ),

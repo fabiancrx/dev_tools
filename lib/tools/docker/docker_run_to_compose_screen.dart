@@ -1,13 +1,14 @@
 import 'package:code_forge/code_forge.dart';
-import 'package:dash_tools/common/code_field.dart';
+import 'package:dash_tools/common/app_settings.dart';
+import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/docker/docker_run_to_compose.dart';
 import 'package:dash_tools/tools/docker/docker_run_to_compose_controller.dart';
+import 'package:dash_tools/widgets/code_editor_field.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/error_text.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
-import 'package:dash_tools/common/app_settings.dart';
-import 'package:dash_tools/common/editor_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:re_highlight/languages/bash.dart';
 import 'package:re_highlight/languages/yaml.dart';
@@ -82,49 +83,21 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
         builder: (context, _) => Column(
           children: [
             Expanded(
-              child: Container(
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Theme.of(context).colorScheme.outline),
-                ),
-                child: CodeForge(
-                  key: ValueKey(AppSettings.instance.codeEditorTheme),
-                  editorTheme: _theme,
-                  language: langBash,
-                  controller: _inputController,
-                  lineWrap: false,
-                  enableGutter: true,
-                  enableFolding: true,
-                  finderBuilder: (context, controller) => CodeFindPanelView(controller: controller),
-                ),
+              child: CodeEditorField(
+                controller: _inputController,
+                language: langBash,
+                editorTheme: _theme,
               ),
             ),
-            if (_controller.error.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(_controller.error, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12)),
-              ),
+            ErrorText(_controller.error),
           ],
         ),
       ),
-      output: Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Theme.of(context).colorScheme.outline),
-        ),
-        child: CodeForge(
-          key: ValueKey(AppSettings.instance.codeEditorTheme),
-          editorTheme: _theme,
-          language: langYaml,
-          controller: _outputController,
-          readOnly: true,
-          lineWrap: false,
-          enableGutter: true,
-          enableFolding: true,
-          finderBuilder: (context, controller) => CodeFindPanelView(controller: controller),
-        ),
+      output: CodeEditorField(
+        controller: _outputController,
+        language: langYaml,
+        editorTheme: _theme,
+        readOnly: true,
       ),
     );
   }

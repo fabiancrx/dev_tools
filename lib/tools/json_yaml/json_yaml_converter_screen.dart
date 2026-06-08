@@ -1,14 +1,15 @@
 import 'package:code_forge/code_forge.dart';
-import 'package:dash_tools/common/code_field.dart';
+import 'package:dash_tools/common/app_settings.dart';
+import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/json_yaml/json_yaml_converter.dart';
 import 'package:dash_tools/tools/json_yaml/json_yaml_converter_controller.dart';
+import 'package:dash_tools/widgets/code_editor_field.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/error_text.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
-import 'package:dash_tools/common/app_settings.dart';
-import 'package:dash_tools/common/editor_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:re_highlight/languages/json.dart';
 import 'package:re_highlight/languages/yaml.dart';
@@ -92,51 +93,23 @@ class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
         builder: (context, _) => Column(
           children: [
             Expanded(
-              child: Container(
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Theme.of(context).colorScheme.outline),
-                ),
-                child: CodeForge(
-                  key: ValueKey(AppSettings.instance.codeEditorTheme),
-                  editorTheme: _theme,
-                  language: _controller.mode == JsonYamlMode.jsonToYaml ? langJson : langYaml,
-                  controller: _inputController,
-                  lineWrap: false,
-                  enableGutter: true,
-                  enableFolding: true,
-                  finderBuilder: (context, controller) => CodeFindPanelView(controller: controller),
-                ),
+              child: CodeEditorField(
+                controller: _inputController,
+                language: _controller.mode == JsonYamlMode.jsonToYaml ? langJson : langYaml,
+                editorTheme: _theme,
               ),
             ),
-            if (_controller.error.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(_controller.error, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12)),
-              ),
+            ErrorText(_controller.error),
           ],
         ),
       ),
       output: ListenableBuilder(
         listenable: _controller,
-        builder: (context, _) => Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Theme.of(context).colorScheme.outline),
-          ),
-          child: CodeForge(
-            key: ValueKey(AppSettings.instance.codeEditorTheme),
-            editorTheme: _theme,
-            language: _controller.mode == JsonYamlMode.jsonToYaml ? langYaml : langJson,
-            controller: _outputController,
-            readOnly: true,
-            lineWrap: false,
-            enableGutter: true,
-            enableFolding: true,
-            finderBuilder: (context, controller) => CodeFindPanelView(controller: controller),
-          ),
+        builder: (context, _) => CodeEditorField(
+          controller: _outputController,
+          language: _controller.mode == JsonYamlMode.jsonToYaml ? langYaml : langJson,
+          editorTheme: _theme,
+          readOnly: true,
         ),
       ),
     );
