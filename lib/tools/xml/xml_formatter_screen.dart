@@ -24,8 +24,8 @@ class XmlFormatterScreen extends StatefulWidget {
 
 class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
   final _controller = XmlFormatterController();
-  late final _inputController = CodeForgeController();
-  late final _outputController = CodeForgeController();
+  final _inputController = CodeForgeController();
+  final _outputController = CodeForgeController();
   final _queryController = TextEditingController();
 
   @override

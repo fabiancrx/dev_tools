@@ -24,8 +24,8 @@ class YamlFormatterScreen extends StatefulWidget {
 
 class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
   final _controller = YamlFormatterController();
-  late final _inputController = CodeForgeController();
-  late final _outputController = CodeForgeController();
+  final _inputController = CodeForgeController();
+  final _outputController = CodeForgeController();
 
   @override
   void initState() {

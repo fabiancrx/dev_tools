@@ -21,8 +21,8 @@ class JsonFormatterScreen extends StatefulWidget {
 
 class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   final _controller = JsonPageController();
-  late final CodeForgeController outputController = CodeForgeController();
-  final TextEditingController _queryController = TextEditingController();
+  final _outputController = CodeForgeController();
+  final _queryController = TextEditingController();
   String? _savedJson;
   bool _queryError = false;
   bool _hasError = false;
@@ -35,7 +35,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   void initState() {
     super.initState();
     _populate();
-    outputController.addListener(_clearError);
+    _outputController.addListener(_clearError);
     AppSettings.instance.addListener(_onSettingsChanged);
   }
 
@@ -44,8 +44,8 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   @override
   void dispose() {
     AppSettings.instance.removeListener(_onSettingsChanged);
-    outputController.removeListener(_clearError);
-    outputController.dispose();
+    _outputController.removeListener(_clearError);
+    _outputController.dispose();
     _queryController.dispose();
     _controller.dispose();
     super.dispose();
@@ -55,8 +55,8 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
     if (_hasError) {
       _errorLine = null;
       setState(() => _hasError = false);
-      outputController.removeLineDecoration(_kErrLineId);
-      outputController.removeGutterDecoration(_kErrGutterId);
+      _outputController.removeLineDecoration(_kErrLineId);
+      _outputController.removeGutterDecoration(_kErrGutterId);
     }
   }
 
@@ -70,7 +70,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
     if (_errorLine == null) return;
     final scheme = Theme.of(context).colorScheme;
     final l = (_errorLine! - 1).clamp(0, 999999);
-    outputController.addLineDecoration(
+    _outputController.addLineDecoration(
       LineDecoration(
         id: _kErrLineId,
         startLine: l,
@@ -79,7 +79,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
         color: scheme.error,
       ),
     );
-    outputController.addGutterDecoration(
+    _outputController.addGutterDecoration(
       GutterDecoration(
         id: _kErrGutterId,
         startLine: l,
@@ -105,10 +105,10 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
       _clearQuery();
       return;
     }
-    _savedJson ??= outputController.text;
+    _savedJson ??= _outputController.text;
     try {
       final result = _controller.queryJson(_savedJson!, expr);
-      outputController.text = result;
+      _outputController.text = result;
       if (_queryError) setState(() => _queryError = false);
     } catch (_) {
       if (!_queryError) setState(() => _queryError = true);
@@ -117,7 +117,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
 
   void _clearQuery() {
     if (_savedJson != null) {
-      outputController.text = _savedJson!;
+      _outputController.text = _savedJson!;
       _savedJson = null;
     }
     _queryController.clear();
@@ -127,7 +127,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   void _populate() {
     final result = _controller.process(kSampleJson);
     if (result case JsonFormatSuccess(:final output)) {
-      outputController.text = output;
+      _outputController.text = output;
     }
   }
 
@@ -145,18 +145,18 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
           FlexActionBar(
             children: <Widget>[
               YaruOptionButton(
-                onPressed: () => outputController.text = '',
+                onPressed: () => _outputController.text = '',
                 child: const Icon(Icons.clear_rounded),
               ),
               YaruOptionButton(
                 onPressed: () async {
                   final cl = await getClipboardContent();
-                  if (cl != null) outputController.text = cl;
+                  if (cl != null) _outputController.text = cl;
                 },
                 child: const Icon(Icons.paste_rounded),
               ),
               OutlinedButton(
-                onPressed: () => outputController.text = _controller.sample,
+                onPressed: () => _outputController.text = _controller.sample,
                 child: Text(l10n.sample),
               ),
               ListenableBuilder(
@@ -175,10 +175,10 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
               const Spacer(),
               ElevatedButton(
                 onPressed: () {
-                  final result = _controller.process(outputController.text);
+                  final result = _controller.process(_outputController.text);
                   switch (result) {
                     case JsonFormatSuccess(:final output):
-                      outputController.text = output;
+                      _outputController.text = output;
                       _clearError();
                     case JsonFormatError(:final message, :final line):
                       _applyError(line, message);
@@ -188,7 +188,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
               ),
               CopyButton(
                 showText: false,
-                copyCallback: () => pasteContentToClipboard(outputController.text),
+                copyCallback: () => pasteContentToClipboard(_outputController.text),
               ),
             ].interleave(const SizedBox(width: 8)),
           ),
@@ -209,7 +209,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
                 key: ValueKey(AppSettings.instance.codeEditorTheme),
                 editorTheme: _theme,
                 language: langJson,
-                controller: outputController,
+                controller: _outputController,
                 lineWrap: false,
                 enableGutter: true,
                 enableFolding: true,

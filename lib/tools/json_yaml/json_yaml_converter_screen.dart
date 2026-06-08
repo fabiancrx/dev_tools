@@ -26,8 +26,8 @@ class JsonYamlConverterScreen extends StatefulWidget {
 
 class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
   final _controller = JsonYamlConverterController();
-  late final _inputController = CodeForgeController();
-  late final _outputController = CodeForgeController();
+  final _inputController = CodeForgeController();
+  final _outputController = CodeForgeController();
 
   @override
   void initState() {
