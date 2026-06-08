@@ -13,17 +13,18 @@ class ClearTextIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: Listenable.merge([controller, focusNode]),
-        builder: (context, child) {
-          return Visibility(
-            visible: controller.text.trim().isNotEmpty && hasFocus,
-            child: IconButton(
-              onPressed: onPressed?.call ?? controller.clear,
-              tooltip: 'Clear',
-              icon: const Icon(Icons.clear),
-            ),
-          );
-        });
+      listenable: Listenable.merge([controller, focusNode]),
+      builder: (context, child) {
+        return Visibility(
+          visible: controller.text.trim().isNotEmpty && hasFocus,
+          child: IconButton(
+            onPressed: onPressed?.call ?? controller.clear,
+            tooltip: 'Clear',
+            icon: const Icon(Icons.clear),
+          ),
+        );
+      },
+    );
   }
 }
 

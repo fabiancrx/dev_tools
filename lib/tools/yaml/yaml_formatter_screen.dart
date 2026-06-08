@@ -72,36 +72,20 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
     return ToolScaffold(
       onRun: _controller.run,
       onFileDropped: (text) => _inputController.text = text,
-      actions: [
-        OutlinedButton(
-          onPressed: () => _inputController.text = kSampleYaml,
-          child: Text(l10n.sample),
-        ),
-      ],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output)),
-      ],
+      actions: [OutlinedButton(onPressed: () => _inputController.text = kSampleYaml, child: Text(l10n.sample))],
+      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: ListenableBuilder(
         listenable: _controller,
         builder: (context, _) => Column(
           children: [
             Expanded(
-              child: CodeEditorField(
-                controller: _inputController,
-                language: langYaml,
-                editorTheme: _theme,
-              ),
+              child: CodeEditorField(controller: _inputController, language: langYaml, editorTheme: _theme),
             ),
             ErrorText(_controller.error),
           ],
         ),
       ),
-      output: CodeEditorField(
-        controller: _outputController,
-        language: langYaml,
-        editorTheme: _theme,
-        readOnly: true,
-      ),
+      output: CodeEditorField(controller: _outputController, language: langYaml, editorTheme: _theme, readOnly: true),
     );
   }
 }

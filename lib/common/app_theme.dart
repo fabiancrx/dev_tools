@@ -24,20 +24,16 @@ abstract final class AppSpacing {
 /// Text('hello', style: AppTheme.of(context).monoStyle)
 /// ```
 class AppTheme extends ThemeExtension<AppTheme> {
-  const AppTheme({
-    this.monoStyle = const TextStyle(fontFamily: 'monospace', fontSize: 13),
-  });
+  const AppTheme({this.monoStyle = const TextStyle(fontFamily: 'monospace', fontSize: 13)});
 
   /// Monospace style for raw-content fields (cron expressions, MACs, token text, etc.).
   final TextStyle monoStyle;
 
   /// Convenience accessor — returns the registered extension or a safe default.
-  static AppTheme of(BuildContext context) =>
-      Theme.of(context).extension<AppTheme>() ?? const AppTheme();
+  static AppTheme of(BuildContext context) => Theme.of(context).extension<AppTheme>() ?? const AppTheme();
 
   @override
-  AppTheme copyWith({TextStyle? monoStyle}) =>
-      AppTheme(monoStyle: monoStyle ?? this.monoStyle);
+  AppTheme copyWith({TextStyle? monoStyle}) => AppTheme(monoStyle: monoStyle ?? this.monoStyle);
 
   @override
   AppTheme lerp(AppTheme? other, double t) => this;
@@ -62,8 +58,10 @@ class DirectionalSlideBuilder extends PageTransitionsBuilder {
     Widget child,
   ) {
     final position = animation.drive(
-      Tween<Offset>(begin: Offset(0, down ? 0.06 : -0.06), end: Offset.zero)
-          .chain(CurveTween(curve: Curves.fastOutSlowIn)),
+      Tween<Offset>(
+        begin: Offset(0, down ? 0.06 : -0.06),
+        end: Offset.zero,
+      ).chain(CurveTween(curve: Curves.fastOutSlowIn)),
     );
     final opacity = animation.drive(CurveTween(curve: Curves.easeIn));
     return SlideTransition(

@@ -22,9 +22,7 @@ class XmlFormatError extends XmlFormatResult {
 XmlFormatResult processXml(String input, XmlMode mode) {
   try {
     final doc = XmlDocument.parse(input);
-    final output = mode == XmlMode.minify
-        ? doc.toXmlString()
-        : doc.toXmlString(pretty: true, indent: _indent(mode));
+    final output = mode == XmlMode.minify ? doc.toXmlString() : doc.toXmlString(pretty: true, indent: _indent(mode));
     return XmlFormatSuccess(output);
   } on XmlFormatException catch (e) {
     return XmlFormatError(message: e.message, line: e.line, col: e.column);
@@ -40,18 +38,17 @@ String queryXpath(String xmlString, String expression) {
   final result = doc.xpathEvaluate(expression);
   return switch (result) {
     XPathNodeSet(:final value) when value.isEmpty => '<!-- no matches -->',
-    XPathNodeSet(:final value) =>
-      value.map((n) => n.toXmlString(pretty: true, indent: '  ')).join('\n'),
+    XPathNodeSet(:final value) => value.map((n) => n.toXmlString(pretty: true, indent: '  ')).join('\n'),
     _ => result.string,
   };
 }
 
 String _indent(XmlMode mode) => switch (mode) {
-      XmlMode.twoSpaces => '  ',
-      XmlMode.fourSpaces => '    ',
-      XmlMode.tab => '\t',
-      XmlMode.minify => '',
-    };
+  XmlMode.twoSpaces => '  ',
+  XmlMode.fourSpaces => '    ',
+  XmlMode.tab => '\t',
+  XmlMode.minify => '',
+};
 
 const kSampleXml = '''<?xml version="1.0" encoding="UTF-8"?>
 <bookstore><book category="cooking"><title lang="en">Everyday Italian</title><author>Giada De Laurentiis</author><year>2005</year><price>30.00</price></book><book category="children"><title lang="en">Harry Potter</title><author>J K. Rowling</author><year>2005</year><price>29.99</price></book></bookstore>''';

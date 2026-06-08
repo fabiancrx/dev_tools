@@ -25,9 +25,9 @@ class SplitWrap extends StatefulWidget {
     required this.initialFractions,
     this.minSizes,
     this.splitters,
-  })  : assert(children.length >= 2),
-        assert(initialFractions.length >= 2),
-        assert(children.length == initialFractions.length) {
+  }) : assert(children.length >= 2),
+       assert(initialFractions.length >= 2),
+       assert(children.length == initialFractions.length) {
     _verifyFractionsSumTo1(initialFractions);
     if (minSizes != null) {
       assert(minSizes!.length == children.length);
@@ -258,11 +258,7 @@ class _SplitWrapState extends State<SplitWrap> {
           ),
       ]);
     }
-    return Flex(
-      direction: widget.axis,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: children,
-    );
+    return Flex(direction: widget.axis, crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
   }
 
   double _totalSplitterSize() {
@@ -294,11 +290,7 @@ class DefaultSplitter extends StatelessWidget {
       child: Align(
         widthFactor: 0.5,
         heightFactor: 0.5,
-        child: Icon(
-          Icons.drag_handle,
-          size: iconSize,
-          color: Theme.of(context).focusColor,
-        ),
+        child: Icon(Icons.drag_handle, size: iconSize, color: Theme.of(context).focusColor),
       ),
     );
   }

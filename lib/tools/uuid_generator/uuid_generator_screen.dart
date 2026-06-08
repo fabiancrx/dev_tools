@@ -33,37 +33,39 @@ class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
           children: [
             ListenableBuilder(
               listenable: _controller,
-              builder: (_, _) => FlexActionBar(children: [
-                ...UuidVersion.values.map((v) => YaruRadioButton<UuidVersion>(
+              builder: (_, _) => FlexActionBar(
+                children: [
+                  ...UuidVersion.values.map(
+                    (v) => YaruRadioButton<UuidVersion>(
                       value: v,
                       groupValue: _controller.version,
                       onChanged: (_) => _controller.setVersion(v),
                       title: Text(v.label),
-                    )),
-                const Spacer(),
-                Tooltip(
-                  message: 'Number of UUIDs',
-                  child: SizedBox(
-                    width: 80,
-                    child: TextField(
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Count'),
-                      controller: _countTec,
-                      onSubmitted: (v) => _controller.setCount(int.tryParse(v) ?? 5),
                     ),
                   ),
-                ),
-                const SizedBox.square(dimension: 8),
-                IconButton.filled(
-                  onPressed: _controller.generate,
-                  icon: const Icon(Icons.refresh),
-                  tooltip: 'Generate',
-                ),
-                CopyButton(
-                  copyCallback: () => pasteContentToClipboard(_controller.uuids.join('\n')),
-                ),
-              ]),
+                  const Spacer(),
+                  Tooltip(
+                    message: 'Number of UUIDs',
+                    child: SizedBox(
+                      width: 80,
+                      child: TextField(
+                        textAlign: TextAlign.center,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(labelText: 'Count'),
+                        controller: _countTec,
+                        onSubmitted: (v) => _controller.setCount(int.tryParse(v) ?? 5),
+                      ),
+                    ),
+                  ),
+                  const SizedBox.square(dimension: 8),
+                  IconButton.filled(
+                    onPressed: _controller.generate,
+                    icon: const Icon(Icons.refresh),
+                    tooltip: 'Generate',
+                  ),
+                  CopyButton(copyCallback: () => pasteContentToClipboard(_controller.uuids.join('\n'))),
+                ],
+              ),
             ),
             Expanded(
               child: ListenableBuilder(
@@ -79,18 +81,12 @@ class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
                         Expanded(
                           child: InputDecorator(
                             decoration: const InputDecoration(isDense: true),
-                            child: SelectableText(
-                              uuid,
-                              style: const TextStyle(fontFamily: 'monospace'),
-                            ),
+                            child: SelectableText(uuid, style: const TextStyle(fontFamily: 'monospace')),
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 6),
-                          child: CopyButton(
-                            showText: false,
-                            copyCallback: () => pasteContentToClipboard(uuid),
-                          ),
+                          child: CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(uuid)),
                         ),
                       ],
                     );

@@ -48,10 +48,7 @@ class _AppState extends State<App> with WindowListener {
       builder: (context, child) {
         final variantName = AppSettings.instance.accentVariant;
         final variant = variantName != null
-            ? YaruVariant.values.firstWhere(
-                (v) => v.name == variantName,
-                orElse: () => YaruVariant.orange,
-              )
+            ? YaruVariant.values.firstWhere((v) => v.name == variantName, orElse: () => YaruVariant.orange)
             : null; // null → auto-detect from OS (Linux GTK) or default orange
         final compact = AppSettings.instance.compactMode;
         return YaruTheme(
@@ -75,11 +72,8 @@ class _AppState extends State<App> with WindowListener {
               home: switch (_toolOrder) {
                 null => const SizedBox.shrink(),
                 final order => DropdownButtonHideUnderline(
-                    child: AdaptiveNavigationPane(
-                      toolOrder: order,
-                      clipboardRecognizer: _clipboardRecognizer,
-                    ),
-                  ),
+                  child: AdaptiveNavigationPane(toolOrder: order, clipboardRecognizer: _clipboardRecognizer),
+                ),
               },
             );
           },

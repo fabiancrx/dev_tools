@@ -35,14 +35,14 @@ enum ToolCategory { encoders, formatters, converters, generators, inspectors, ne
 
 extension ToolCategoryX on ToolCategory {
   String get displayName => switch (this) {
-        ToolCategory.encoders => 'Encoders',
-        ToolCategory.formatters => 'Formatters',
-        ToolCategory.converters => 'Converters',
-        ToolCategory.generators => 'Generators',
-        ToolCategory.inspectors => 'Inspectors',
-        ToolCategory.network => 'Network',
-        ToolCategory.reference => 'Reference',
-      };
+    ToolCategory.encoders => 'Encoders',
+    ToolCategory.formatters => 'Formatters',
+    ToolCategory.converters => 'Converters',
+    ToolCategory.generators => 'Generators',
+    ToolCategory.inspectors => 'Inspectors',
+    ToolCategory.network => 'Network',
+    ToolCategory.reference => 'Reference',
+  };
 }
 
 /// Returns the "obvious" transform of [input] for this tool — used by tray
@@ -453,8 +453,7 @@ class _QueryStringDetector implements ClipboardDetector {
     if (trimmed.isEmpty) return false;
     // Contains key=value pairs separated by &
     final withoutLeadingQ = trimmed.startsWith('?') ? trimmed.substring(1) : trimmed;
-    return RegExp(r'^[^&=\s]+=.+(&[^&=\s]+=.*)*$').hasMatch(withoutLeadingQ) &&
-        !trimmed.startsWith('{');
+    return RegExp(r'^[^&=\s]+=.+(&[^&=\s]+=.*)*$').hasMatch(withoutLeadingQ) && !trimmed.startsWith('{');
   }
 }
 
@@ -467,9 +466,7 @@ class _UuidDetector implements ClipboardDetector {
   @override
   bool canHandle(String input) {
     final trimmed = input.trim();
-    return RegExp(
-      r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
-    ).hasMatch(trimmed);
+    return RegExp(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$').hasMatch(trimmed);
   }
 }
 
@@ -483,8 +480,7 @@ class _CronDetector implements ClipboardDetector {
   bool canHandle(String input) {
     final parts = input.trim().split(RegExp(r'\s+'));
     if (parts.length != 5) return false;
-    return RegExp(r'^[\d*/,\-]+$').hasMatch(parts[0]) &&
-        RegExp(r'^[\d*/,\-]+$').hasMatch(parts[1]);
+    return RegExp(r'^[\d*/,\-]+$').hasMatch(parts[0]) && RegExp(r'^[\d*/,\-]+$').hasMatch(parts[1]);
   }
 }
 

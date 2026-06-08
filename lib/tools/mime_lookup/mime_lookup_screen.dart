@@ -92,14 +92,8 @@ class _MimeLookupScreenState extends State<MimeLookupScreen> {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    title: Text(
-                      entry.mimeType,
-                      style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
-                    ),
-                    subtitle: Text(
-                      entry.category,
-                      style: TextStyle(fontSize: 11, color: color),
-                    ),
+                    title: Text(entry.mimeType, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
+                    subtitle: Text(entry.category, style: TextStyle(fontSize: 11, color: color)),
                     trailing: IconButton(
                       icon: const Icon(Icons.copy, size: 16),
                       tooltip: 'Copy MIME type',

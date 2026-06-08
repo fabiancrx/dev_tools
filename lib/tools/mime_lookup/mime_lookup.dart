@@ -6,8 +6,7 @@ class MimeEntry {
 
   String get category => mimeType.split('/').first;
 
-  bool matches(String q) =>
-      extension.contains(q) || mimeType.contains(q);
+  bool matches(String q) => extension.contains(q) || mimeType.contains(q);
 }
 
 const List<MimeEntry> mimeEntries = [

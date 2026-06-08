@@ -93,16 +93,16 @@ String describeExpression(String expression) {
   final timePart = (hr == '*' && min == '*')
       ? 'every minute'
       : hr == '*'
-          ? 'at minute $min of every hour'
-          : min == '*'
-              ? 'every minute of hour $hr'
-              : 'at $hr:${min.padLeft(2, '0')}';
+      ? 'at minute $min of every hour'
+      : min == '*'
+      ? 'every minute of hour $hr'
+      : 'at $hr:${min.padLeft(2, '0')}';
 
   final dayPart = dom == '*' && dow == '*'
       ? 'every day'
       : dom != '*'
-          ? 'on day $dom of the month'
-          : 'on ${_dowName(dow)}';
+      ? 'on day $dom of the month'
+      : 'on ${_dowName(dow)}';
 
   final monthPart = mon == '*' ? '' : 'in ${_monthName(mon)}';
 
@@ -117,7 +117,21 @@ String _dowName(String field) {
 }
 
 String _monthName(String field) {
-  const names = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const names = [
+    '',
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
   final idx = int.tryParse(field);
   if (idx != null && idx >= 1 && idx <= 12) return names[idx];
   return field;

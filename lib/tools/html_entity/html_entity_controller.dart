@@ -47,7 +47,7 @@ class HtmlEntityController extends ChangeNotifier {
   }
 
   String _computeOutput(String input) => switch (_mode) {
-        HtmlEntityMode.encode => encodeHtml(input, encodeNonAscii: _encodeNonAscii),
-        HtmlEntityMode.decode => decodeHtml(input),
-      };
+    HtmlEntityMode.encode => encodeHtml(input, encodeNonAscii: _encodeNonAscii),
+    HtmlEntityMode.decode => decodeHtml(input),
+  };
 }

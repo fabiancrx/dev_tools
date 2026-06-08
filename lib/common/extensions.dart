@@ -1,9 +1,6 @@
 extension ListUtils<T> on List<T> {
   List<T> interleave(T separator) => [
-    for (var i = 0; i < length; i++) ...[
-      this[i],
-      if (i < length - 1) separator,
-    ],
+    for (var i = 0; i < length; i++) ...[this[i], if (i < length - 1) separator],
   ];
 }
 

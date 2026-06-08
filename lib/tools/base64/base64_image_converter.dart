@@ -113,10 +113,7 @@ class _Base64ImageConverterScreenState extends State<Base64ImageConverterScreen>
                     const Spacer(),
                     Tooltip(
                       message: l10n.loadFile,
-                      child: YaruOptionButton(
-                        onPressed: _controller.loadImage,
-                        child: const Icon(Icons.upload_file),
-                      ),
+                      child: YaruOptionButton(onPressed: _controller.loadImage, child: const Icon(Icons.upload_file)),
                     ),
                     const SizedBox.square(dimension: 8),
                     Tooltip(
@@ -132,9 +129,9 @@ class _Base64ImageConverterScreenState extends State<Base64ImageConverterScreen>
                             try {
                               await File(outputFile).writeAsBytes(_controller.imageBytes);
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text(context.l10n.imageSaved)),
-                                );
+                                ScaffoldMessenger.of(
+                                  context,
+                                ).showSnackBar(SnackBar(content: Text(context.l10n.imageSaved)));
                               }
                             } catch (e, st) {
                               debugPrint('$e\n$st');
@@ -210,12 +207,7 @@ class _Base64ImageConverterScreenState extends State<Base64ImageConverterScreen>
 }
 
 class _ImageContextMenu extends StatelessWidget {
-  const _ImageContextMenu({
-    required this.child,
-    required this.onCopy,
-    required this.onClear,
-    required this.enabled,
-  });
+  const _ImageContextMenu({required this.child, required this.onCopy, required this.onClear, required this.enabled});
 
   final Widget child;
   final VoidCallback onCopy;
@@ -295,11 +287,15 @@ class _DropZoneState extends State<_DropZone> {
   Future<void> _onPerformDrop(PerformDropEvent event) async {
     final reader = event.session.items.first.dataReader;
     if (reader == null) return;
-    reader.getFile(null, (DataReaderFile file) async {
-      widget.onImageDrop(await file.readAll());
-    }, onError: (error) {
-      debugPrint('Error reading value from clipboard $error');
-    });
+    reader.getFile(
+      null,
+      (DataReaderFile file) async {
+        widget.onImageDrop(await file.readAll());
+      },
+      onError: (error) {
+        debugPrint('Error reading value from clipboard $error');
+      },
+    );
   }
 
   DropOperation _onDropOver(DropOverEvent event) {

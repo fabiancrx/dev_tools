@@ -70,11 +70,7 @@ class _QueryStringScreenState extends State<QueryStringScreen> {
         maxLines: null,
         minLines: null,
       ),
-      output: OutputTextField(
-        controller: _outputTec,
-        label: l10n.output,
-        saveExtension: 'json',
-      ),
+      output: OutputTextField(controller: _outputTec, label: l10n.output, saveExtension: 'json'),
     );
   }
 }

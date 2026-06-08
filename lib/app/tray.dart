@@ -61,12 +61,16 @@ class TrayService with TrayListener {
   }
 
   Future<void> _refreshMenu() async {
-    await trayManager.setContextMenu(Menu(items: [
-      MenuItem(key: 'show', label: 'Show Dash Tools  (${PlatformKeys.toggleWindow})'),
-      MenuItem(key: 'transform', label: 'Transform clipboard with best-match tool'),
-      MenuItem.separator(),
-      MenuItem(key: 'quit', label: 'Quit'),
-    ]));
+    await trayManager.setContextMenu(
+      Menu(
+        items: [
+          MenuItem(key: 'show', label: 'Show Dash Tools  (${PlatformKeys.toggleWindow})'),
+          MenuItem(key: 'transform', label: 'Transform clipboard with best-match tool'),
+          MenuItem.separator(),
+          MenuItem(key: 'quit', label: 'Quit'),
+        ],
+      ),
+    );
   }
 
   Future<void> _toggleWindow() async {

@@ -52,9 +52,7 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
       }
     });
     _controller.addListener(() {
-      _inputTec.setRanges(
-        _controller.result.matches.map((m) => (m.start, m.end)).toList(),
-      );
+      _inputTec.setRanges(_controller.result.matches.map((m) => (m.start, m.end)).toList());
     });
   }
 
@@ -90,10 +88,7 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
                     child: TextField(
                       controller: _inputTec,
                       textAlignVertical: TextAlignVertical.top,
-                      decoration: const InputDecoration(
-                        labelText: 'Test input',
-                        alignLabelWithHint: true,
-                      ),
+                      decoration: const InputDecoration(labelText: 'Test input', alignLabelWithHint: true),
                       expands: true,
                       maxLines: null,
                       minLines: null,
@@ -115,10 +110,7 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
               const SizedBox(width: 8),
               const VerticalDivider(width: 1),
               const SizedBox(width: 8),
-              const SizedBox(
-                width: 340,
-                child: _CheatsheetPanel(),
-              ),
+              const SizedBox(width: 340, child: _CheatsheetPanel()),
             ],
           ],
         ),
@@ -179,16 +171,8 @@ class _PatternSection extends StatelessWidget {
                         selected: controller.multiLine,
                         onSelected: controller.setMultiLine,
                       ),
-                      _FlagChip(
-                        label: 'Dot-all',
-                        selected: controller.dotAll,
-                        onSelected: controller.setDotAll,
-                      ),
-                      _FlagChip(
-                        label: 'Unicode',
-                        selected: controller.unicode,
-                        onSelected: controller.setUnicode,
-                      ),
+                      _FlagChip(label: 'Dot-all', selected: controller.dotAll, onSelected: controller.setDotAll),
+                      _FlagChip(label: 'Unicode', selected: controller.unicode, onSelected: controller.setUnicode),
                     ],
                   ),
                 ),
@@ -209,11 +193,7 @@ class _PatternSection extends StatelessWidget {
 }
 
 class _FlagChip extends StatelessWidget {
-  const _FlagChip({
-    required this.label,
-    required this.selected,
-    required this.onSelected,
-  });
+  const _FlagChip({required this.label, required this.selected, required this.onSelected});
 
   final String label;
   final bool selected;
@@ -246,7 +226,9 @@ class _MatchList extends StatelessWidget {
       return const Center(child: Text('Enter a regular expression above'));
     }
     if (result.error != null) {
-      return Center(child: Text('Fix the pattern to see matches', style: TextStyle(color: scheme.onSurfaceVariant)));
+      return Center(
+        child: Text('Fix the pattern to see matches', style: TextStyle(color: scheme.onSurfaceVariant)),
+      );
     }
     if (result.matches.isEmpty) {
       return Center(
@@ -295,10 +277,7 @@ class _MatchTile extends StatelessWidget {
           Container(
             width: 28,
             alignment: Alignment.center,
-            child: Text(
-              '${index + 1}',
-              style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
-            ),
+            child: Text('${index + 1}', style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -318,20 +297,13 @@ class _MatchTile extends StatelessWidget {
                   for (int i = 0; i < match.groups.length; i++)
                     Text(
                       'Group ${i + 1}: ${match.groups[i] ?? '(null)'}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontFamily: 'monospace',
-                        color: scheme.onSurfaceVariant,
-                      ),
+                      style: TextStyle(fontSize: 12, fontFamily: 'monospace', color: scheme.onSurfaceVariant),
                     ),
                 ],
               ],
             ),
           ),
-          Text(
-            '${match.start}–${match.end}',
-            style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
-          ),
+          Text('${match.start}–${match.end}', style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
         ],
       ),
     );
@@ -367,10 +339,7 @@ class _SectionTile extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
-          child: Text(
-            section.title,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary),
-          ),
+          child: Text(section.title, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary)),
         ),
         for (final (expr, desc) in section.entries)
           Padding(
@@ -502,10 +471,12 @@ class _HighlightController extends TextEditingController {
         spans.add(TextSpan(text: text.substring(cursor, s), style: style));
       }
       if (e > s) {
-        spans.add(TextSpan(
-          text: text.substring(s, e),
-          style: (style ?? const TextStyle()).copyWith(backgroundColor: highlightColor),
-        ));
+        spans.add(
+          TextSpan(
+            text: text.substring(s, e),
+            style: (style ?? const TextStyle()).copyWith(backgroundColor: highlightColor),
+          ),
+        );
       }
       cursor = e;
     }

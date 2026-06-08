@@ -24,22 +24,32 @@ class _JwtTokenController extends TextEditingController {
   _JwtTokenController({String text = ''}) : super(text: text);
 
   @override
-  TextSpan buildTextSpan({
-    required BuildContext context,
-    TextStyle? style,
-    required bool withComposing,
-  }) {
+  TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) {
     final parts = text.split('.');
     if (parts.length != 3) return TextSpan(text: text, style: style);
 
-    const dot = TextSpan(text: '.', style: TextStyle(color: _dotColor));
-    return TextSpan(children: [
-      TextSpan(text: parts[0], style: style?.copyWith(color: _headerColor)),
-      dot,
-      TextSpan(text: parts[1], style: style?.copyWith(color: _payloadColor)),
-      dot,
-      TextSpan(text: parts[2], style: style?.copyWith(color: _signatureColor)),
-    ]);
+    const dot = TextSpan(
+      text: '.',
+      style: TextStyle(color: _dotColor),
+    );
+    return TextSpan(
+      children: [
+        TextSpan(
+          text: parts[0],
+          style: style?.copyWith(color: _headerColor),
+        ),
+        dot,
+        TextSpan(
+          text: parts[1],
+          style: style?.copyWith(color: _payloadColor),
+        ),
+        dot,
+        TextSpan(
+          text: parts[2],
+          style: style?.copyWith(color: _signatureColor),
+        ),
+      ],
+    );
   }
 }
 
@@ -52,8 +62,7 @@ class JwtScreen extends StatefulWidget {
   State<JwtScreen> createState() => _JwtScreenState();
 }
 
-class _JwtScreenState extends State<JwtScreen>
-    with SingleTickerProviderStateMixin {
+class _JwtScreenState extends State<JwtScreen> with SingleTickerProviderStateMixin {
   late final _controller = JwtController();
   late final _tokenTec = _JwtTokenController(text: _controller.token);
   late final _secretTec = TextEditingController(text: _controller.secret);
@@ -154,23 +163,14 @@ class _ActionBar extends StatelessWidget {
             child: const Icon(Icons.paste_rounded),
           ),
         ),
-        CopyButton(
-          showText: false,
-          copyCallback: () => pasteContentToClipboard(controller.token),
-        ),
+        CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(controller.token)),
         Tooltip(
           message: 'Clear',
-          child: YaruOptionButton(
-            onPressed: controller.clear,
-            child: const Icon(Icons.clear_rounded),
-          ),
+          child: YaruOptionButton(onPressed: controller.clear, child: const Icon(Icons.clear_rounded)),
         ),
         Tooltip(
           message: 'Load sample token',
-          child: YaruOptionButton(
-            onPressed: controller.populate,
-            child: const Icon(Icons.data_object_rounded),
-          ),
+          child: YaruOptionButton(onPressed: controller.populate, child: const Icon(Icons.data_object_rounded)),
         ),
         const Spacer(),
         TabBar(
@@ -251,8 +251,7 @@ class _DecodeTab extends StatelessWidget {
                                   tabController.animateTo(1);
                                 },
                                 icon: const Icon(Icons.edit_outlined, size: 14),
-                                label: Text(l10n.jwtEditInEncoder,
-                                    style: const TextStyle(fontSize: 12)),
+                                label: Text(l10n.jwtEditInEncoder, style: const TextStyle(fontSize: 12)),
                               ),
                             ),
                         ],
@@ -280,16 +279,16 @@ class _DecodeTab extends StatelessWidget {
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.warning_amber_rounded,
-                                  color: Theme.of(context).colorScheme.onErrorContainer,
-                                  size: 18),
+                              Icon(
+                                Icons.warning_amber_rounded,
+                                color: Theme.of(context).colorScheme.onErrorContainer,
+                                size: 18,
+                              ),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   l10n.jwtInsecureAlgorithmWarning,
-                                  style: TextStyle(
-                                      color: Theme.of(context).colorScheme.onErrorContainer,
-                                      fontSize: 13),
+                                  style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer, fontSize: 13),
                                 ),
                               ),
                             ],
@@ -307,44 +306,43 @@ class _DecodeTab extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             if (controller.issuedDate case final iat?)
-                              Text(l10n.issuedOn(formatDateTime(iat)),
-                                  style: Theme.of(context).textTheme.bodyLarge),
+                              Text(l10n.issuedOn(formatDateTime(iat)), style: Theme.of(context).textTheme.bodyLarge),
                             if (controller.notBeforeDate case final nbf?)
                               nbf.isAfter(DateTime.now())
                                   ? Row(
                                       children: [
-                                        Icon(Icons.schedule_rounded,
-                                            size: 14,
-                                            color: Theme.of(context).colorScheme.error),
+                                        Icon(
+                                          Icons.schedule_rounded,
+                                          size: 14,
+                                          color: Theme.of(context).colorScheme.error,
+                                        ),
                                         const SizedBox(width: 4),
                                         Expanded(
                                           child: Text(
                                             '${l10n.jwtNotValidBefore(formatDateTime(nbf))} — ${l10n.jwtNotYetValid}',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodyLarge
-                                                ?.copyWith(
-                                                    color: Theme.of(context).colorScheme.error),
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.error),
                                           ),
                                         ),
                                       ],
                                     )
-                                  : Text(l10n.jwtNotValidBefore(formatDateTime(nbf)),
-                                      style: Theme.of(context).textTheme.bodyLarge),
+                                  : Text(
+                                      l10n.jwtNotValidBefore(formatDateTime(nbf)),
+                                      style: Theme.of(context).textTheme.bodyLarge,
+                                    ),
                             if (controller.expirationDate case final exp?)
                               exp.isBefore(DateTime.now())
                                   ? Text(
                                       l10n.expiredOn(formatDateTime(exp)),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyLarge
-                                          ?.copyWith(color: Theme.of(context).colorScheme.error),
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.error),
                                     )
                                   : DefaultTextStyle(
-                                      style: (Theme.of(context).textTheme.bodyLarge ??
-                                              const TextStyle())
-                                          .copyWith(
-                                              color: Theme.of(context).colorScheme.success),
+                                      style: (Theme.of(context).textTheme.bodyLarge ?? const TextStyle()).copyWith(
+                                        color: Theme.of(context).colorScheme.success,
+                                      ),
                                       child: TimeRemaining(
                                         text: (d) => l10n.expiresOn(formatDateTime(exp), d),
                                         duration: exp.difference(DateTime.now()),
@@ -364,12 +362,7 @@ class _DecodeTab extends StatelessWidget {
                   children: [
                     const SizedBox(height: 4),
                     if (jwt?.header case final header?)
-                      _JwtDetails(
-                        data: header,
-                        title: l10n.jwtHeader,
-                        color: _headerColor,
-                        initialBreakdown: false,
-                      ),
+                      _JwtDetails(data: header, title: l10n.jwtHeader, color: _headerColor, initialBreakdown: false),
                     if (jwt != null) ...[
                       const SizedBox(height: 8),
                       _JwtDetails(
@@ -401,23 +394,11 @@ class _ColorLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _LegendDot(
-          color: _headerColor,
-          label: 'Header',
-          tooltip: 'Base64URL encoded header — algorithm & token type',
-        ),
+        _LegendDot(color: _headerColor, label: 'Header', tooltip: 'Base64URL encoded header — algorithm & token type'),
         const SizedBox(width: 16),
-        _LegendDot(
-          color: _payloadColor,
-          label: 'Payload',
-          tooltip: 'Base64URL encoded payload — your claims',
-        ),
+        _LegendDot(color: _payloadColor, label: 'Payload', tooltip: 'Base64URL encoded payload — your claims'),
         const SizedBox(width: 16),
-        _LegendDot(
-          color: _signatureColor,
-          label: 'Signature',
-          tooltip: 'Cryptographic signature of header.payload',
-        ),
+        _LegendDot(color: _signatureColor, label: 'Signature', tooltip: 'Cryptographic signature of header.payload'),
       ],
     );
   }
@@ -443,7 +424,10 @@ class _LegendDot extends StatelessWidget {
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           const SizedBox(width: 5),
-          Text(label, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w500)),
+          Text(
+            label,
+            style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w500),
+          ),
         ],
       ),
     );
@@ -463,34 +447,31 @@ class _StatusBadge extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final alg = controller.jwt?.header?['alg'] as String?;
 
-    final (icon, label, color, tooltip) = switch ((
-      controller.jwt != null,
-      controller.signatureValid,
-    )) {
+    final (icon, label, color, tooltip) = switch ((controller.jwt != null, controller.signatureValid)) {
       (false, _) => (
-          Icons.cancel_outlined,
-          l10n.jwtInvalid,
-          cs.error,
-          'Token structure is malformed or not a valid JWT',
-        ),
+        Icons.cancel_outlined,
+        l10n.jwtInvalid,
+        cs.error,
+        'Token structure is malformed or not a valid JWT',
+      ),
       (true, true) => (
-          Icons.verified_outlined,
-          l10n.jwtSignatureVerified,
-          cs.success,
-          'Signature is valid — verified using the provided HMAC secret',
-        ),
+        Icons.verified_outlined,
+        l10n.jwtSignatureVerified,
+        cs.success,
+        'Signature is valid — verified using the provided HMAC secret',
+      ),
       (true, false) => (
-          Icons.gpp_bad_outlined,
-          l10n.jwtSignatureInvalid,
-          cs.error,
-          'Signature check failed — the secret or token is incorrect',
-        ),
+        Icons.gpp_bad_outlined,
+        l10n.jwtSignatureInvalid,
+        cs.error,
+        'Signature check failed — the secret or token is incorrect',
+      ),
       (true, null) => (
-          Icons.check_circle_outline,
-          l10n.jwtValid,
-          cs.success,
-          'Token structure is valid — enter a secret to verify the signature',
-        ),
+        Icons.check_circle_outline,
+        l10n.jwtValid,
+        cs.success,
+        'Token structure is valid — enter a secret to verify the signature',
+      ),
     };
 
     return Row(
@@ -502,14 +483,14 @@ class _StatusBadge extends StatelessWidget {
             children: [
               Icon(icon, color: color, size: 16),
               const SizedBox(width: 6),
-              Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w600)),
+              Text(
+                label,
+                style: TextStyle(color: color, fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ),
-        if (alg != null) ...[
-          const SizedBox(width: 12),
-          _AlgorithmPill(alg: alg),
-        ],
+        if (alg != null) ...[const SizedBox(width: 12), _AlgorithmPill(alg: alg)],
       ],
     );
   }
@@ -523,28 +504,26 @@ class _AlgorithmPill extends StatelessWidget {
   const _AlgorithmPill({required this.alg});
 
   String get _tooltip => switch (alg.toUpperCase()) {
-        'HS256' => 'HMAC with SHA-256 — symmetric key',
-        'HS384' => 'HMAC with SHA-384 — symmetric key',
-        'HS512' => 'HMAC with SHA-512 — symmetric key',
-        'RS256' => 'RSA PKCS#1 with SHA-256 — asymmetric key',
-        'RS384' => 'RSA PKCS#1 with SHA-384 — asymmetric key',
-        'RS512' => 'RSA PKCS#1 with SHA-512 — asymmetric key',
-        'ES256' => 'ECDSA with P-256 and SHA-256 — asymmetric key',
-        'ES384' => 'ECDSA with P-384 and SHA-384 — asymmetric key',
-        'ES512' => 'ECDSA with P-521 and SHA-512 — asymmetric key',
-        'PS256' => 'RSA-PSS with SHA-256 — asymmetric key',
-        'PS384' => 'RSA-PSS with SHA-384 — asymmetric key',
-        'PS512' => 'RSA-PSS with SHA-512 — asymmetric key',
-        'NONE' || 'none' => '⚠ No digital signature — insecure, never use in production',
-        _ => 'Algorithm: $alg',
-      };
+    'HS256' => 'HMAC with SHA-256 — symmetric key',
+    'HS384' => 'HMAC with SHA-384 — symmetric key',
+    'HS512' => 'HMAC with SHA-512 — symmetric key',
+    'RS256' => 'RSA PKCS#1 with SHA-256 — asymmetric key',
+    'RS384' => 'RSA PKCS#1 with SHA-384 — asymmetric key',
+    'RS512' => 'RSA PKCS#1 with SHA-512 — asymmetric key',
+    'ES256' => 'ECDSA with P-256 and SHA-256 — asymmetric key',
+    'ES384' => 'ECDSA with P-384 and SHA-384 — asymmetric key',
+    'ES512' => 'ECDSA with P-521 and SHA-512 — asymmetric key',
+    'PS256' => 'RSA-PSS with SHA-256 — asymmetric key',
+    'PS384' => 'RSA-PSS with SHA-384 — asymmetric key',
+    'PS512' => 'RSA-PSS with SHA-512 — asymmetric key',
+    'NONE' || 'none' => '⚠ No digital signature — insecure, never use in production',
+    _ => 'Algorithm: $alg',
+  };
 
   @override
   Widget build(BuildContext context) {
     final isInsecure = alg.toLowerCase() == 'none';
-    final color = isInsecure
-        ? Theme.of(context).colorScheme.error
-        : Theme.of(context).colorScheme.outline;
+    final color = isInsecure ? Theme.of(context).colorScheme.error : Theme.of(context).colorScheme.outline;
 
     return Tooltip(
       message: _tooltip,
@@ -576,9 +555,7 @@ class _SignatureSection extends StatelessWidget {
     final l10n = context.l10n;
     return YaruSection(
       headline: Row(
-        children: [
-          Text(l10n.jwtVerifySignature, style: const TextStyle(color: _signatureColor)),
-        ],
+        children: [Text(l10n.jwtVerifySignature, style: const TextStyle(color: _signatureColor))],
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -587,10 +564,7 @@ class _SignatureSection extends StatelessWidget {
           children: [
             TextField(
               controller: secretTec,
-              decoration: InputDecoration(
-                label: Text(l10n.jwtSecret),
-                hintText: 'your-256-bit-secret',
-              ),
+              decoration: InputDecoration(label: Text(l10n.jwtSecret), hintText: 'your-256-bit-secret'),
             ),
             const SizedBox(height: 8),
             Tooltip(
@@ -598,10 +572,7 @@ class _SignatureSection extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Checkbox(
-                    value: controller.isBase64Secret,
-                    onChanged: (v) => controller.setBase64Secret(v ?? false),
-                  ),
+                  Checkbox(value: controller.isBase64Secret, onChanged: (v) => controller.setBase64Secret(v ?? false)),
                   Text(l10n.jwtSecretBase64),
                 ],
               ),
@@ -661,10 +632,7 @@ class _EncodeTab extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     YaruSection(
-                      headline: Text(
-                        l10n.jwtVerifySignature,
-                        style: const TextStyle(color: _signatureColor),
-                      ),
+                      headline: Text(l10n.jwtVerifySignature, style: const TextStyle(color: _signatureColor)),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         child: Column(
@@ -672,10 +640,7 @@ class _EncodeTab extends StatelessWidget {
                           children: [
                             TextField(
                               controller: secretTec,
-                              decoration: InputDecoration(
-                                label: Text(l10n.jwtSecret),
-                                hintText: 'your-256-bit-secret',
-                              ),
+                              decoration: InputDecoration(label: Text(l10n.jwtSecret), hintText: 'your-256-bit-secret'),
                             ),
                             const SizedBox(height: 8),
                             Row(
@@ -728,8 +693,7 @@ class _EncodeTab extends StatelessWidget {
                           if (controller.encodedResult.isNotEmpty)
                             CopyButton(
                               showText: false,
-                              copyCallback: () =>
-                                  pasteContentToClipboard(controller.encodedResult),
+                              copyCallback: () => pasteContentToClipboard(controller.encodedResult),
                             ),
                         ],
                       ),
@@ -740,8 +704,7 @@ class _EncodeTab extends StatelessWidget {
                                 controller.secret.isEmpty
                                     ? 'Enter a secret to generate a token'
                                     : 'Invalid payload or header JSON',
-                                style: TextStyle(
-                                    color: Theme.of(context).colorScheme.outline),
+                                style: TextStyle(color: Theme.of(context).colorScheme.outline),
                               )
                             : _ColoredToken(token: controller.encodedResult),
                       ),
@@ -768,32 +731,33 @@ class _ColoredToken extends StatelessWidget {
   Widget build(BuildContext context) {
     final parts = token.split('.');
     if (parts.length != 3) {
-      return SelectableText(token,
-          style: const TextStyle(fontFamily: 'monospace', fontSize: 13));
+      return SelectableText(token, style: const TextStyle(fontFamily: 'monospace', fontSize: 13));
     }
     return SelectableText.rich(
-      TextSpan(children: [
-        TextSpan(
+      TextSpan(
+        children: [
+          TextSpan(
             text: parts[0],
-            style: const TextStyle(
-                color: _headerColor, fontFamily: 'monospace', fontSize: 13)),
-        const TextSpan(
+            style: const TextStyle(color: _headerColor, fontFamily: 'monospace', fontSize: 13),
+          ),
+          const TextSpan(
             text: '.',
-            style: TextStyle(
-                color: _dotColor, fontFamily: 'monospace', fontSize: 13)),
-        TextSpan(
+            style: TextStyle(color: _dotColor, fontFamily: 'monospace', fontSize: 13),
+          ),
+          TextSpan(
             text: parts[1],
-            style: const TextStyle(
-                color: _payloadColor, fontFamily: 'monospace', fontSize: 13)),
-        const TextSpan(
+            style: const TextStyle(color: _payloadColor, fontFamily: 'monospace', fontSize: 13),
+          ),
+          const TextSpan(
             text: '.',
-            style: TextStyle(
-                color: _dotColor, fontFamily: 'monospace', fontSize: 13)),
-        TextSpan(
+            style: TextStyle(color: _dotColor, fontFamily: 'monospace', fontSize: 13),
+          ),
+          TextSpan(
             text: parts[2],
-            style: const TextStyle(
-                color: _signatureColor, fontFamily: 'monospace', fontSize: 13)),
-      ]),
+            style: const TextStyle(color: _signatureColor, fontFamily: 'monospace', fontSize: 13),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -855,12 +819,7 @@ class _JwtDetails extends StatefulWidget {
   final Color color;
   final bool initialBreakdown;
 
-  const _JwtDetails({
-    required this.data,
-    required this.title,
-    required this.color,
-    this.initialBreakdown = true,
-  });
+  const _JwtDetails({required this.data, required this.title, required this.color, this.initialBreakdown = true});
 
   @override
   State<_JwtDetails> createState() => _JwtDetailsState();
@@ -884,19 +843,13 @@ class _JwtDetailsState extends State<_JwtDetails> {
               Tooltip(
                 message: _showBreakdown ? l10n.jwtShowJson : l10n.jwtClaimsBreakdown,
                 child: IconButton(
-                  icon: Icon(
-                    _showBreakdown ? Icons.code_rounded : Icons.table_rows_outlined,
-                    size: 16,
-                  ),
+                  icon: Icon(_showBreakdown ? Icons.code_rounded : Icons.table_rows_outlined, size: 16),
                   onPressed: () => setState(() => _showBreakdown = !_showBreakdown),
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
                 ),
               ),
-              CopyButton(
-                showText: false,
-                copyCallback: () => pasteContentToClipboard(pretty),
-              ),
+              CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(pretty)),
             ],
           ),
         ],
@@ -905,10 +858,7 @@ class _JwtDetailsState extends State<_JwtDetails> {
         padding: const EdgeInsets.all(8),
         child: _showBreakdown
             ? _BreakdownView(data: widget.data)
-            : SelectableText(
-                pretty,
-                style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
-              ),
+            : SelectableText(pretty, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
       ),
     );
   }
@@ -923,11 +873,7 @@ class _BreakdownView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        for (final entry in data.entries) _BreakdownEntry(entry: entry),
-      ],
-    );
+    return Column(children: [for (final entry in data.entries) _BreakdownEntry(entry: entry)]);
   }
 }
 
@@ -967,11 +913,7 @@ class _BreakdownEntry extends StatelessWidget {
                 ),
                 Text(
                   key,
-                  style: TextStyle(
-                    fontFamily: 'monospace',
-                    fontSize: 11,
-                    color: cs.onSurface.withValues(alpha: 0.45),
-                  ),
+                  style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: cs.onSurface.withValues(alpha: 0.45)),
                 ),
               ],
             ),
@@ -979,17 +921,10 @@ class _BreakdownEntry extends StatelessWidget {
           const SizedBox(width: 8),
           // Value
           Expanded(
-            child: SelectableText(
-              displayValue,
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
-            ),
+            child: SelectableText(displayValue, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
           ),
           // Info tooltip for known fields
-          if (tooltipMsg != null)
-            Tooltip(
-              message: tooltipMsg,
-              child: const Icon(Icons.info_outline, size: 14),
-            ),
+          if (tooltipMsg != null) Tooltip(message: tooltipMsg, child: const Icon(Icons.info_outline, size: 14)),
         ],
       ),
     );
@@ -1000,22 +935,22 @@ class _BreakdownEntry extends StatelessWidget {
 
 extension JwtRegisteredClaimsX on JwtRegisteredClaims {
   String description(AppLocalizations l10n) => switch (this) {
-        JwtRegisteredClaims.iss => l10n.jwtClaimIss,
-        JwtRegisteredClaims.sub => l10n.jwtClaimSub,
-        JwtRegisteredClaims.exp => l10n.jwtClaimExp,
-        JwtRegisteredClaims.nbf => l10n.jwtClaimNbf,
-        JwtRegisteredClaims.iat => l10n.jwtClaimIat,
-        JwtRegisteredClaims.jti => l10n.jwtClaimJti,
-        JwtRegisteredClaims.aud => l10n.jwtClaimAud,
-      };
+    JwtRegisteredClaims.iss => l10n.jwtClaimIss,
+    JwtRegisteredClaims.sub => l10n.jwtClaimSub,
+    JwtRegisteredClaims.exp => l10n.jwtClaimExp,
+    JwtRegisteredClaims.nbf => l10n.jwtClaimNbf,
+    JwtRegisteredClaims.iat => l10n.jwtClaimIat,
+    JwtRegisteredClaims.jti => l10n.jwtClaimJti,
+    JwtRegisteredClaims.aud => l10n.jwtClaimAud,
+  };
 
   String get shortDescription => switch (this) {
-        JwtRegisteredClaims.iss => 'Issuer',
-        JwtRegisteredClaims.sub => 'Subject',
-        JwtRegisteredClaims.aud => 'Audience',
-        JwtRegisteredClaims.exp => 'Expiration',
-        JwtRegisteredClaims.nbf => 'Not before',
-        JwtRegisteredClaims.iat => 'Issued at',
-        JwtRegisteredClaims.jti => 'JWT ID',
-      };
+    JwtRegisteredClaims.iss => 'Issuer',
+    JwtRegisteredClaims.sub => 'Subject',
+    JwtRegisteredClaims.aud => 'Audience',
+    JwtRegisteredClaims.exp => 'Expiration',
+    JwtRegisteredClaims.nbf => 'Not before',
+    JwtRegisteredClaims.iat => 'Issued at',
+    JwtRegisteredClaims.jti => 'JWT ID',
+  };
 }

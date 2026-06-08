@@ -11,11 +11,7 @@ class PaletteSearchPrompt extends StatelessWidget {
   final String currentToolName;
   final VoidCallback onTap;
 
-  const PaletteSearchPrompt({
-    super.key,
-    required this.currentToolName,
-    required this.onTap,
-  });
+  const PaletteSearchPrompt({super.key, required this.currentToolName, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -69,11 +65,7 @@ class ShortcutChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontSize: 11,
-          color: scheme.onSurfaceVariant,
-          fontFamily: 'monospace',
-        ),
+        style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant, fontFamily: 'monospace'),
       ),
     );
   }
@@ -109,12 +101,10 @@ class AdaptiveNavigation extends StatelessWidget {
               children: [
                 NavigationRail(
                   minWidth: 52,
-                  extended: dimens.maxWidth >= Breakpoint.lg.size || (!showBar && dimens.maxWidth <= Breakpoint.sm.size),
+                  extended:
+                      dimens.maxWidth >= Breakpoint.lg.size || (!showBar && dimens.maxWidth <= Breakpoint.sm.size),
                   destinations: destinations
-                      .map((e) => NavigationRailDestination(
-                            icon: e.icon,
-                            label: Text(e.label),
-                          ))
+                      .map((e) => NavigationRailDestination(icon: e.icon, label: Text(e.label)))
                       .toList(),
                   selectedIndex: selectedIndex,
                   onDestinationSelected: onDestinationSelected,

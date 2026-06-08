@@ -78,11 +78,8 @@ class _Base64ConverterScreenState extends State<Base64ConverterScreen> {
                   child: Text(_controller.codec.displayName),
                   itemBuilder: (ctx) => Codec.values
                       .map(
-                        (e) => PopupMenuItem(
-                          value: e,
-                          onTap: () => _controller.setCodec(e),
-                          child: Text(e.displayName),
-                        ),
+                        (e) =>
+                            PopupMenuItem(value: e, onTap: () => _controller.setCodec(e), child: Text(e.displayName)),
                       )
                       .toList(),
                 ),
@@ -94,10 +91,7 @@ class _Base64ConverterScreenState extends State<Base64ConverterScreen> {
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
-        decoration: InputDecoration(
-          labelText: l10n.input,
-          alignLabelWithHint: true,
-        ),
+        decoration: InputDecoration(labelText: l10n.input, alignLabelWithHint: true),
         expands: true,
         maxLines: null,
         minLines: null,

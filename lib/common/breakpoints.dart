@@ -13,10 +13,11 @@ enum Breakpoint {
 }
 
 class Device {
-  static final isMobileDevice = !kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android);
+  static final isMobileDevice =
+      !kIsWeb && (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android);
 
-  static final isDesktopDevice = !kIsWeb &&
+  static final isDesktopDevice =
+      !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.macOS ||
           defaultTargetPlatform == TargetPlatform.windows ||
           defaultTargetPlatform == TargetPlatform.linux);

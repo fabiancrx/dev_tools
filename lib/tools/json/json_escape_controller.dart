@@ -42,9 +42,9 @@ class JsonEscapeController extends ChangeNotifier {
   }
 
   String _computeOutput(String input) => switch (_mode) {
-        JsonEncodeMode.escape => _escape(input),
-        JsonEncodeMode.unescape => unescape(input),
-      };
+    JsonEncodeMode.escape => _escape(input),
+    JsonEncodeMode.unescape => unescape(input),
+  };
 
   String _escape(String input) {
     var result = _encoder.convert(input);

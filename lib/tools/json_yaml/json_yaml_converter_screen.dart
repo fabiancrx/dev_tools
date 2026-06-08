@@ -80,19 +80,19 @@ class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
           builder: (_, _) => Row(
             mainAxisSize: MainAxisSize.min,
             children: JsonYamlMode.values
-                .map((e) => YaruRadioButton<JsonYamlMode>(
-                      value: e,
-                      groupValue: _controller.mode,
-                      onChanged: (_) => _controller.setMode(e),
-                      title: Text(e.label(l10n)),
-                    ))
+                .map(
+                  (e) => YaruRadioButton<JsonYamlMode>(
+                    value: e,
+                    groupValue: _controller.mode,
+                    onChanged: (_) => _controller.setMode(e),
+                    title: Text(e.label(l10n)),
+                  ),
+                )
                 .toList(),
           ),
         ),
       ],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output)),
-      ],
+      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: ListenableBuilder(
         listenable: _controller,
         builder: (context, _) => Column(
@@ -123,7 +123,7 @@ class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
 
 extension JsonYamlModeX on JsonYamlMode {
   String label(AppLocalizations l10n) => switch (this) {
-        JsonYamlMode.jsonToYaml => l10n.jsonYamlModeJsonToYaml,
-        JsonYamlMode.yamlToJson => l10n.jsonYamlModeYamlToJson,
-      };
+    JsonYamlMode.jsonToYaml => l10n.jsonYamlModeJsonToYaml,
+    JsonYamlMode.yamlToJson => l10n.jsonYamlModeYamlToJson,
+  };
 }

@@ -26,11 +26,7 @@ void main() async {
 }
 
 Future<void> desktopInitialization() async {
-  final desktopPlatforms = [
-    TargetPlatform.macOS,
-    TargetPlatform.linux,
-    TargetPlatform.windows,
-  ];
+  final desktopPlatforms = [TargetPlatform.macOS, TargetPlatform.linux, TargetPlatform.windows];
 
   if (!desktopPlatforms.contains(defaultTargetPlatform)) return;
   // Must add this line.

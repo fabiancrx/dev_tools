@@ -82,11 +82,7 @@ class _HttpStatusScreenState extends State<HttpStatusScreen> {
                       ),
                       child: Text(
                         s.code.toString(),
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: color,
-                          fontFamily: 'monospace',
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: color, fontFamily: 'monospace'),
                       ),
                     ),
                     title: Text(s.name, style: const TextStyle(fontWeight: FontWeight.w600)),

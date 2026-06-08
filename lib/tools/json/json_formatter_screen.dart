@@ -159,10 +159,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
         children: [
           FlexActionBar(
             children: <Widget>[
-              YaruOptionButton(
-                onPressed: () => _outputController.text = '',
-                child: const Icon(Icons.clear_rounded),
-              ),
+              YaruOptionButton(onPressed: () => _outputController.text = '', child: const Icon(Icons.clear_rounded)),
               YaruOptionButton(
                 onPressed: () async {
                   final cl = await getClipboardContent();
@@ -170,20 +167,14 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
                 },
                 child: const Icon(Icons.paste_rounded),
               ),
-              OutlinedButton(
-                onPressed: () => _outputController.text = _controller.sample,
-                child: Text(l10n.sample),
-              ),
+              OutlinedButton(onPressed: () => _outputController.text = _controller.sample, child: Text(l10n.sample)),
               ListenableBuilder(
                 listenable: _controller,
                 builder: (_, _) => DropdownButton<JsonMode>(
                   value: _controller.mode,
                   onChanged: _controller.changeMode,
                   items: JsonMode.values
-                      .map((e) => DropdownMenuItem(
-                            value: e,
-                            child: Text(e.localizedName(l10n)),
-                          ))
+                      .map((e) => DropdownMenuItem(value: e, child: Text(e.localizedName(l10n))))
                       .toList(),
                 ),
               ),
@@ -201,10 +192,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
                 },
                 child: Text(l10n.format),
               ),
-              CopyButton(
-                showText: false,
-                copyCallback: () => pasteContentToClipboard(_outputController.text),
-              ),
+              CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(_outputController.text)),
             ].interleave(const SizedBox(width: 8)),
           ),
           Expanded(
@@ -214,9 +202,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(kYaruButtonRadius),
                 border: Border.all(
-                  color: _hasError
-                      ? Theme.of(context).colorScheme.error
-                      : Theme.of(context).colorScheme.outline,
+                  color: _hasError ? Theme.of(context).colorScheme.error : Theme.of(context).colorScheme.outline,
                   width: _hasError ? 1.5 : 1.0,
                 ),
               ),
@@ -228,11 +214,8 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
                 lineWrap: false,
                 enableGutter: true,
                 enableFolding: true,
-                gutterStyle: GutterStyle(
-                  errorLineNumberColor: Theme.of(context).colorScheme.error,
-                ),
-                finderBuilder: (context, controller) =>
-                    CodeFindPanelView(controller: controller),
+                gutterStyle: GutterStyle(errorLineNumberColor: Theme.of(context).colorScheme.error),
+                finderBuilder: (context, controller) => CodeFindPanelView(controller: controller),
               ),
             ),
           ),
@@ -264,9 +247,9 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
 
 extension JsonModeX on JsonMode {
   String localizedName(AppLocalizations l10n) => switch (this) {
-        JsonMode.minify => l10n.jsonModeMinify,
-        JsonMode.twoSpaces => l10n.jsonModeTwoSpaces,
-        JsonMode.fourSpaces => l10n.jsonModeFourSpaces,
-        JsonMode.tab => l10n.jsonModeTab,
-      };
+    JsonMode.minify => l10n.jsonModeMinify,
+    JsonMode.twoSpaces => l10n.jsonModeTwoSpaces,
+    JsonMode.fourSpaces => l10n.jsonModeFourSpaces,
+    JsonMode.tab => l10n.jsonModeTab,
+  };
 }

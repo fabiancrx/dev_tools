@@ -207,8 +207,12 @@ DockerParseResult parseDockerRun(String input) {
           stdinOpen = true;
         case 'detach' || 'rm' || 'no-healthcheck' || 'init' || 'pull':
           // silently ignored — not representable in compose
-          if (eqValue == null && flag != 'detach' && flag != 'rm' &&
-              flag != 'no-healthcheck' && flag != 'init' && i + 1 < tokens.length &&
+          if (eqValue == null &&
+              flag != 'detach' &&
+              flag != 'rm' &&
+              flag != 'no-healthcheck' &&
+              flag != 'init' &&
+              i + 1 < tokens.length &&
               !tokens[i + 1].startsWith('-')) {
             // unknown value flag — consume value to stay aligned
             i++;
@@ -443,7 +447,8 @@ String _serviceNameFromImage(String image) {
 
 String _scalar(String s) {
   if (s.isEmpty) return '""';
-  final needsQuote = s == 'true' ||
+  final needsQuote =
+      s == 'true' ||
       s == 'false' ||
       s == 'null' ||
       s == 'yes' ||
@@ -452,7 +457,13 @@ String _scalar(String s) {
       s == 'off' ||
       RegExp(r'^\d+$').hasMatch(s) ||
       RegExp(r'^\d+\.\d+$').hasMatch(s) ||
-      s.startsWith(RegExp(r'[-?:,\[\]{}\#&*!|>'"'"'"%@`]')) ||
+      s.startsWith(
+        RegExp(
+          r'[-?:,\[\]{}\#&*!|>'
+          "'"
+          '"%@`]',
+        ),
+      ) ||
       s.contains(': ') ||
       s.contains(' #') ||
       s.contains('\n');

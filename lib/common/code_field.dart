@@ -4,11 +4,8 @@ import 'package:code_forge/code_forge.dart';
 import 'package:flutter/material.dart';
 
 class ContextMenuItemWidget extends PopupMenuItem<void> implements PreferredSizeWidget {
-  ContextMenuItemWidget({
-    super.key,
-    required String text,
-    required VoidCallback onTap,
-  }) : super(onTap: onTap, child: Text(text));
+  ContextMenuItemWidget({super.key, required String text, required VoidCallback onTap})
+    : super(onTap: onTap, child: Text(text));
 
   @override
   Size get preferredSize => const Size(150, 25);
@@ -60,10 +57,11 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size(
-      double.infinity,
-      !controller.isActive
-          ? 0
-          : ((controller.isReplaceMode ? _kDefaultReplacePanelHeight : _kDefaultFindPanelHeight) + margin.vertical));
+    double.infinity,
+    !controller.isActive
+        ? 0
+        : ((controller.isReplaceMode ? _kDefaultReplacePanelHeight : _kDefaultFindPanelHeight) + margin.vertical),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -77,10 +75,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
         child: SizedBox(
           width: _kDefaultFindPanelWidth,
           child: Column(
-            children: [
-              _buildFindInputView(context),
-              if (controller.isReplaceMode) _buildReplaceInputView(context),
-            ],
+            children: [_buildFindInputView(context), if (controller.isReplaceMode) _buildReplaceInputView(context)],
           ),
         ),
       ),
@@ -124,7 +119,10 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
             ],
           ),
         ),
-        Text(result, style: TextStyle(color: resultFontColor, fontSize: resultFontSize)),
+        Text(
+          result,
+          style: TextStyle(color: resultFontColor, fontSize: resultFontSize),
+        ),
         Expanded(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -139,11 +137,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
                 icon: Icons.arrow_downward,
                 tooltip: 'Next',
               ),
-              _buildIconButton(
-                onPressed: () => controller.isActive = false,
-                icon: Icons.close,
-                tooltip: 'Close',
-              ),
+              _buildIconButton(onPressed: () => controller.isActive = false, icon: Icons.close, tooltip: 'Close'),
             ],
           ),
         ),
@@ -164,11 +158,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
             focusNode: controller.replaceInputFocusNode,
           ),
         ),
-        _buildIconButton(
-          onPressed: hasMatches ? controller.replace : null,
-          icon: Icons.done,
-          tooltip: 'Replace',
-        ),
+        _buildIconButton(onPressed: hasMatches ? controller.replace : null, icon: Icons.done, tooltip: 'Replace'),
         _buildIconButton(
           onPressed: hasMatches ? controller.replaceAll : null,
           icon: Icons.done_all,
@@ -191,8 +181,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
         focusNode: focusNode,
         style: TextStyle(color: inputTextColor, fontSize: inputFontSize),
         decoration: decoration.copyWith(
-          contentPadding:
-              (decoration.contentPadding ?? EdgeInsets.zero).add(EdgeInsets.only(right: iconsWidth)),
+          contentPadding: (decoration.contentPadding ?? EdgeInsets.zero).add(EdgeInsets.only(right: iconsWidth)),
         ),
         controller: controller,
       ),
@@ -214,10 +203,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
           width: _kDefaultFindIconWidth * 0.75,
           child: Text(
             text,
-            style: TextStyle(
-              color: checked ? selectedColor : iconColor,
-              fontSize: inputFontSize,
-            ),
+            style: TextStyle(color: checked ? selectedColor : iconColor, fontSize: inputFontSize),
           ),
         ),
       ),

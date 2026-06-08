@@ -20,8 +20,7 @@ class ToolOrderNotifier extends ChangeNotifier {
   List<ToolDescriptor> get tools => _tools;
   Set<String> get hiddenIds => _hiddenIds;
 
-  List<ToolDescriptor> get visibleTools =>
-      _tools.where((t) => !_hiddenIds.contains(t.id)).toList();
+  List<ToolDescriptor> get visibleTools => _tools.where((t) => !_hiddenIds.contains(t.id)).toList();
 
   bool isHidden(String id) => _hiddenIds.contains(id);
 

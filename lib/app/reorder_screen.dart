@@ -87,10 +87,7 @@ class ReorderScreen extends StatelessWidget {
             title: const Text('Licenses'),
             onTap: () => showLicensePage(
               context: context,
-              applicationIcon: const Padding(
-                padding: EdgeInsets.all(8.0),
-                child: AppLogo(),
-              ),
+              applicationIcon: const Padding(padding: EdgeInsets.all(8.0), child: AppLogo()),
               applicationVersion: '0.0.2+2',
             ),
           ),
@@ -127,13 +124,8 @@ class _ToolsDialog extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 16, 12, 12),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Text('Tools', style: Theme.of(context).textTheme.titleMedium),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
+                  Expanded(child: Text('Tools', style: Theme.of(context).textTheme.titleMedium)),
+                  IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.of(context).pop()),
                 ],
               ),
             ),
@@ -208,10 +200,7 @@ class _AppearanceSection extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(top: 2),
-                    child: Icon(Icons.palette_outlined, size: 24),
-                  ),
+                  const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.palette_outlined, size: 24)),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -252,15 +241,8 @@ class _AppearanceSection extends StatelessWidget {
                 value: AppSettings.instance.codeEditorTheme,
                 onChanged: AppSettings.instance.setCodeEditorTheme,
                 items: [
-                  const DropdownMenuItem<String?>(
-                    value: null,
-                    child: Text('Follow system'),
-                  ),
-                  for (final t in kEditorThemes)
-                    DropdownMenuItem<String?>(
-                      value: t.id,
-                      child: Text(t.label),
-                    ),
+                  const DropdownMenuItem<String?>(value: null, child: Text('Follow system')),
+                  for (final t in kEditorThemes) DropdownMenuItem<String?>(value: t.id, child: Text(t.label)),
                 ],
               ),
             ),
@@ -305,15 +287,17 @@ class _AccentSwatch extends StatelessWidget {
             shape: BoxShape.circle,
             color: isSystem ? null : color,
             gradient: isSystem
-                ? const SweepGradient(colors: [
-                    Colors.red,
-                    Colors.orange,
-                    Colors.yellow,
-                    Colors.green,
-                    Colors.blue,
-                    Colors.purple,
-                    Colors.red,
-                  ])
+                ? const SweepGradient(
+                    colors: [
+                      Colors.red,
+                      Colors.orange,
+                      Colors.yellow,
+                      Colors.green,
+                      Colors.blue,
+                      Colors.purple,
+                      Colors.red,
+                    ],
+                  )
                 : null,
             border: Border.all(
               width: selected ? 2.5 : 1,
@@ -376,10 +360,10 @@ class _SectionHeader extends StatelessWidget {
       child: Text(
         title.toUpperCase(),
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              letterSpacing: 1.1,
-              fontWeight: FontWeight.w600,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+          letterSpacing: 1.1,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

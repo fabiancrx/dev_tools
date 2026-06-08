@@ -155,9 +155,7 @@ class _FormPanel extends StatelessWidget {
               const SizedBox(height: 8),
               SegmentedButton<WifiAuth>(
                 showSelectedIcon: false,
-                segments: WifiAuth.values
-                    .map((a) => ButtonSegment(value: a, label: Text(a.label)))
-                    .toList(),
+                segments: WifiAuth.values.map((a) => ButtonSegment(value: a, label: Text(a.label))).toList(),
                 selected: {controller.auth},
                 onSelectionChanged: (s) => controller.setAuth(s.first),
               ),
@@ -199,10 +197,7 @@ class _QrPreview extends StatelessWidget {
         child: Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
-            child: PrettyQrView(
-              qrImage: qrImage,
-              decoration: controller.buildDecoration(),
-            ),
+            child: PrettyQrView(qrImage: qrImage, decoration: controller.buildDecoration()),
           ),
         ),
       ),

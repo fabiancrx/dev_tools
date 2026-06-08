@@ -45,19 +45,19 @@ class _HexToTextConverterScreenState extends State<HexToTextConverterScreen> {
           builder: (_, _) => Row(
             mainAxisSize: MainAxisSize.min,
             children: HexTextConvertMode.values
-                .map((e) => YaruRadioButton(
-                      value: e,
-                      groupValue: _controller.mode,
-                      onChanged: (_) => _controller.setMode(e),
-                      title: Text(e.localizedName(l10n)),
-                    ))
+                .map(
+                  (e) => YaruRadioButton(
+                    value: e,
+                    groupValue: _controller.mode,
+                    onChanged: (_) => _controller.setMode(e),
+                    title: Text(e.localizedName(l10n)),
+                  ),
+                )
                 .toList(),
           ),
         ),
       ],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output)),
-      ],
+      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
@@ -80,7 +80,7 @@ class _HexToTextConverterScreenState extends State<HexToTextConverterScreen> {
 
 extension HexTextConvertModeX on HexTextConvertMode {
   String localizedName(AppLocalizations l10n) => switch (this) {
-        HexTextConvertMode.hexToText => l10n.hexTextModeHexToText,
-        HexTextConvertMode.textToHex => l10n.hexTextModeTextToHex,
-      };
+    HexTextConvertMode.hexToText => l10n.hexTextModeHexToText,
+    HexTextConvertMode.textToHex => l10n.hexTextModeTextToHex,
+  };
 }

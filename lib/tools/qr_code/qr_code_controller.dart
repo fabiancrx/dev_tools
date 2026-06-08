@@ -127,10 +127,7 @@ class QrCodeController extends ChangeNotifier {
       return;
     }
     try {
-      final qrCode = QrCode.fromData(
-        data: _input,
-        errorCorrectLevel: _errorCorrectionLevel,
-      );
+      final qrCode = QrCode.fromData(data: _input, errorCorrectLevel: _errorCorrectionLevel);
       _qrImage = QrImage(qrCode);
     } catch (e, st) {
       log.e('QR code generation failed', error: e, stackTrace: st);

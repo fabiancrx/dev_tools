@@ -49,8 +49,6 @@ String asciiToHex(String asciiStr) {
 }
 
 String hexToAscii(String hexString) => List.generate(
-      hexString.length ~/ 2,
-      (i) => String.fromCharCode(
-        int.parse(hexString.substring(i * 2, (i * 2) + 2), radix: 16),
-      ),
-    ).join();
+  hexString.length ~/ 2,
+  (i) => String.fromCharCode(int.parse(hexString.substring(i * 2, (i * 2) + 2), radix: 16)),
+).join();

@@ -20,11 +20,7 @@ class AdaptiveNavigationPane extends StatefulWidget {
   final ToolOrderNotifier toolOrder;
   final ClipboardRecognizer clipboardRecognizer;
 
-  const AdaptiveNavigationPane({
-    super.key,
-    required this.toolOrder,
-    required this.clipboardRecognizer,
-  });
+  const AdaptiveNavigationPane({super.key, required this.toolOrder, required this.clipboardRecognizer});
 
   @override
   State<AdaptiveNavigationPane> createState() => _AdaptiveNavigationPaneState();
@@ -151,10 +147,10 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
     final itemStyle = _forceCollapsed
         ? YaruNavigationRailStyle.compact
         : normalWindowSize
-            ? YaruNavigationRailStyle.labelled
-            : wideWindowSize
-                ? YaruNavigationRailStyle.labelledExtended
-                : YaruNavigationRailStyle.compact;
+        ? YaruNavigationRailStyle.labelled
+        : wideWindowSize
+        ? YaruNavigationRailStyle.labelledExtended
+        : YaruNavigationRailStyle.compact;
 
     final paneWidth = itemStyle == YaruNavigationRailStyle.compact ? 70.0 : null;
 
@@ -164,46 +160,48 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
         final tools = widget.toolOrder.visibleTools;
         final clampedIndex = selectedIndex.clamp(0, (tools.length - 1).clamp(0, double.maxFinite.toInt()));
 
-        final navTransition = PageTransitionsTheme(builders: {
-          TargetPlatform.linux: DirectionalSlideBuilder(down: _isMovingDown),
-          TargetPlatform.macOS: DirectionalSlideBuilder(down: _isMovingDown),
-          TargetPlatform.windows: DirectionalSlideBuilder(down: _isMovingDown),
-        });
+        final navTransition = PageTransitionsTheme(
+          builders: {
+            TargetPlatform.linux: DirectionalSlideBuilder(down: _isMovingDown),
+            TargetPlatform.macOS: DirectionalSlideBuilder(down: _isMovingDown),
+            TargetPlatform.windows: DirectionalSlideBuilder(down: _isMovingDown),
+          },
+        );
         return YaruNavigationPageTheme(
           data: YaruNavigationPageThemeData(pageTransitions: navTransition),
           child: YaruNavigationPage(
-          trailing: Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: YaruNavigationRailItem(
-              icon: const Icon(Icons.settings),
-              label: Text(context.l10n.settings),
-              width: paneWidth,
-              style: itemStyle,
-              onTap: () {
-                Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => ReorderScreen(notifier: widget.toolOrder),
-                ));
-              },
+            trailing: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: YaruNavigationRailItem(
+                icon: const Icon(Icons.settings),
+                label: Text(context.l10n.settings),
+                width: paneWidth,
+                style: itemStyle,
+                onTap: () {
+                  Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => ReorderScreen(notifier: widget.toolOrder)));
+                },
+              ),
             ),
-          ),
-          leading: SizedBox(height: defaultTargetPlatform == TargetPlatform.macOS ? 44 : 0),
-          length: tools.length,
-          onSelected: (value) => setState(() {
-                _isMovingDown = value > selectedIndex;
-                selectedIndex = value;
-              }),
-          initialIndex: clampedIndex,
-          itemBuilder: (context, index, selected) => YaruNavigationRailItem(
-            key: AdaptiveNavigationPane.navItemKey(tools[index].id),
-            tooltip: wideWindowSize
-                ? context.l10n.toolDescription(tools[index].id)
-                : context.l10n.toolName(tools[index].id),
-            icon: Icon(tools[index].icon),
-            label: Text(context.l10n.toolName(tools[index].id)),
-            style: itemStyle,
-          ),
-          pageBuilder: (context, index) => YaruDetailPage(
-            appBar: YaruWindowTitleBar(
+            leading: SizedBox(height: defaultTargetPlatform == TargetPlatform.macOS ? 44 : 0),
+            length: tools.length,
+            onSelected: (value) => setState(() {
+              _isMovingDown = value > selectedIndex;
+              selectedIndex = value;
+            }),
+            initialIndex: clampedIndex,
+            itemBuilder: (context, index, selected) => YaruNavigationRailItem(
+              key: AdaptiveNavigationPane.navItemKey(tools[index].id),
+              tooltip: wideWindowSize
+                  ? context.l10n.toolDescription(tools[index].id)
+                  : context.l10n.toolName(tools[index].id),
+              icon: Icon(tools[index].icon),
+              label: Text(context.l10n.toolName(tools[index].id)),
+              style: itemStyle,
+            ),
+            pageBuilder: (context, index) => YaruDetailPage(
+              appBar: YaruWindowTitleBar(
                 leading: IconButton(
                   tooltip: _forceCollapsed ? 'Expand sidebar' : 'Collapse sidebar',
                   icon: SvgPicture.asset(
@@ -220,17 +218,18 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
                   onPressed: () => setState(() => _forceCollapsed = !_forceCollapsed),
                 ),
                 title: ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 46, maxWidth: 420),
-                    child: PaletteSearchPrompt(
-                      currentToolName: context.l10n.toolName(tools[index].id),
-                      onTap: _showPalette,
-                    ))),
-            body: tools[index].builder(context),
+                  constraints: const BoxConstraints(maxHeight: 46, maxWidth: 420),
+                  child: PaletteSearchPrompt(
+                    currentToolName: context.l10n.toolName(tools[index].id),
+                    onTap: _showPalette,
+                  ),
+                ),
+              ),
+              body: tools[index].builder(context),
+            ),
           ),
-        ),
         );
       },
     );
   }
 }
-

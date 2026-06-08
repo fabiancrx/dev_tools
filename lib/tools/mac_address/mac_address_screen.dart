@@ -95,10 +95,7 @@ class _LookupTab extends StatelessWidget {
                   title: controller.lookupError,
                 )
               else if (controller.lookupVendor.isNotEmpty)
-                _ResultCard(
-                  prefix: controller.lookupMatchedPrefix,
-                  vendor: controller.lookupVendor,
-                ),
+                _ResultCard(prefix: controller.lookupMatchedPrefix, vendor: controller.lookupVendor),
             ],
           );
         },
@@ -166,7 +163,9 @@ class _InfoCard extends StatelessWidget {
       children: [
         Icon(icon, color: color, size: 20),
         const SizedBox(width: 8),
-        Expanded(child: Text(title, style: TextStyle(color: color))),
+        Expanded(
+          child: Text(title, style: TextStyle(color: color)),
+        ),
       ],
     );
   }
@@ -191,7 +190,12 @@ class _GenerateTab extends StatelessWidget {
                 initialValue: controller.format,
                 decoration: const InputDecoration(labelText: 'Format'),
                 items: MacFormat.values
-                    .map((f) => DropdownMenuItem(value: f, child: Text(f.label, style: AppTheme.of(context).monoStyle)))
+                    .map(
+                      (f) => DropdownMenuItem(
+                        value: f,
+                        child: Text(f.label, style: AppTheme.of(context).monoStyle),
+                      ),
+                    )
                     .toList(),
                 onChanged: (f) => f != null ? controller.setFormat(f) : null,
               ),

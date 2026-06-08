@@ -1,29 +1,19 @@
 import 'package:recase/recase.dart';
 
-enum CaseStyle {
-  camel,
-  pascal,
-  snake,
-  constant,
-  kebab,
-  dot,
-  path,
-  sentence,
-  title,
-}
+enum CaseStyle { camel, pascal, snake, constant, kebab, dot, path, sentence, title }
 
 extension CaseStyleX on CaseStyle {
   String get label => switch (this) {
-        CaseStyle.camel => 'camelCase',
-        CaseStyle.pascal => 'PascalCase',
-        CaseStyle.snake => 'snake_case',
-        CaseStyle.constant => 'CONSTANT_CASE',
-        CaseStyle.kebab => 'kebab-case',
-        CaseStyle.dot => 'dot.case',
-        CaseStyle.path => 'path/case',
-        CaseStyle.sentence => 'Sentence case',
-        CaseStyle.title => 'Title Case',
-      };
+    CaseStyle.camel => 'camelCase',
+    CaseStyle.pascal => 'PascalCase',
+    CaseStyle.snake => 'snake_case',
+    CaseStyle.constant => 'CONSTANT_CASE',
+    CaseStyle.kebab => 'kebab-case',
+    CaseStyle.dot => 'dot.case',
+    CaseStyle.path => 'path/case',
+    CaseStyle.sentence => 'Sentence case',
+    CaseStyle.title => 'Title Case',
+  };
 
   String convert(String input) {
     if (input.isEmpty) return '';

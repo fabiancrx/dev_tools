@@ -72,11 +72,7 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
           builder: (_, _) => YaruPopupMenuButton<HashAlgorithm>(
             child: Text(_controller.algorithm.label),
             itemBuilder: (_) => HashAlgorithm.values
-                .map((a) => PopupMenuItem(
-                      value: a,
-                      onTap: () => _controller.setAlgorithm(a),
-                      child: Text(a.label),
-                    ))
+                .map((a) => PopupMenuItem(value: a, onTap: () => _controller.setAlgorithm(a), child: Text(a.label)))
                 .toList(),
           ),
         ),
@@ -85,16 +81,11 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
           width: 200,
           child: TextField(
             controller: _hmacTec,
-            decoration: const InputDecoration(
-              labelText: 'HMAC key (optional)',
-              isDense: true,
-            ),
+            decoration: const InputDecoration(labelText: 'HMAC key (optional)', isDense: true),
           ),
         ),
       ],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.result.hex)),
-      ],
+      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.result.hex))],
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
@@ -120,4 +111,3 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
     );
   }
 }
-

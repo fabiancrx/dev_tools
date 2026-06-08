@@ -21,6 +21,5 @@ class PlatformKeys {
   /// Whether the "primary modifier" (⌘ on macOS, Ctrl elsewhere) is held.
   /// Use this instead of accepting both Control and Meta so the shortcut
   /// doesn't clash with the OS (e.g. Super+K is a WM shortcut on Linux).
-  static bool isPrimaryModifierPressed(HardwareKeyboard kb) =>
-      isMac ? kb.isMetaPressed : kb.isControlPressed;
+  static bool isPrimaryModifierPressed(HardwareKeyboard kb) => isMac ? kb.isMetaPressed : kb.isControlPressed;
 }

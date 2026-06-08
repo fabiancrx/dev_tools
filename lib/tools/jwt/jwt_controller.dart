@@ -77,8 +77,7 @@ class JwtController extends ChangeNotifier {
   // ── Encode state ──────────────────────────────────────────────────────────
 
   String _headerJson = '{\n  "alg": "HS256",\n  "typ": "JWT"\n}';
-  String _payloadJson =
-      '{\n  "sub": "1234567890",\n  "name": "John Doe",\n  "iat": 1516239022\n}';
+  String _payloadJson = '{\n  "sub": "1234567890",\n  "name": "John Doe",\n  "iat": 1516239022\n}';
   String _encodedResult = '';
   String _encodeError = '';
   String _algorithm = 'HS256';
@@ -259,18 +258,16 @@ enum JwtRegisteredClaims {
     return s?.toString() ?? '';
   }
 
-  static bool isRegisteredClaim(MapEntry entry) =>
-      JwtRegisteredClaims.values.any((c) => c.name == entry.key);
+  static bool isRegisteredClaim(MapEntry entry) => JwtRegisteredClaims.values.any((c) => c.name == entry.key);
 
-  static JwtRegisteredClaims? fromKey(String key) =>
-      JwtRegisteredClaims.values.where((c) => c.name == key).firstOrNull;
+  static JwtRegisteredClaims? fromKey(String key) => JwtRegisteredClaims.values.where((c) => c.name == key).firstOrNull;
 }
 
 DateTime? _extractNumericDate(dynamic entry) => switch (entry) {
-      final int i => DateTime.fromMillisecondsSinceEpoch(i * 1000),
-      final String s => DateTime.tryParse(s),
-      _ => null,
-    };
+  final int i => DateTime.fromMillisecondsSinceEpoch(i * 1000),
+  final String s => DateTime.tryParse(s),
+  _ => null,
+};
 
 class JwtKnownField {
   final String short;

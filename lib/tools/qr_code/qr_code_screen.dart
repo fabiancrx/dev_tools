@@ -48,10 +48,7 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
   Future<void> _copyImage() async {
     final qrImage = _controller.qrImage;
     if (qrImage == null) return;
-    final bytes = await qrImage.toImageAsBytes(
-      size: 512,
-      decoration: _controller.buildDecoration(),
-    );
+    final bytes = await qrImage.toImageAsBytes(size: 512, decoration: _controller.buildDecoration());
     if (bytes == null) return;
     final item = DataWriterItem();
     item.add(Formats.png.lazy(() => bytes.buffer.asUint8List()));
@@ -61,20 +58,13 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
   Future<void> _saveImage() async {
     final qrImage = _controller.qrImage;
     if (qrImage == null) return;
-    final bytes = await qrImage.toImageAsBytes(
-      size: 1024,
-      decoration: _controller.buildDecoration(),
-    );
+    final bytes = await qrImage.toImageAsBytes(size: 1024, decoration: _controller.buildDecoration());
     if (bytes == null) return;
-    final outputFile = await FilePicker.saveFile(
-      dialogTitle: 'Save QR Code',
-      fileName: 'qr_code.png',
-    );
+    final outputFile = await FilePicker.saveFile(dialogTitle: 'Save QR Code', fileName: 'qr_code.png');
     if (outputFile == null) return;
     await File(outputFile).writeAsBytes(bytes.buffer.asUint8List());
     if (mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('QR code saved')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('QR code saved')));
     }
   }
 
@@ -94,56 +84,58 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            FlexActionBar(children: [
-              Expanded(
-                child: TextField(
-                  controller: _inputTec,
-                  focusNode: _inputFocus,
-                  decoration: InputDecoration(
-                    labelText: 'Text or URL',
-                    hintText: 'https://example.com',
-                    suffixIcon: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
-                        IconButton(
-                          onPressed: () async {
-                            final text = await getClipboardContent();
-                            if (text != null) _inputTec.text = text;
-                          },
-                          icon: const Icon(Icons.content_paste_outlined),
-                          tooltip: 'Paste from clipboard',
-                        ),
-                      ],
+            FlexActionBar(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _inputTec,
+                    focusNode: _inputFocus,
+                    decoration: InputDecoration(
+                      labelText: 'Text or URL',
+                      hintText: 'https://example.com',
+                      suffixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
+                          IconButton(
+                            onPressed: () async {
+                              final text = await getClipboardContent();
+                              if (text != null) _inputTec.text = text;
+                            },
+                            icon: const Icon(Icons.content_paste_outlined),
+                            tooltip: 'Paste from clipboard',
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              ListenableBuilder(
-                listenable: _controller,
-                builder: (_, _) => Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Tooltip(
-                      message: 'Copy image to clipboard',
-                      child: YaruOptionButton(
-                        onPressed: _controller.qrImage != null ? _copyImage : null,
-                        child: const Icon(Icons.copy),
+                const SizedBox(width: 8),
+                ListenableBuilder(
+                  listenable: _controller,
+                  builder: (_, _) => Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Tooltip(
+                        message: 'Copy image to clipboard',
+                        child: YaruOptionButton(
+                          onPressed: _controller.qrImage != null ? _copyImage : null,
+                          child: const Icon(Icons.copy),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Tooltip(
-                      message: 'Save as PNG',
-                      child: YaruOptionButton(
-                        onPressed: _controller.qrImage != null ? _saveImage : null,
-                        child: const Icon(Icons.download_outlined),
+                      const SizedBox(width: 8),
+                      Tooltip(
+                        message: 'Save as PNG',
+                        child: YaruOptionButton(
+                          onPressed: _controller.qrImage != null ? _saveImage : null,
+                          child: const Icon(Icons.download_outlined),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ]),
+              ],
+            ),
             const SizedBox(height: 8),
             ListenableBuilder(
               listenable: _controller,
@@ -163,10 +155,7 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
                       child: Card(
                         child: Padding(
                           padding: const EdgeInsets.all(16),
-                          child: PrettyQrView(
-                            qrImage: qrImage,
-                            decoration: _controller.buildDecoration(),
-                          ),
+                          child: PrettyQrView(qrImage: qrImage, decoration: _controller.buildDecoration()),
                         ),
                       ),
                     );
@@ -237,20 +226,12 @@ class _StylePanel extends StatelessWidget {
         if (controller.shapeType != QrShapeType.dots)
           _LabeledSlider(
             label: 'Corners',
-            value: controller.shapeType == QrShapeType.smooth
-                ? controller.roundFactor
-                : controller.rounding,
-            onChanged: controller.shapeType == QrShapeType.smooth
-                ? controller.setRoundFactor
-                : controller.setRounding,
+            value: controller.shapeType == QrShapeType.smooth ? controller.roundFactor : controller.rounding,
+            onChanged: controller.shapeType == QrShapeType.smooth ? controller.setRoundFactor : controller.setRounding,
           ),
         // Density (squares + dots)
         if (controller.shapeType != QrShapeType.smooth)
-          _LabeledSlider(
-            label: 'Density',
-            value: controller.density,
-            onChanged: controller.setDensity,
-          ),
+          _LabeledSlider(label: 'Density', value: controller.density, onChanged: controller.setDensity),
         // Fill type
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -269,11 +250,7 @@ class _StylePanel extends StatelessWidget {
         ),
         // Colour swatches
         if (controller.fillType == QrFillType.solid)
-          _ColorPalette(
-            colors: qrSolidColors,
-            selected: controller.solidColor,
-            onSelect: controller.setSolidColor,
-          ),
+          _ColorPalette(colors: qrSolidColors, selected: controller.solidColor, onSelect: controller.setSolidColor),
         if (controller.fillType == QrFillType.gradient)
           _GradientPalette(
             gradients: qrGradients,
@@ -290,11 +267,7 @@ class _LabeledSlider extends StatelessWidget {
   final double value;
   final ValueChanged<double> onChanged;
 
-  const _LabeledSlider({
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
+  const _LabeledSlider({required this.label, required this.value, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -316,11 +289,7 @@ class _ColorPalette extends StatelessWidget {
   final Color selected;
   final ValueChanged<Color> onSelect;
 
-  const _ColorPalette({
-    required this.colors,
-    required this.selected,
-    required this.onSelect,
-  });
+  const _ColorPalette({required this.colors, required this.selected, required this.onSelect});
 
   @override
   Widget build(BuildContext context) {
@@ -340,17 +309,10 @@ class _ColorPalette extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: color,
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: color == selected ? primary : Colors.transparent,
-                    width: 2.5,
-                  ),
+                  border: Border.all(color: color == selected ? primary : Colors.transparent, width: 2.5),
                   boxShadow: [
                     if (color == selected)
-                      BoxShadow(
-                        color: primary.withValues(alpha: 0.4),
-                        blurRadius: 4,
-                        spreadRadius: 1,
-                      ),
+                      BoxShadow(color: primary.withValues(alpha: 0.4), blurRadius: 4, spreadRadius: 1),
                   ],
                 ),
               ),
@@ -366,11 +328,7 @@ class _GradientPalette extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelect;
 
-  const _GradientPalette({
-    required this.gradients,
-    required this.selected,
-    required this.onSelect,
-  });
+  const _GradientPalette({required this.gradients, required this.selected, required this.onSelect});
 
   @override
   Widget build(BuildContext context) {
@@ -390,17 +348,9 @@ class _GradientPalette extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: gradients[i],
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: i == selected ? primary : Colors.transparent,
-                    width: 2.5,
-                  ),
+                  border: Border.all(color: i == selected ? primary : Colors.transparent, width: 2.5),
                   boxShadow: [
-                    if (i == selected)
-                      BoxShadow(
-                        color: primary.withValues(alpha: 0.4),
-                        blurRadius: 4,
-                        spreadRadius: 1,
-                      ),
+                    if (i == selected) BoxShadow(color: primary.withValues(alpha: 0.4), blurRadius: 4, spreadRadius: 1),
                   ],
                 ),
               ),

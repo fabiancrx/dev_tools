@@ -85,33 +85,26 @@ class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
           builder: (_, _) => Row(
             mainAxisSize: MainAxisSize.min,
             children: XmlMode.values
-                .map((e) => YaruRadioButton<XmlMode>(
-                      value: e,
-                      groupValue: _controller.mode,
-                      onChanged: (_) => _controller.setMode(e),
-                      title: Text(e.label),
-                    ))
+                .map(
+                  (e) => YaruRadioButton<XmlMode>(
+                    value: e,
+                    groupValue: _controller.mode,
+                    onChanged: (_) => _controller.setMode(e),
+                    title: Text(e.label),
+                  ),
+                )
                 .toList(),
           ),
         ),
-        OutlinedButton(
-          onPressed: () => _inputController.text = kSampleXml,
-          child: Text(l10n.sample),
-        ),
+        OutlinedButton(onPressed: () => _inputController.text = kSampleXml, child: Text(l10n.sample)),
       ],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output)),
-      ],
+      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: ListenableBuilder(
         listenable: _controller,
         builder: (context, _) => Column(
           children: [
             Expanded(
-              child: CodeEditorField(
-                controller: _inputController,
-                language: langXml,
-                editorTheme: _theme,
-              ),
+              child: CodeEditorField(controller: _inputController, language: langXml, editorTheme: _theme),
             ),
             if (_controller.parseError case final e?) ...[
               const SizedBox(height: 4),
@@ -171,19 +164,14 @@ class _ParseErrorBanner extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: scheme.errorContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
+      decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: BorderRadius.circular(8)),
       child: Row(
         children: [
           Icon(Icons.error_outline, size: 16, color: scheme.onErrorContainer),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              line > 0
-                  ? 'Parse error at line $line, column $col: $message'
-                  : 'Parse error: $message',
+              line > 0 ? 'Parse error at line $line, column $col: $message' : 'Parse error: $message',
               style: TextStyle(fontSize: 12, color: scheme.onErrorContainer, fontFamily: 'monospace'),
             ),
           ),
@@ -195,9 +183,9 @@ class _ParseErrorBanner extends StatelessWidget {
 
 extension XmlModeX on XmlMode {
   String get label => switch (this) {
-        XmlMode.twoSpaces => '2 Spaces',
-        XmlMode.fourSpaces => '4 Spaces',
-        XmlMode.tab => 'Tab',
-        XmlMode.minify => 'Minify',
-      };
+    XmlMode.twoSpaces => '2 Spaces',
+    XmlMode.fourSpaces => '4 Spaces',
+    XmlMode.tab => 'Tab',
+    XmlMode.minify => 'Minify',
+  };
 }

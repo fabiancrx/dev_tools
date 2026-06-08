@@ -81,10 +81,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                           decoration: InputDecoration(
                             labelText: 'Cron expression',
                             hintText: '*/5 * * * *',
-                            suffixIcon: ClearTextIcon(
-                              controller: _inputTec,
-                              focusNode: _inputFocus,
-                            ),
+                            suffixIcon: ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
                           ),
                         ),
                       ),
@@ -93,18 +90,14 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                         listenable: AppSettings.instance,
                         builder: (_, _) => AppSettings.instance.autoRun
                             ? const SizedBox.shrink()
-                            : FilledButton(
-                                onPressed: _controller.run,
-                                child: const Text('Run'),
-                              ),
+                            : FilledButton(onPressed: _controller.run, child: const Text('Run')),
                       ),
                       IconButton(
                         tooltip: _showReference ? 'Hide reference' : 'Cron reference',
                         isSelected: _showReference,
                         icon: const Icon(Icons.info_outline),
                         selectedIcon: const Icon(Icons.info),
-                        onPressed: () =>
-                            setState(() => _showReference = !_showReference),
+                        onPressed: () => setState(() => _showReference = !_showReference),
                       ),
                     ],
                   ),
@@ -120,11 +113,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                       if (_controller.error.isNotEmpty) {
                         return Padding(
                           padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
-                          child: Text(
-                            _controller.error,
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.error),
-                          ),
+                          child: Text(_controller.error, style: TextStyle(color: Theme.of(context).colorScheme.error)),
                         );
                       }
                       if (_controller.description.isEmpty) {
@@ -132,10 +121,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                       }
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
-                        child: Text(
-                          _controller.description,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
+                        child: Text(_controller.description, style: Theme.of(context).textTheme.titleMedium),
                       );
                     },
                   ),
@@ -147,8 +133,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                         final runs = _controller.nextRuns;
                         if (runs.isEmpty) return const SizedBox.shrink();
                         return ListView.builder(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           itemCount: runs.length,
                           itemBuilder: (_, index) {
                             final run = runs[index].toLocal();
@@ -174,8 +159,8 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                                   Text(
                                     _relativeStr(run),
                                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                        ),
+                                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -192,10 +177,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
               const SizedBox(width: 8),
               const VerticalDivider(width: 1),
               const SizedBox(width: 8),
-              const SizedBox(
-                width: 340,
-                child: _ReferencePanel(),
-              ),
+              const SizedBox(width: 340, child: _ReferencePanel()),
             ],
           ],
         ),
@@ -210,14 +192,10 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
 /// Falls back to plain monochrome text when the expression isn't exactly 5
 /// whitespace-separated tokens (e.g. while the user is mid-edit).
 class _CronFieldController extends TextEditingController {
-  _CronFieldController({super.text});
+  _CronFieldController();
 
   @override
-  TextSpan buildTextSpan({
-    required BuildContext context,
-    TextStyle? style,
-    required bool withComposing,
-  }) {
+  TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) {
     final raw = text;
     final wordMatches = RegExp(r'\S+').allMatches(raw).toList();
     if (wordMatches.length != 5) return TextSpan(text: raw, style: style);
@@ -229,10 +207,12 @@ class _CronFieldController extends TextEditingController {
       if (m.start > cursor) {
         spans.add(TextSpan(text: raw.substring(cursor, m.start), style: style));
       }
-      spans.add(TextSpan(
-        text: raw.substring(m.start, m.end),
-        style: (style ?? const TextStyle()).copyWith(color: _kFieldColors[i]),
-      ));
+      spans.add(
+        TextSpan(
+          text: raw.substring(m.start, m.end),
+          style: (style ?? const TextStyle()).copyWith(color: _kFieldColors[i]),
+        ),
+      );
       cursor = m.end;
     }
     if (cursor < raw.length) {
@@ -286,20 +266,15 @@ class _FieldChip extends StatelessWidget {
           ),
           child: Text(
             value,
-            style: TextStyle(
-              fontFamily: 'monospace',
-              fontSize: 13,
-              color: color,
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(fontFamily: 'monospace', fontSize: 13, color: color, fontWeight: FontWeight.w600),
           ),
         ),
         const SizedBox(height: 2),
         Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ],
     );
@@ -350,20 +325,11 @@ class _FieldDiagram extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
-          child: Text(
-            'Fields',
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
-                ?.copyWith(color: scheme.primary),
-          ),
+          child: Text('Fields', style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary)),
         ),
         Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(6),
-          ),
+          decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(6)),
           child: Text(
             '┌─────────── minute (0 - 59)\n'
             '│ ┌───────── hour (0 - 23)\n'
@@ -372,11 +338,7 @@ class _FieldDiagram extends StatelessWidget {
             '│ │ │ │ ┌─── day of week (0 - 6, Sun=0)\n'
             '│ │ │ │ │\n'
             '* * * * *',
-            style: TextStyle(
-              fontFamily: 'monospace',
-              fontSize: 11.5,
-              color: scheme.onSurface,
-            ),
+            style: TextStyle(fontFamily: 'monospace', fontSize: 11.5, color: scheme.onSurface),
           ),
         ),
         const SizedBox(height: 6),
@@ -406,13 +368,7 @@ class _OperatorsSection extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
-          child: Text(
-            'Operators',
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
-                ?.copyWith(color: scheme.primary),
-          ),
+          child: Text('Operators', style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary)),
         ),
         for (final op in _operators)
           Padding(
@@ -427,11 +383,7 @@ class _OperatorsSection extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(op.$2, style: bodySmall),
-                      Text(
-                        op.$3,
-                        style: bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant),
-                      ),
+                      Text(op.$3, style: bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -466,10 +418,7 @@ class _AliasesSection extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
           child: Text(
             'Special strings',
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
-                ?.copyWith(color: scheme.primary),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary),
           ),
         ),
         for (final alias in _aliases)
@@ -488,11 +437,7 @@ class _AliasesSection extends StatelessWidget {
                       if (alias.$2.isNotEmpty)
                         Text(
                           alias.$2,
-                          style: TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 11,
-                            color: scheme.onSurfaceVariant,
-                          ),
+                          style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: scheme.onSurfaceVariant),
                         ),
                     ],
                   ),
@@ -520,17 +465,10 @@ const _aliases = [
 // ── Shared helpers ────────────────────────────────────────────────────────────
 
 Widget _chip(String label, ColorScheme scheme) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontFamily: 'monospace',
-          fontSize: 12,
-          color: scheme.onSurface,
-        ),
-      ),
-    );
+  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+  decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(4)),
+  child: Text(
+    label,
+    style: TextStyle(fontFamily: 'monospace', fontSize: 12, color: scheme.onSurface),
+  ),
+);

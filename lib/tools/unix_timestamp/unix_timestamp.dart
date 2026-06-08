@@ -63,29 +63,31 @@ const _displayZones = [
 ];
 
 TimestampConversion _build(DateTime dt, int ms) => TimestampConversion(
-      seconds: ms ~/ 1000,
-      milliseconds: ms,
-      iso8601Utc: dt.toIso8601String(),
-      iso8601Local: dt.toLocal().toIso8601String(),
-      iso9075: _formatIso9075(dt),
-      rfc3339: _formatRfc3339(dt),
-      rfc7231: _formatRfc7231(dt),
-      relativeDisplay: _relativeTime(dt),
-      zones: _displayZones.map(((String, String) z) {
-        final tzdt = tz.TZDateTime.from(dt, tz.getLocation(z.$2));
-        return TimezoneRow(label: z.$1, formatted: _formatZoneDateTime(tzdt));
-      }).toList(),
-    );
+  seconds: ms ~/ 1000,
+  milliseconds: ms,
+  iso8601Utc: dt.toIso8601String(),
+  iso8601Local: dt.toLocal().toIso8601String(),
+  iso9075: _formatIso9075(dt),
+  rfc3339: _formatRfc3339(dt),
+  rfc7231: _formatRfc7231(dt),
+  relativeDisplay: _relativeTime(dt),
+  zones: _displayZones.map(((String, String) z) {
+    final tzdt = tz.TZDateTime.from(dt, tz.getLocation(z.$2));
+    return TimezoneRow(label: z.$1, formatted: _formatZoneDateTime(tzdt));
+  }).toList(),
+);
 
 String _formatZoneDateTime(tz.TZDateTime dt) {
   final offset = dt.timeZoneOffset;
   final sign = offset.isNegative ? '-' : '+';
   final h = offset.inHours.abs().toString().padLeft(2, '0');
   final m = (offset.inMinutes.abs() % 60).toString().padLeft(2, '0');
-  final date = '${dt.year.toString().padLeft(4, '0')}-'
+  final date =
+      '${dt.year.toString().padLeft(4, '0')}-'
       '${dt.month.toString().padLeft(2, '0')}-'
       '${dt.day.toString().padLeft(2, '0')}';
-  final time = '${dt.hour.toString().padLeft(2, '0')}:'
+  final time =
+      '${dt.hour.toString().padLeft(2, '0')}:'
       '${dt.minute.toString().padLeft(2, '0')}:'
       '${dt.second.toString().padLeft(2, '0')}';
   return '$date $time (UTC$sign$h:$m)';
@@ -96,10 +98,12 @@ TimestampConversion now() => fromMilliseconds(DateTime.now().millisecondsSinceEp
 // ISO 9075 — SQL datetime: "YYYY-MM-DD HH:MM:SS"
 String _formatIso9075(DateTime dt) {
   final d = dt.toUtc();
-  final date = '${d.year.toString().padLeft(4, '0')}-'
+  final date =
+      '${d.year.toString().padLeft(4, '0')}-'
       '${d.month.toString().padLeft(2, '0')}-'
       '${d.day.toString().padLeft(2, '0')}';
-  final time = '${d.hour.toString().padLeft(2, '0')}:'
+  final time =
+      '${d.hour.toString().padLeft(2, '0')}:'
       '${d.minute.toString().padLeft(2, '0')}:'
       '${d.second.toString().padLeft(2, '0')}';
   return '$date $time';

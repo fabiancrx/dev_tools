@@ -34,11 +34,7 @@ class HashGeneratorController extends ChangeNotifier {
   void run() => _update();
 
   void _update() {
-    _result = computeHash(
-      _input,
-      _algorithm,
-      hmacKey: _hmacKey.isNotEmpty ? _hmacKey : null,
-    );
+    _result = computeHash(_input, _algorithm, hmacKey: _hmacKey.isNotEmpty ? _hmacKey : null);
     notifyListeners();
   }
 }

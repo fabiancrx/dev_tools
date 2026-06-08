@@ -6,12 +6,7 @@ class RegexMatchResult {
   final int end;
   final List<String?> groups;
 
-  const RegexMatchResult({
-    required this.full,
-    required this.start,
-    required this.end,
-    required this.groups,
-  });
+  const RegexMatchResult({required this.full, required this.start, required this.end, required this.groups});
 }
 
 class RegexResult {
@@ -34,13 +29,7 @@ RegexResult runRegex(
 }) {
   if (pattern.isEmpty) return RegexResult.empty;
   try {
-    final re = RegExp(
-      pattern,
-      caseSensitive: caseSensitive,
-      multiLine: multiLine,
-      dotAll: dotAll,
-      unicode: unicode,
-    );
+    final re = RegExp(pattern, caseSensitive: caseSensitive, multiLine: multiLine, dotAll: dotAll, unicode: unicode);
     final all = re.allMatches(input);
     final taken = all.take(_kMaxMatches + 1).toList();
     final capped = taken.length > _kMaxMatches;

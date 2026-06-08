@@ -7,10 +7,10 @@ String formatYaml(String input) {
 }
 
 dynamic _deepConvert(dynamic node) => switch (node) {
-      YamlMap() => {for (final e in node.entries) e.key.toString(): _deepConvert(e.value)},
-      YamlList() => [for (final e in node) _deepConvert(e)],
-      _ => node,
-    };
+  YamlMap() => {for (final e in node.entries) e.key.toString(): _deepConvert(e.value)},
+  YamlList() => [for (final e in node) _deepConvert(e)],
+  _ => node,
+};
 
 const kSampleYaml = '''name:   John Doe
 age:   30

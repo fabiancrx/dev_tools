@@ -18,10 +18,10 @@ enum Codec {
   List<int> encode(String s) => _encoding.encode(s);
 
   String get displayName => switch (this) {
-        Codec.utf8 => 'UTF-8',
-        Codec.latin1 => 'Latin-1',
-        Codec.ascii => 'ASCII',
-      };
+    Codec.utf8 => 'UTF-8',
+    Codec.latin1 => 'Latin-1',
+    Codec.ascii => 'ASCII',
+  };
 }
 
 class Base64Controller extends ChangeNotifier {

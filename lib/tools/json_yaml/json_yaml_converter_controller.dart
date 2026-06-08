@@ -5,7 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'json_yaml_converter.dart';
 
 class JsonYamlConverterController extends ChangeNotifier {
-  static const sample = '{\n'
+  static const sample =
+      '{\n'
       '  "server": {\n'
       '    "host": "localhost",\n'
       '    "port": 8080,\n'

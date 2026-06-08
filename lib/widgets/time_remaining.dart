@@ -13,12 +13,7 @@ class TimeRemaining extends StatefulWidget {
 
   final String Function(String duration) text;
 
-  const TimeRemaining({
-    super.key,
-    required this.duration,
-    this.onTimeOver,
-    required this.text,
-  });
+  const TimeRemaining({super.key, required this.duration, this.onTimeOver, required this.text});
 
   @override
   State<TimeRemaining> createState() => _TimeRemainingState();
@@ -90,7 +85,5 @@ class _TimeRemainingState extends State<TimeRemaining> {
 }
 
 @MultiBrightnessPreview(name: 'TimeRemaining')
-Widget timeRemainingPreview() => TimeRemaining(
-      duration: const Duration(hours: 2, minutes: 30),
-      text: (d) => 'Expires in $d',
-    );
+Widget timeRemainingPreview() =>
+    TimeRemaining(duration: const Duration(hours: 2, minutes: 30), text: (d) => 'Expires in $d');

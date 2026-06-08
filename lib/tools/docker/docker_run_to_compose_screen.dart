@@ -88,22 +88,13 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
         builder: (context, _) => Column(
           children: [
             Expanded(
-              child: CodeEditorField(
-                controller: _inputController,
-                language: langBash,
-                editorTheme: _theme,
-              ),
+              child: CodeEditorField(controller: _inputController, language: langBash, editorTheme: _theme),
             ),
             ErrorText(_controller.error),
           ],
         ),
       ),
-      output: CodeEditorField(
-        controller: _outputController,
-        language: langYaml,
-        editorTheme: _theme,
-        readOnly: true,
-      ),
+      output: CodeEditorField(controller: _outputController, language: langYaml, editorTheme: _theme, readOnly: true),
     );
   }
 }

@@ -51,8 +51,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectOutputFile => 'Please select an output file:';
 
   @override
-  String get pasteBase64FromClipboard =>
-      'Paste base 64 encoded image from clipboard';
+  String get pasteBase64FromClipboard => 'Paste base 64 encoded image from clipboard';
 
   @override
   String get copyBase64ToClipboard => 'Copy base 64 encoded image to clipboard';
@@ -169,8 +168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jwtNotYetValid => 'Token not yet valid';
 
   @override
-  String get jwtInsecureAlgorithmWarning =>
-      'This token uses no signature (alg: none) and cannot be trusted.';
+  String get jwtInsecureAlgorithmWarning => 'This token uses no signature (alg: none) and cannot be trusted.';
 
   @override
   String get jwtClaimsBreakdown => 'Claims breakdown';
@@ -230,22 +228,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolJsonFormatterName => 'JSON formatter';
 
   @override
-  String get toolJsonFormatterDescription =>
-      'Prettify, minify or just validate a String as JSON';
+  String get toolJsonFormatterDescription => 'Prettify, minify or just validate a String as JSON';
 
   @override
   String get toolBase64ImageName => 'BASE 64 Image encoder/decoder';
 
   @override
-  String get toolBase64ImageDescription =>
-      'Encode or decode an image as base64';
+  String get toolBase64ImageDescription => 'Encode or decode an image as base64';
 
   @override
   String get toolNumberConverterName => 'Number Converter';
 
   @override
-  String get toolNumberConverterDescription =>
-      'Convert numbers from one base to another';
+  String get toolNumberConverterDescription => 'Convert numbers from one base to another';
 
   @override
   String get toolHexToAsciiName => 'Hex to ASCII';
@@ -263,8 +258,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolJwtDebuggerName => 'JWT Debugger';
 
   @override
-  String get toolJwtDebuggerDescription =>
-      'JSON Web Token payload and header debugger';
+  String get toolJwtDebuggerDescription => 'JSON Web Token payload and header debugger';
 
   @override
   String get toolUrlEncoderName => 'URL Encoder/Decoder';
@@ -276,8 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolUnixTimestampName => 'Unix Timestamp';
 
   @override
-  String get toolUnixTimestampDescription =>
-      'Convert between Unix timestamps and ISO 8601 dates';
+  String get toolUnixTimestampDescription => 'Convert between Unix timestamps and ISO 8601 dates';
 
   @override
   String get worldClocks => 'World clocks';
@@ -292,8 +285,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolStringInspectorName => 'String Inspector';
 
   @override
-  String get toolStringInspectorDescription =>
-      'Analyze strings: characters, bytes, words, lines';
+  String get toolStringInspectorDescription => 'Analyze strings: characters, bytes, words, lines';
 
   @override
   String get toolUuidGeneratorName => 'UUID Generator';
@@ -305,29 +297,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolHashGeneratorName => 'Hash Generator';
 
   @override
-  String get toolHashGeneratorDescription =>
-      'Generate MD5, SHA-1, SHA-256, SHA-512 and HMAC hashes';
+  String get toolHashGeneratorDescription => 'Generate MD5, SHA-1, SHA-256, SHA-512 and HMAC hashes';
 
   @override
   String get toolCaseConverterName => 'Case Converter';
 
   @override
-  String get toolCaseConverterDescription =>
-      'Convert text between camelCase, snake_case, kebab-case and more';
+  String get toolCaseConverterDescription => 'Convert text between camelCase, snake_case, kebab-case and more';
 
   @override
   String get toolHttpStatusName => 'HTTP Status Codes';
 
   @override
-  String get toolHttpStatusDescription =>
-      'Reference for HTTP status codes and their meanings';
+  String get toolHttpStatusDescription => 'Reference for HTTP status codes and their meanings';
 
   @override
   String get toolCronExpressionName => 'Cron Expression';
 
   @override
-  String get toolCronExpressionDescription =>
-      'Parse cron expressions and preview next run times';
+  String get toolCronExpressionDescription => 'Parse cron expressions and preview next run times';
 
   @override
   String get toolQrCodeName => 'QR Code Generator';
@@ -336,8 +324,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolQrCodeDescription => 'Generate QR codes from any text or URL';
 
   @override
-  String get xmlQueryHint =>
-      'XPath query  (e.g. //book[@category=\'cooking\'])';
+  String get xmlQueryHint => 'XPath query  (e.g. //book[@category=\'cooking\'])';
 
   @override
   String get xmlQueryClear => 'Clear query';
@@ -376,22 +363,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolJsonYamlConverterName => 'JSON ↔ YAML';
 
   @override
-  String get toolJsonYamlConverterDescription =>
-      'Convert between JSON and YAML';
+  String get toolJsonYamlConverterDescription => 'Convert between JSON and YAML';
 
   @override
   String get toolMimeLookupName => 'MIME Types';
 
   @override
-  String get toolMimeLookupDescription =>
-      'Look up MIME types by file extension';
+  String get toolMimeLookupDescription => 'Look up MIME types by file extension';
 
   @override
   String get toolMacAddressName => 'MAC Address';
 
   @override
-  String get toolMacAddressDescription =>
-      'Look up OUI vendor or generate a random MAC address';
+  String get toolMacAddressDescription => 'Look up OUI vendor or generate a random MAC address';
 
   @override
   String get toolHtmlEntityName => 'HTML Entity Encode/Decode';
@@ -403,20 +387,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolRegexTesterName => 'Regex Tester';
 
   @override
-  String get toolRegexTesterDescription =>
-      'Test regular expressions with live match highlighting';
+  String get toolRegexTesterDescription => 'Test regular expressions with live match highlighting';
 
   @override
   String get toolWifiQrName => 'WiFi QR Code';
 
   @override
-  String get toolWifiQrDescription =>
-      'Generate a QR code to share WiFi credentials';
+  String get toolWifiQrDescription => 'Generate a QR code to share WiFi credentials';
 
   @override
   String get toolDockerRunComposeName => 'Docker Run → Compose';
 
   @override
-  String get toolDockerRunComposeDescription =>
-      'Convert a docker run command to a Docker Compose file';
+  String get toolDockerRunComposeDescription => 'Convert a docker run command to a Docker Compose file';
 }

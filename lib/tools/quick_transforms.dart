@@ -48,8 +48,7 @@ String? hexAsciiQuick(String input) {
   if (cleaned.isNotEmpty && cleaned.length % 2 == 0 && RegExp(r'^[0-9a-fA-F]+$').hasMatch(cleaned)) {
     try {
       final bytes = <int>[
-        for (int i = 0; i < cleaned.length; i += 2)
-          int.parse(cleaned.substring(i, i + 2), radix: 16),
+        for (int i = 0; i < cleaned.length; i += 2) int.parse(cleaned.substring(i, i + 2), radix: 16),
       ];
       return utf8.decode(bytes);
     } catch (_) {

@@ -9,10 +9,7 @@ final class MultiBrightnessPreview extends MultiPreview {
   final String group;
 
   @override
-  List<Preview> get previews => const [
-        Preview(brightness: Brightness.light),
-        Preview(brightness: Brightness.dark),
-      ];
+  List<Preview> get previews => const [Preview(brightness: Brightness.light), Preview(brightness: Brightness.dark)];
 
   @override
   List<Preview> transform() {

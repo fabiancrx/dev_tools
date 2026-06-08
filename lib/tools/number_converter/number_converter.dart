@@ -91,7 +91,12 @@ class _NumberConverterScreenState extends State<NumberConverterScreen> {
       separatorBuilder: (_, _) => const SizedBox.square(dimension: 12),
       itemBuilder: (_, index) {
         final s = systems[index];
-        return _NumberTextField(controller: s.controller, focusNode: s.focus, inputFormatter: s.formatter, text: s.label);
+        return _NumberTextField(
+          controller: s.controller,
+          focusNode: s.focus,
+          inputFormatter: s.formatter,
+          text: s.label,
+        );
       },
     );
   }
@@ -127,10 +132,7 @@ class _NumberTextField extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: CopyButton(
-            showText: false,
-            copyCallback: () => pasteContentToClipboard(controller.text),
-          ),
+          child: CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(controller.text)),
         ),
       ],
     );

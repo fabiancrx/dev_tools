@@ -13,10 +13,7 @@ class ErrorText extends StatelessWidget {
     if (message.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 4),
-      child: Text(
-        message,
-        style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12),
-      ),
+      child: Text(message, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 12)),
     );
   }
 }

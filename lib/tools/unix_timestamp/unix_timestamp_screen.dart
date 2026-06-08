@@ -124,19 +124,19 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            CopyableValue(label:'UTC', value: c.iso8601Utc),
+                            CopyableValue(label: 'UTC', value: c.iso8601Utc),
                             const Divider(height: 16),
-                            CopyableValue(label:'Local', value: c.iso8601Local),
+                            CopyableValue(label: 'Local', value: c.iso8601Local),
                             const Divider(height: 16),
-                            CopyableValue(label:'RFC 3339', value: c.rfc3339),
+                            CopyableValue(label: 'RFC 3339', value: c.rfc3339),
                             const Divider(height: 16),
-                            CopyableValue(label:'ISO 9075', value: c.iso9075),
+                            CopyableValue(label: 'ISO 9075', value: c.iso9075),
                             const Divider(height: 16),
-                            CopyableValue(label:'RFC 7231', value: c.rfc7231),
+                            CopyableValue(label: 'RFC 7231', value: c.rfc7231),
                             const Divider(height: 16),
-                            CopyableValue(label:'Milliseconds', value: c.milliseconds.toString()),
+                            CopyableValue(label: 'Milliseconds', value: c.milliseconds.toString()),
                             const Divider(height: 16),
-                            CopyableValue(label:'Relative', value: c.relativeDisplay),
+                            CopyableValue(label: 'Relative', value: c.relativeDisplay),
                           ],
                         ),
                       ),
@@ -150,14 +150,14 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                           children: [
                             Text(
                               context.l10n.worldClocks,
-                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                                    color: Theme.of(context).colorScheme.primary,
-                                  ),
+                              style: Theme.of(
+                                context,
+                              ).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.primary),
                             ),
                             const Divider(height: 16),
                             for (final (i, zone) in c.zones.indexed) ...[
                               if (i > 0) const Divider(height: 16),
-                              CopyableValue(label:zone.label, value: zone.formatted),
+                              CopyableValue(label: zone.label, value: zone.formatted),
                             ],
                           ],
                         ),
@@ -173,4 +173,3 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
     );
   }
 }
-

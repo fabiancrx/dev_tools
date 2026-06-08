@@ -45,10 +45,7 @@ class CopyableValue extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: CopyButton(
-            showText: false,
-            copyCallback: () => pasteContentToClipboard(value),
-          ),
+          child: CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(value)),
         ),
       ],
     );
@@ -62,10 +59,7 @@ class CopyableValue extends StatelessWidget {
           child: Text(label, style: Theme.of(context).textTheme.labelLarge),
         ),
         Expanded(child: SelectableText(value, style: mono)),
-        CopyButton(
-          showText: false,
-          copyCallback: () => pasteContentToClipboard(value),
-        ),
+        CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(value)),
       ],
     );
   }

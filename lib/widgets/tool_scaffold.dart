@@ -112,9 +112,10 @@ class _ToolScaffoldState extends State<ToolScaffold> {
             Column(
               mainAxisSize: MainAxisSize.max,
               children: [
-                if (widget.outputActions.isNotEmpty)
-                  FlexActionBar(children: widget.outputActions),
-                Expanded(child: KeyedSubtree(key: ToolScaffold.outputKey, child: widget.output)),
+                if (widget.outputActions.isNotEmpty) FlexActionBar(children: widget.outputActions),
+                Expanded(
+                  child: KeyedSubtree(key: ToolScaffold.outputKey, child: widget.output),
+                ),
               ],
             ),
           ],

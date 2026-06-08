@@ -40,14 +40,10 @@ class _CopyButtonState extends State<CopyButton> {
                 Flexible(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
-                    child: Icon(
-                      _copied ? Icons.check : Icons.content_copy_outlined,
-                      key: ValueKey(_copied),
-                    ),
+                    child: Icon(_copied ? Icons.check : Icons.content_copy_outlined, key: ValueKey(_copied)),
                   ),
                 ),
-                if (widget.showText)
-                  Flexible(child: Text(_copied ? 'Copied!' : 'Copy')),
+                if (widget.showText) Flexible(child: Text(_copied ? 'Copied!' : 'Copy')),
               ],
             ),
           ),

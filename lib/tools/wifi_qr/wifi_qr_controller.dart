@@ -44,9 +44,9 @@ class WifiQrController extends ChangeNotifier {
   }
 
   PrettyQrDecoration buildDecoration() => const PrettyQrDecoration(
-        shape: PrettyQrSmoothSymbol(color: Colors.black),
-        background: Colors.white,
-      );
+    shape: PrettyQrSmoothSymbol(color: Colors.black),
+    background: Colors.white,
+  );
 
   void _rebuild() {
     if (_ssid.isEmpty) {

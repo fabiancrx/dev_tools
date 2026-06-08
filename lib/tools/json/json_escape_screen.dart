@@ -57,19 +57,19 @@ class _JsonConverterScreenState extends State<JsonConverterScreen> {
           builder: (_, _) => Row(
             mainAxisSize: MainAxisSize.min,
             children: JsonEncodeMode.values
-                .map((e) => YaruRadioButton(
-                      value: e,
-                      groupValue: _controller.mode,
-                      onChanged: (_) => _controller.setMode(e),
-                      title: Text(e.localizedName(l10n)),
-                    ))
+                .map(
+                  (e) => YaruRadioButton(
+                    value: e,
+                    groupValue: _controller.mode,
+                    onChanged: (_) => _controller.setMode(e),
+                    title: Text(e.localizedName(l10n)),
+                  ),
+                )
                 .toList(),
           ),
         ),
       ],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output)),
-      ],
+      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
@@ -92,7 +92,7 @@ class _JsonConverterScreenState extends State<JsonConverterScreen> {
 
 extension JsonEncodeModeX on JsonEncodeMode {
   String localizedName(AppLocalizations l10n) => switch (this) {
-        JsonEncodeMode.escape => l10n.jsonEscapeModeEscape,
-        JsonEncodeMode.unescape => l10n.jsonEscapeModeUnescape,
-      };
+    JsonEncodeMode.escape => l10n.jsonEscapeModeEscape,
+    JsonEncodeMode.unescape => l10n.jsonEscapeModeUnescape,
+  };
 }

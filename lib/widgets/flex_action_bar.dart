@@ -21,11 +21,11 @@ class FlexActionBar extends StatelessWidget {
 
 @MultiBrightnessPreview(name: 'FlexActionBar')
 Widget flexActionBarPreview() => FlexActionBar(
-      children: [
-        const Icon(Icons.search),
-        const SizedBox(width: 8),
-        const Text('Action'),
-        const Spacer(),
-        const Icon(Icons.settings),
-      ],
-    );
+  children: [
+    const Icon(Icons.search),
+    const SizedBox(width: 8),
+    const Text('Action'),
+    const Spacer(),
+    const Icon(Icons.settings),
+  ],
+);

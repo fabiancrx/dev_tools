@@ -4,11 +4,11 @@ enum MacFormat { colon, hyphen, cisco, plain }
 
 extension MacFormatX on MacFormat {
   String get label => switch (this) {
-        MacFormat.colon => 'XX:XX:XX:XX:XX:XX',
-        MacFormat.hyphen => 'XX-XX-XX-XX-XX-XX',
-        MacFormat.cisco => 'XXXX.XXXX.XXXX',
-        MacFormat.plain => 'XXXXXXXXXXXX',
-      };
+    MacFormat.colon => 'XX:XX:XX:XX:XX:XX',
+    MacFormat.hyphen => 'XX-XX-XX-XX-XX-XX',
+    MacFormat.cisco => 'XXXX.XXXX.XXXX',
+    MacFormat.plain => 'XXXXXXXXXXXX',
+  };
 }
 
 /// Generates a random locally-administered unicast MAC.
@@ -26,9 +26,9 @@ String _format(List<int> bytes, MacFormat fmt) {
     MacFormat.colon => hex.join(':'),
     MacFormat.hyphen => hex.join('-'),
     MacFormat.cisco => () {
-        final s = hex.join();
-        return '${s.substring(0, 4)}.${s.substring(4, 8)}.${s.substring(8, 12)}';
-      }(),
+      final s = hex.join();
+      return '${s.substring(0, 4)}.${s.substring(4, 8)}.${s.substring(8, 12)}';
+    }(),
     MacFormat.plain => hex.join(),
   };
 }

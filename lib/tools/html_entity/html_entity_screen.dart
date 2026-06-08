@@ -55,12 +55,14 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
           builder: (_, _) => Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ...HtmlEntityMode.values.map((e) => YaruRadioButton(
-                    value: e,
-                    groupValue: _controller.mode,
-                    onChanged: (_) => _controller.setMode(e),
-                    title: Text(e.label(l10n)),
-                  )),
+              ...HtmlEntityMode.values.map(
+                (e) => YaruRadioButton(
+                  value: e,
+                  groupValue: _controller.mode,
+                  onChanged: (_) => _controller.setMode(e),
+                  title: Text(e.label(l10n)),
+                ),
+              ),
               if (_controller.mode == HtmlEntityMode.encode) ...[
                 const SizedBox(width: 16),
                 YaruCheckButton(
@@ -73,9 +75,7 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
           ),
         ),
       ],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output)),
-      ],
+      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
@@ -98,7 +98,7 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
 
 extension _HtmlEntityModeX on HtmlEntityMode {
   String label(AppLocalizations l10n) => switch (this) {
-        HtmlEntityMode.encode => l10n.base64ModeEncode,
-        HtmlEntityMode.decode => l10n.base64ModeDecode,
-      };
+    HtmlEntityMode.encode => l10n.base64ModeEncode,
+    HtmlEntityMode.decode => l10n.base64ModeDecode,
+  };
 }

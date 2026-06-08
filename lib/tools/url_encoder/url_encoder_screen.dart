@@ -67,21 +67,25 @@ class _UrlEncoderScreenState extends State<UrlEncoderScreen> {
           builder: (_, _) => Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ...UrlEncodeMode.values.map((e) => YaruRadioButton<UrlEncodeMode>(
-                    value: e,
-                    groupValue: _controller.mode,
-                    onChanged: (_) => _controller.setMode(e),
-                    title: Text(e == UrlEncodeMode.encode ? 'Encode' : 'Decode'),
-                  )),
+              ...UrlEncodeMode.values.map(
+                (e) => YaruRadioButton<UrlEncodeMode>(
+                  value: e,
+                  groupValue: _controller.mode,
+                  onChanged: (_) => _controller.setMode(e),
+                  title: Text(e == UrlEncodeMode.encode ? 'Encode' : 'Decode'),
+                ),
+              ),
               AppSpacing.gapBox,
               YaruPopupMenuButton<UrlEncodeType>(
                 child: Text(_controller.type == UrlEncodeType.component ? 'Component' : 'Full URL'),
                 itemBuilder: (_) => UrlEncodeType.values
-                    .map((t) => PopupMenuItem(
-                          value: t,
-                          onTap: () => _controller.setType(t),
-                          child: Text(t == UrlEncodeType.component ? 'Component' : 'Full URL'),
-                        ))
+                    .map(
+                      (t) => PopupMenuItem(
+                        value: t,
+                        onTap: () => _controller.setType(t),
+                        child: Text(t == UrlEncodeType.component ? 'Component' : 'Full URL'),
+                      ),
+                    )
                     .toList(),
               ),
             ],

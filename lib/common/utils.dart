@@ -13,4 +13,3 @@ String formatDateTime(DateTime dateTime) {
   var format = DateFormat("yyyy-MMM-dd HH:mm:ss");
   return format.format(dateTime);
 }
-

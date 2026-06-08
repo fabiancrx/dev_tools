@@ -7,12 +7,7 @@ class CommandPalette extends StatefulWidget {
   final Set<String> hiddenIds;
   final void Function(String toolId) onSelect;
 
-  const CommandPalette({
-    super.key,
-    required this.allTools,
-    required this.hiddenIds,
-    required this.onSelect,
-  });
+  const CommandPalette({super.key, required this.allTools, required this.hiddenIds, required this.onSelect});
 
   @override
   State<CommandPalette> createState() => _CommandPaletteState();
@@ -60,11 +55,7 @@ class _CommandPaletteState extends State<CommandPalette> {
       _cursor = (_cursor + delta).clamp(0, _results.length - 1);
     });
     final offset = _cursor * _itemHeight;
-    _scrollController.animateTo(
-      offset,
-      duration: const Duration(milliseconds: 100),
-      curve: Curves.easeOut,
-    );
+    _scrollController.animateTo(offset, duration: const Duration(milliseconds: 100), curve: Curves.easeOut);
   }
 
   void _selectCurrent() {
@@ -89,10 +80,7 @@ class _CommandPaletteState extends State<CommandPalette> {
             const Divider(height: 1),
             Flexible(
               child: _results.isEmpty
-                  ? const Padding(
-                      padding: EdgeInsets.all(24),
-                      child: Text('No tools match'),
-                    )
+                  ? const Padding(padding: EdgeInsets.all(24), child: Text('No tools match'))
                   : ListView.builder(
                       controller: _scrollController,
                       itemCount: _results.length,
@@ -123,12 +111,7 @@ class _SearchField extends StatelessWidget {
   final VoidCallback onDown;
   final VoidCallback onEnter;
 
-  const _SearchField({
-    required this.controller,
-    required this.onUp,
-    required this.onDown,
-    required this.onEnter,
-  });
+  const _SearchField({required this.controller, required this.onUp, required this.onDown, required this.onEnter});
 
   @override
   Widget build(BuildContext context) {
@@ -162,12 +145,7 @@ class _ResultTile extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const _ResultTile({
-    required this.tool,
-    required this.isHidden,
-    required this.selected,
-    required this.onTap,
-  });
+  const _ResultTile({required this.tool, required this.isHidden, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -187,20 +165,15 @@ class _ResultTile extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(tool.name(context),
-                        style: const TextStyle(fontWeight: FontWeight.w500)),
-                    Text(
-                      tool.category.displayName,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
+                    Text(tool.name(context), style: const TextStyle(fontWeight: FontWeight.w500)),
+                    Text(tool.category.displayName, style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
               ),
               if (isHidden)
                 Tooltip(
                   message: 'Hidden — will be shown when opened',
-                  child: Icon(Icons.visibility_off_outlined,
-                      size: 16, color: Theme.of(context).disabledColor),
+                  child: Icon(Icons.visibility_off_outlined, size: 16, color: Theme.of(context).disabledColor),
                 ),
             ],
           ),

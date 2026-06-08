@@ -23,13 +23,7 @@ class OutputTextField extends StatefulWidget {
   /// File extension suggested in the save dialog (e.g. 'json', 'xml').
   final String saveExtension;
 
-  const OutputTextField({
-    super.key,
-    required this.controller,
-    this.label,
-    this.style,
-    this.saveExtension = 'txt',
-  });
+  const OutputTextField({super.key, required this.controller, this.label, this.style, this.saveExtension = 'txt'});
 
   @override
   State<OutputTextField> createState() => _OutputTextFieldState();
@@ -55,16 +49,11 @@ class _OutputTextFieldState extends State<OutputTextField> {
   Future<void> _copy() => pasteContentToClipboard(widget.controller.text);
 
   Future<void> _saveToFile() async {
-    final path = await FilePicker.saveFile(
-      dialogTitle: 'Save output',
-      fileName: 'output.${widget.saveExtension}',
-    );
+    final path = await FilePicker.saveFile(dialogTitle: 'Save output', fileName: 'output.${widget.saveExtension}');
     if (path == null) return;
     await File(path).writeAsString(widget.controller.text);
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Saved to $path')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved to $path')));
     }
   }
 
@@ -73,22 +62,20 @@ class _OutputTextFieldState extends State<OutputTextField> {
     return Stack(
       children: [
         ContextMenuWidget(
-          menuProvider: (_) => Menu(children: [
-            MenuAction(title: 'Copy', callback: _copy),
-            MenuAction(title: 'Save to file…', callback: _saveToFile),
-            MenuSeparator(),
-            MenuAction(
-              title: _wrap ? 'Disable line wrap' : 'Enable line wrap',
-              callback: () => AppSettings.instance.setOutputWrap(!_wrap),
-            ),
-          ]),
+          menuProvider: (_) => Menu(
+            children: [
+              MenuAction(title: 'Copy', callback: _copy),
+              MenuAction(title: 'Save to file…', callback: _saveToFile),
+              MenuSeparator(),
+              MenuAction(
+                title: _wrap ? 'Disable line wrap' : 'Enable line wrap',
+                callback: () => AppSettings.instance.setOutputWrap(!_wrap),
+              ),
+            ],
+          ),
           child: _wrap ? _wrappedField(context) : _scrollableField(context),
         ),
-        Positioned(
-          top: 4,
-          right: 4,
-          child: CopyButton(showText: false, copyCallback: _copy),
-        ),
+        Positioned(top: 4, right: 4, child: CopyButton(showText: false, copyCallback: _copy)),
       ],
     );
   }
@@ -126,9 +113,7 @@ class _OutputTextFieldState extends State<OutputTextField> {
           thumbVisibility: true,
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: SingleChildScrollView(
-              child: SelectableText(widget.controller.text, style: style),
-            ),
+            child: SingleChildScrollView(child: SelectableText(widget.controller.text, style: style)),
           ),
         ),
       ),

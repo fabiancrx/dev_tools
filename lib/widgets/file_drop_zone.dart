@@ -21,12 +21,7 @@ class FileDropZone extends StatefulWidget {
   /// rejected to avoid loading huge logs into a TextField.
   final int maxBytes;
 
-  const FileDropZone({
-    super.key,
-    required this.child,
-    required this.onText,
-    this.maxBytes = 10 * 1024 * 1024,
-  });
+  const FileDropZone({super.key, required this.child, required this.onText, this.maxBytes = 10 * 1024 * 1024});
 
   @override
   State<FileDropZone> createState() => _FileDropZoneState();
@@ -66,19 +61,13 @@ class _FileDropZoneState extends State<FileDropZone> {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
-                    border: Border.all(
-                      color: Theme.of(context).colorScheme.primary,
-                      width: 2,
-                    ),
+                    border: Border.all(color: Theme.of(context).colorScheme.primary, width: 2),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Center(
                     child: Text(
                       'Drop file to load',
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ),
