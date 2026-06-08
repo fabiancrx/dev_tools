@@ -1,20 +1,17 @@
-import 'dart:developer';
-
-import "package:dash_tools/common/code_field.dart";
+import 'package:code_forge/code_forge.dart';
+import 'package:dash_tools/common/app_settings.dart';
+import 'package:dash_tools/common/code_field.dart';
+import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/extensions.dart';
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
-import "package:dash_tools/widgets/copy_button.dart";
-import "package:dash_tools/widgets/flex_action_bar.dart";
-import 'package:dash_tools/common/app_settings.dart';
-import 'package:dash_tools/common/editor_themes.dart';
-import "package:flutter/material.dart";
+import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/flex_action_bar.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import "package:code_forge/code_forge.dart";
-import "package:re_highlight/languages/json.dart";
+import 'package:re_highlight/languages/json.dart';
 import 'package:yaru/yaru.dart';
-import "json_screen_controller.dart";
+import 'json_screen_controller.dart';
 
 class JsonFormatterScreen extends ConsumerStatefulWidget {
   const JsonFormatterScreen({super.key});
@@ -146,10 +143,6 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
     final l10n = context.l10n;
     final pageController = ref.watch(jsonControllerProvider.notifier);
     final pageState = ref.watch(jsonControllerProvider);
-
-    ref.listen(jsonControllerProvider, (previous, next) {
-      log("jsonPageProvider changed from $previous to $next");
-    });
 
     return Padding(
       padding: const EdgeInsets.all(8.0),

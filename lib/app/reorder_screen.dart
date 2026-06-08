@@ -78,7 +78,7 @@ class ReorderScreen extends StatelessWidget {
             onTap: () => showLicensePage(
               context: context,
               applicationIcon: const Padding(
-                padding: EdgeInsets.all(8),
+                padding: EdgeInsets.all(8.0),
                 child: AppLogo(),
               ),
               applicationVersion: '0.0.2+2',

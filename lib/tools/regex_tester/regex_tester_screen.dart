@@ -1,7 +1,11 @@
 import 'package:dash_tools/common/app_theme.dart';
+import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/regex_tester/regex_tester.dart';
 import 'package:dash_tools/tools/regex_tester/regex_tester_controller.dart';
 import 'package:flutter/material.dart';
+
+const _kCacheKeyPattern = 'regex_pattern';
+const _kCacheKeyInput = 'regex_input';
 
 class RegexTesterScreen extends StatefulWidget {
   const RegexTesterScreen({super.key});
@@ -19,12 +23,22 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
   @override
   void initState() {
     super.initState();
-    _patternTec.addListener(() => _controller.setPattern(_patternTec.text));
+    _patternTec.addListener(() {
+      _controller.setPattern(_patternTec.text);
+      ToolInputCache.save(_kCacheKeyPattern, _patternTec.text);
+    });
     // Guard: setRanges() also calls notifyListeners() on _inputTec; skip if
     // text hasn't changed to avoid an infinite listener loop.
     _inputTec.addListener(() {
       if (_inputTec.text == _controller.input) return;
       _controller.setInput(_inputTec.text);
+      ToolInputCache.save(_kCacheKeyInput, _inputTec.text);
+    });
+    ToolInputCache.load(_kCacheKeyPattern).then((v) {
+      if (mounted && v != null && v.isNotEmpty) _patternTec.text = v;
+    });
+    ToolInputCache.load(_kCacheKeyInput).then((v) {
+      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
     });
     _controller.addListener(() {
       _inputTec.setRanges(

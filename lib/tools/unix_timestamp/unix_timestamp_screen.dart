@@ -4,6 +4,7 @@ import 'package:dash_tools/tools/unix_timestamp/unix_timestamp_controller.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:dash_tools/widgets/copyable_value.dart';
+import 'package:dash_tools/widgets/error_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -111,15 +112,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
             ListenableBuilder(
               listenable: _controller,
               builder: (_, _) {
-                if (_controller.error.isNotEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      _controller.error,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
-                    ),
-                  );
-                }
+                if (_controller.error.isNotEmpty) return ErrorText(_controller.error);
                 final c = _controller.conversion;
                 if (c == null) return const SizedBox.shrink();
                 return Column(
