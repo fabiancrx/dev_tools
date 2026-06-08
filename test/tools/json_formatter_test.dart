@@ -1,17 +1,11 @@
 import 'package:dash_tools/tools/json/json_screen_controller.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  late ProviderContainer container;
   late JsonPageController controller;
 
-  setUp(() {
-    container = ProviderContainer();
-    controller = container.read(jsonControllerProvider.notifier);
-  });
-
-  tearDown(() => container.dispose());
+  setUp(() => controller = JsonPageController());
+  tearDown(() => controller.dispose());
 
   const sample = '{"store":{"book":[{"title":"A","price":5},{"title":"B","price":15}],"name":"Books"}}';
 

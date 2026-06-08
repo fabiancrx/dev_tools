@@ -3,14 +3,12 @@ import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Minimal widget test harness: MaterialApp + localizations.
-/// Pass [withRiverpod: true] for screens that use flutter_riverpod.
-Widget testApp(Widget child, {bool withRiverpod = false}) {
-  final app = MaterialApp(
+Widget testApp(Widget child) {
+  return MaterialApp(
     localizationsDelegates: const [
       AppLocalizations.delegate,
       GlobalMaterialLocalizations.delegate,
@@ -20,7 +18,6 @@ Widget testApp(Widget child, {bool withRiverpod = false}) {
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
   );
-  return withRiverpod ? ProviderScope(child: app) : app;
 }
 
 /// Initializes the Rust bridge for code_forge. Call once per test suite via

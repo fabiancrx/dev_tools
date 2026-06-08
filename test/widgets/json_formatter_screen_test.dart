@@ -10,7 +10,7 @@ import '../robots/json_formatter_robot.dart';
 // Use pump(duration) instead of pumpAndSettle throughout this file.
 Future<void> _pumpJsonFormatter(WidgetTester tester) async {
   await tester.pumpWidget(
-    testApp(const JsonFormatterScreen(key: ValueKey('json_formatter')), withRiverpod: true),
+    testApp(const JsonFormatterScreen(key: ValueKey('json_formatter'))),
   );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 300));

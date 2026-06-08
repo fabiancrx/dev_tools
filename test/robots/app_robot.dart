@@ -6,7 +6,6 @@ import 'package:dash_tools/l10n/generated/app_localizations.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -39,20 +38,18 @@ class AppRobot {
   ) async {
     _setUpView();
     await tester.pumpWidget(
-      ProviderScope(
-        child: DropdownButtonHideUnderline(
-          child: MaterialApp(
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: AdaptiveNavigationPane(
-              toolOrder: notifier,
-              clipboardRecognizer: recognizer,
-            ),
+      DropdownButtonHideUnderline(
+        child: MaterialApp(
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AdaptiveNavigationPane(
+            toolOrder: notifier,
+            clipboardRecognizer: recognizer,
           ),
         ),
       ),

@@ -8,19 +8,19 @@ import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:dash_tools/widgets/flex_action_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:re_highlight/languages/json.dart';
 import 'package:yaru/yaru.dart';
 import 'json_screen_controller.dart';
 
-class JsonFormatterScreen extends ConsumerStatefulWidget {
+class JsonFormatterScreen extends StatefulWidget {
   const JsonFormatterScreen({super.key});
 
   @override
-  ConsumerState createState() => _JsonFormatterScreenState();
+  State<JsonFormatterScreen> createState() => _JsonFormatterScreenState();
 }
 
-class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
+class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
+  final _controller = JsonPageController();
   late final CodeForgeController outputController = CodeForgeController();
   final TextEditingController _queryController = TextEditingController();
   String? _savedJson;
@@ -33,10 +33,10 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
 
   @override
   void initState() {
+    super.initState();
     _populate();
     outputController.addListener(_clearError);
     AppSettings.instance.addListener(_onSettingsChanged);
-    super.initState();
   }
 
   void _onSettingsChanged() => setState(() {});
@@ -47,6 +47,7 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
     outputController.removeListener(_clearError);
     outputController.dispose();
     _queryController.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -69,7 +70,6 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
     if (_errorLine == null) return;
     final scheme = Theme.of(context).colorScheme;
     final l = (_errorLine! - 1).clamp(0, 999999);
-
     outputController.addLineDecoration(
       LineDecoration(
         id: _kErrLineId,
@@ -107,9 +107,7 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
     }
     _savedJson ??= outputController.text;
     try {
-      final result = ref
-          .read(jsonControllerProvider.notifier)
-          .queryJson(_savedJson!, expr);
+      final result = _controller.queryJson(_savedJson!, expr);
       outputController.text = result;
       if (_queryError) setState(() => _queryError = false);
     } catch (_) {
@@ -127,9 +125,7 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
   }
 
   void _populate() {
-    final result = ref
-        .read(jsonControllerProvider.notifier)
-        .process(kSampleJson);
+    final result = _controller.process(kSampleJson);
     if (result case JsonFormatSuccess(:final output)) {
       outputController.text = output;
     }
@@ -141,9 +137,6 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final pageController = ref.watch(jsonControllerProvider.notifier);
-    final pageState = ref.watch(jsonControllerProvider);
-
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
@@ -152,46 +145,37 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
           FlexActionBar(
             children: <Widget>[
               YaruOptionButton(
-                onPressed: () {
-                  outputController.text = '';
-                },
+                onPressed: () => outputController.text = '',
                 child: const Icon(Icons.clear_rounded),
               ),
               YaruOptionButton(
                 onPressed: () async {
                   final cl = await getClipboardContent();
-                  if (cl != null) {
-                    outputController.text = cl;
-                  }
+                  if (cl != null) outputController.text = cl;
                 },
                 child: const Icon(Icons.paste_rounded),
               ),
               OutlinedButton(
-                onPressed: () {
-                  outputController.text = pageController.sample;
-                },
+                onPressed: () => outputController.text = _controller.sample,
                 child: Text(l10n.sample),
               ),
-              DropdownButton<JsonMode>(
-                value: pageState.mode,
-                onChanged: (JsonMode? m) {
-                  pageController.changeMode(m);
-                },
-                items: JsonMode.values
-                    .map(
-                      (e) => DropdownMenuItem(
-                        value: e,
-                        child: Text(e.localizedName(l10n)),
-                      ),
-                    )
-                    .toList(),
+              ListenableBuilder(
+                listenable: _controller,
+                builder: (_, _) => DropdownButton<JsonMode>(
+                  value: _controller.mode,
+                  onChanged: _controller.changeMode,
+                  items: JsonMode.values
+                      .map((e) => DropdownMenuItem(
+                            value: e,
+                            child: Text(e.localizedName(l10n)),
+                          ))
+                      .toList(),
+                ),
               ),
               const Spacer(),
               ElevatedButton(
                 onPressed: () {
-                  final result = ref
-                      .read(jsonControllerProvider.notifier)
-                      .process(outputController.text);
+                  final result = _controller.process(outputController.text);
                   switch (result) {
                     case JsonFormatSuccess(:final output):
                       outputController.text = output;
@@ -204,9 +188,7 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
               ),
               CopyButton(
                 showText: false,
-                copyCallback: () {
-                  pasteContentToClipboard(outputController.text);
-                },
+                copyCallback: () => pasteContentToClipboard(outputController.text),
               ),
             ].interleave(const SizedBox(width: 8)),
           ),
@@ -255,10 +237,7 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
                     )
                   : null,
               border: const OutlineInputBorder(),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 10,
-              ),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             ),
             onChanged: _onQueryChanged,
           ),
@@ -270,9 +249,9 @@ class _JsonFormatterScreenState extends ConsumerState<JsonFormatterScreen> {
 
 extension JsonModeX on JsonMode {
   String localizedName(AppLocalizations l10n) => switch (this) {
-    JsonMode.minify => l10n.jsonModeMinify,
-    JsonMode.twoSpaces => l10n.jsonModeTwoSpaces,
-    JsonMode.fourSpaces => l10n.jsonModeFourSpaces,
-    JsonMode.tab => l10n.jsonModeTab,
-  };
+        JsonMode.minify => l10n.jsonModeMinify,
+        JsonMode.twoSpaces => l10n.jsonModeTwoSpaces,
+        JsonMode.fourSpaces => l10n.jsonModeFourSpaces,
+        JsonMode.tab => l10n.jsonModeTab,
+      };
 }
