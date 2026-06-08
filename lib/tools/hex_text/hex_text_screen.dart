@@ -1,21 +1,20 @@
 import 'package:dash_tools/l10n/l10n.dart';
-import 'package:dash_tools/tools/clipboard_service.dart';
-import 'package:dash_tools/tools/hex_text_controller.dart';
-import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/tools/hex_text/hex_text_controller.dart';
+import 'package:dash_tools/widgets/output_text_field.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:yaru/yaru.dart';
 
-class HexToTextConverterScreen extends StatefulWidget {
+class HexTextScreen extends StatefulWidget {
   @Preview(name: 'Hex/Text Converter', group: 'Tools', size: Size(900, 600))
-  const HexToTextConverterScreen({super.key});
+  const HexTextScreen({super.key});
 
   @override
-  State<HexToTextConverterScreen> createState() => _HexToTextConverterScreenState();
+  State<HexTextScreen> createState() => _HexTextScreenState();
 }
 
-class _HexToTextConverterScreenState extends State<HexToTextConverterScreen> {
+class _HexTextScreenState extends State<HexTextScreen> {
   late final _controller = HexTextController();
   late final _inputTec = TextEditingController(text: _controller.input);
   late final _outputTec = TextEditingController(text: _controller.output);
@@ -57,7 +56,6 @@ class _HexToTextConverterScreenState extends State<HexToTextConverterScreen> {
           ),
         ),
       ],
-      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
@@ -66,14 +64,7 @@ class _HexToTextConverterScreenState extends State<HexToTextConverterScreen> {
         maxLines: null,
         minLines: null,
       ),
-      output: TextField(
-        controller: _outputTec,
-        textAlignVertical: TextAlignVertical.top,
-        decoration: InputDecoration(labelText: l10n.output, alignLabelWithHint: true),
-        expands: true,
-        maxLines: null,
-        minLines: null,
-      ),
+      output: OutputTextField(controller: _outputTec, label: l10n.output),
     );
   }
 }

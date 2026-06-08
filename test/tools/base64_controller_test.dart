@@ -15,11 +15,9 @@ void main() {
       expect(controller.codec, Codec.utf8);
     });
 
-    test('encodes initial input on construction', () {
-      expect(
-        controller.output,
-        base64.encode(utf8.encode('aguacate')),
-      );
+    test('starts empty when sampleOnFirstOpen is false (default in tests)', () {
+      expect(controller.input, '');
+      expect(controller.output, '');
     });
 
     test('encodes new input text', () {

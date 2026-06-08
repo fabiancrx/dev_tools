@@ -1,4 +1,4 @@
-import 'package:dash_tools/tools/base64/base64_converter.dart';
+import 'package:dash_tools/tools/base64/base64_converter_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/test_app.dart';

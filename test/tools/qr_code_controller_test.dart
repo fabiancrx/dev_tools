@@ -15,8 +15,8 @@ void main() {
     setUp(() => controller = QrCodeController());
     tearDown(() => controller.dispose());
 
-    test('starts with default input and builds QrImage', () {
-      expect(controller.input, 'https://flutter.dev');
+    test('starts with sample input and builds QrImage', () {
+      expect(controller.input, QrCodeController.sample);
       expect(controller.qrImage, isNotNull);
     });
 

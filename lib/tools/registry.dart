@@ -2,17 +2,17 @@ import 'dart:convert';
 
 import 'package:dash_tools/common/clipboard/clipboard_detector.dart';
 import 'package:dash_tools/l10n/l10n.dart';
-import 'package:dash_tools/tools/base64/base64_converter.dart';
-import 'package:dash_tools/tools/base64/base64_image_converter.dart';
+import 'package:dash_tools/tools/base64/base64_converter_screen.dart';
+import 'package:dash_tools/tools/base64/base64_image_converter_screen.dart';
 import 'package:dash_tools/tools/case_converter/case_converter_screen.dart';
 import 'package:dash_tools/tools/cron_expression/cron_expression_screen.dart';
 import 'package:dash_tools/tools/hash_generator/hash_generator_screen.dart';
-import 'package:dash_tools/tools/hex_text_converter.dart';
+import 'package:dash_tools/tools/hex_text/hex_text_screen.dart';
 import 'package:dash_tools/tools/http_status/http_status_screen.dart';
 import 'package:dash_tools/tools/json/json_escape_screen.dart';
 import 'package:dash_tools/tools/json/json_formatter_screen.dart';
 import 'package:dash_tools/tools/jwt/jwt_screen.dart';
-import 'package:dash_tools/tools/number_converter/number_converter.dart';
+import 'package:dash_tools/tools/number_converter/number_converter_screen.dart';
 import 'package:dash_tools/tools/json_yaml/json_yaml_converter_screen.dart';
 import 'package:dash_tools/tools/html_entity/html_entity_screen.dart';
 import 'package:dash_tools/tools/mac_address/mac_address_screen.dart';
@@ -127,7 +127,7 @@ final List<ToolDescriptor> toolRegistry = [
     description: (ctx) => ctx.l10n.toolDescription('hex_ascii'),
     category: ToolCategory.converters,
     icon: Icons.compare_arrows,
-    builder: (ctx) => const HexToTextConverterScreen(),
+    builder: (ctx) => const HexTextScreen(),
     aliases: ['hex', 'ascii', 'text'],
     detector: const _HexAsciiDetector(),
     quickTransform: hexAsciiQuick,

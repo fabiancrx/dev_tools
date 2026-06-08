@@ -1,4 +1,4 @@
-import 'package:dash_tools/tools/hex_text_controller.dart';
+import 'package:dash_tools/tools/hex_text/hex_text_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
