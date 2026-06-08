@@ -1,8 +1,7 @@
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/l10n/l10n.dart';
-import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/html_entity/html_entity_controller.dart';
-import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/output_text_field.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:yaru/yaru.dart';
@@ -27,7 +26,8 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
     _inputTec.addListener(_onInput);
     _controller.addListener(() => _outputTec.text = _controller.output);
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (!mounted) return;
+      if (v != null && v.isNotEmpty) _inputTec.text = v;
     });
   }
 
@@ -75,7 +75,6 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
           ),
         ),
       ],
-      outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
@@ -84,14 +83,7 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
         maxLines: null,
         minLines: null,
       ),
-      output: TextField(
-        controller: _outputTec,
-        textAlignVertical: TextAlignVertical.top,
-        decoration: InputDecoration(labelText: l10n.output, alignLabelWithHint: true),
-        expands: true,
-        maxLines: null,
-        minLines: null,
-      ),
+      output: OutputTextField(controller: _outputTec, label: l10n.output),
     );
   }
 }

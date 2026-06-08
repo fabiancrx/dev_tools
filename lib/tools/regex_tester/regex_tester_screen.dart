@@ -3,6 +3,7 @@ import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/regex_tester/regex_tester.dart';
 import 'package:dash_tools/tools/regex_tester/regex_tester_controller.dart';
+import 'package:dash_tools/widgets/clear_text.dart';
 import 'package:flutter/material.dart';
 
 const _kCacheKeyPattern = 'regex_pattern';
@@ -19,6 +20,7 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
   final _controller = RegexTesterController();
   final _patternTec = TextEditingController();
   final _inputTec = _HighlightController();
+  final _inputFocus = FocusNode();
   bool _showCheatsheet = false;
 
   @override
@@ -61,6 +63,7 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
     _controller.dispose();
     _patternTec.dispose();
     _inputTec.dispose();
+    _inputFocus.dispose();
     super.dispose();
   }
 
@@ -87,8 +90,13 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
                     flex: 2,
                     child: TextField(
                       controller: _inputTec,
+                      focusNode: _inputFocus,
                       textAlignVertical: TextAlignVertical.top,
-                      decoration: const InputDecoration(labelText: 'Test input', alignLabelWithHint: true),
+                      decoration: InputDecoration(
+                        labelText: 'Test input',
+                        alignLabelWithHint: true,
+                        suffixIcon: ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
+                      ),
                       expands: true,
                       maxLines: null,
                       minLines: null,
