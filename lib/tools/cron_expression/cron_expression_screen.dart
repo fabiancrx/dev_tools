@@ -1,4 +1,5 @@
 import 'package:dash_tools/common/app_settings.dart';
+import 'package:intl/intl.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/cron_expression/cron_expression_controller.dart';
@@ -143,7 +144,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                                 ),
                                 const SizedBox.square(dimension: 8),
                                 Text(
-                                  runs[index].toLocal().toString(),
+                                  DateFormat("EEE, MMM d 'at' HH:mm").format(runs[index].toLocal()),
                                   style: AppTheme.of(context).monoStyle,
                                 ),
                               ],

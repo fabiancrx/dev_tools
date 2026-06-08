@@ -1,8 +1,7 @@
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/l10n/l10n.dart';
-import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/query_string/query_string_controller.dart';
-import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/output_text_field.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
 import 'package:flutter/material.dart';
 
@@ -53,9 +52,6 @@ class _QueryStringScreenState extends State<QueryStringScreen> {
     return ToolScaffold(
       onRun: _controller.run,
       actions: const [],
-      outputActions: [
-        CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output)),
-      ],
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
@@ -68,14 +64,10 @@ class _QueryStringScreenState extends State<QueryStringScreen> {
         maxLines: null,
         minLines: null,
       ),
-      output: TextField(
+      output: OutputTextField(
         controller: _outputTec,
-        readOnly: true,
-        textAlignVertical: TextAlignVertical.top,
-        decoration: InputDecoration(labelText: l10n.output, alignLabelWithHint: true),
-        expands: true,
-        maxLines: null,
-        minLines: null,
+        label: l10n.output,
+        saveExtension: 'json',
       ),
     );
   }

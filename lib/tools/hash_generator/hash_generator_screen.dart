@@ -4,6 +4,7 @@ import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/hash_generator/hash_generator.dart';
 import 'package:dash_tools/tools/hash_generator/hash_generator_controller.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/copyable_value.dart';
 import 'package:dash_tools/widgets/tool_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:yaru/widgets.dart';
@@ -103,9 +104,9 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _HashRow(label: 'Hex', value: _controller.result.hex),
+              CopyableValue(label: 'Hex', value: _controller.result.hex, decorated: true),
               const SizedBox.square(dimension: 8),
-              _HashRow(label: 'Base64', value: _controller.result.base64),
+              CopyableValue(label: 'Base64', value: _controller.result.base64, decorated: true),
             ],
           ),
         ),
@@ -114,32 +115,3 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
   }
 }
 
-class _HashRow extends StatelessWidget {
-  final String label;
-  final String value;
-  const _HashRow({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: InputDecorator(
-            decoration: InputDecoration(labelText: label),
-            child: SelectableText(
-              value,
-              style: const TextStyle(fontFamily: 'monospace'),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: CopyButton(
-            showText: false,
-            copyCallback: () => pasteContentToClipboard(value),
-          ),
-        ),
-      ],
-    );
-  }
-}

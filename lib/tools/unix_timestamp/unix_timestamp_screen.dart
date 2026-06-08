@@ -1,7 +1,9 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/unix_timestamp/unix_timestamp_controller.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
+import 'package:dash_tools/widgets/copyable_value.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -54,7 +56,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -120,28 +122,55 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                 }
                 final c = _controller.conversion;
                 if (c == null) return const SizedBox.shrink();
-                return Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _InfoRow(label: 'UTC', value: c.iso8601Utc),
-                        const Divider(height: 16),
-                        _InfoRow(label: 'Local', value: c.iso8601Local),
-                        const Divider(height: 16),
-                        _InfoRow(label: 'RFC 3339', value: c.rfc3339),
-                        const Divider(height: 16),
-                        _InfoRow(label: 'ISO 9075', value: c.iso9075),
-                        const Divider(height: 16),
-                        _InfoRow(label: 'RFC 7231', value: c.rfc7231),
-                        const Divider(height: 16),
-                        _InfoRow(label: 'Milliseconds', value: c.milliseconds.toString()),
-                        const Divider(height: 16),
-                        _InfoRow(label: 'Relative', value: c.relativeDisplay),
-                      ],
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CopyableValue(label:'UTC', value: c.iso8601Utc),
+                            const Divider(height: 16),
+                            CopyableValue(label:'Local', value: c.iso8601Local),
+                            const Divider(height: 16),
+                            CopyableValue(label:'RFC 3339', value: c.rfc3339),
+                            const Divider(height: 16),
+                            CopyableValue(label:'ISO 9075', value: c.iso9075),
+                            const Divider(height: 16),
+                            CopyableValue(label:'RFC 7231', value: c.rfc7231),
+                            const Divider(height: 16),
+                            CopyableValue(label:'Milliseconds', value: c.milliseconds.toString()),
+                            const Divider(height: 16),
+                            CopyableValue(label:'Relative', value: c.relativeDisplay),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 8),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.l10n.worldClocks,
+                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    color: Theme.of(context).colorScheme.primary,
+                                  ),
+                            ),
+                            const Divider(height: 16),
+                            for (final (i, zone) in c.zones.indexed) ...[
+                              if (i > 0) const Divider(height: 16),
+                              CopyableValue(label:zone.label, value: zone.formatted),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),
@@ -152,22 +181,3 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
   }
 }
 
-class _InfoRow extends StatelessWidget {
-  final String label;
-  final String value;
-  const _InfoRow({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 100,
-          child: Text(label, style: Theme.of(context).textTheme.labelLarge),
-        ),
-        Expanded(child: Text(value, style: const TextStyle(fontFamily: 'monospace'))),
-        CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(value)),
-      ],
-    );
-  }
-}

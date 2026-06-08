@@ -54,6 +54,7 @@ class _HttpStatusScreenState extends State<HttpStatusScreen> {
             TextField(
               controller: _searchTec,
               focusNode: _searchFocus,
+              autofocus: true,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
                 labelText: 'Search status codes',

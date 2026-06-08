@@ -15,9 +15,11 @@ class UuidGeneratorScreen extends StatefulWidget {
 
 class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
   final _controller = UuidGeneratorController();
+  late final _countTec = TextEditingController(text: _controller.count.toString());
 
   @override
   void dispose() {
+    _countTec.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -47,7 +49,7 @@ class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
                       textAlign: TextAlign.center,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(labelText: 'Count'),
-                      controller: TextEditingController(text: _controller.count.toString()),
+                      controller: _countTec,
                       onSubmitted: (v) => _controller.setCount(int.tryParse(v) ?? 5),
                     ),
                   ),
