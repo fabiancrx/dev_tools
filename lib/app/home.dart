@@ -259,7 +259,7 @@ class _ClipboardMatchButtonState extends State<_ClipboardMatchButton>
                 'Open in ${match.name(context)}',
                 if (widget.recognizer.matchedExcerpt case final e?) '"$e"',
               ].join('\n')
-            : 'Clipboard';
+            : 'No clipboard match';
 
         return Tooltip(
           message: tooltip,
