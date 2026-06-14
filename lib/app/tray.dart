@@ -32,7 +32,11 @@ class TrayService with TrayListener {
 
     try {
       await trayManager.setIcon(_kIconPath);
-      await trayManager.setToolTip('Dash Tools');
+      try {
+        await trayManager.setToolTip('Dash Tools');
+      } catch (e) {
+        debugPrint('TrayService: setToolTip unsupported (likely Linux/Wayland): $e');
+      }
       await _refreshMenu();
       trayManager.addListener(this);
     } catch (e, st) {
@@ -74,40 +78,49 @@ class TrayService with TrayListener {
   }
 
   Future<void> _toggleWindow() async {
-    final visible = await windowManager.isVisible();
-    if (visible) {
-      await windowManager.hide();
-    } else {
-      await windowManager.show();
-      await windowManager.focus();
+    try {
+      final visible = await windowManager.isVisible();
+      if (visible) {
+        await windowManager.hide();
+      } else {
+        await windowManager.show();
+        await windowManager.focus();
+      }
+    } catch (e) {
+      debugPrint('TrayService: _toggleWindow failed: $e');
     }
   }
 
   /// Reads the clipboard, picks the best tool, runs its [quickTransform],
   /// and writes the result back. Reports the outcome via [lastActionStatus].
   Future<void> transformClipboard() async {
-    final text = await getClipboardContent();
-    if (text == null || text.trim().isEmpty) {
-      lastActionStatus.value = 'Clipboard is empty';
-      return;
+    try {
+      final text = await getClipboardContent();
+      if (text == null || text.trim().isEmpty) {
+        lastActionStatus.value = 'Clipboard is empty';
+        return;
+      }
+      final best = ClipboardRecognizer.detectBest(text);
+      if (best == null) {
+        lastActionStatus.value = 'No tool matches the clipboard content';
+        return;
+      }
+      final transform = best.quickTransform;
+      if (transform == null) {
+        lastActionStatus.value = '${best.id} has no one-shot transform — open it manually';
+        return;
+      }
+      final result = transform(text);
+      if (result == null) {
+        lastActionStatus.value = '${best.id} could not process the input';
+        return;
+      }
+      await pasteContentToClipboard(result);
+      lastActionStatus.value = 'Clipboard transformed via ${best.id}';
+    } catch (e) {
+      debugPrint('TrayService: transformClipboard failed: $e');
+      lastActionStatus.value = 'Clipboard transform failed';
     }
-    final best = ClipboardRecognizer.detectBest(text);
-    if (best == null) {
-      lastActionStatus.value = 'No tool matches the clipboard content';
-      return;
-    }
-    final transform = best.quickTransform;
-    if (transform == null) {
-      lastActionStatus.value = '${best.id} has no one-shot transform — open it manually';
-      return;
-    }
-    final result = transform(text);
-    if (result == null) {
-      lastActionStatus.value = '${best.id} could not process the input';
-      return;
-    }
-    await pasteContentToClipboard(result);
-    lastActionStatus.value = 'Clipboard transformed via ${best.id}';
   }
 
   @override
