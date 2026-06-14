@@ -95,38 +95,55 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
       ScaffoldMessenger.of(context)
           .showSnackBar(
             SnackBar(
-              content: Row(
-                children: [
-                  Icon(match.icon, size: 18),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Builder(
-                      builder: (ctx) {
-                        final excerpt = widget.clipboardRecognizer.matchedExcerpt;
-                        return Text(
-                          excerpt != null
-                              ? '${match.name(ctx)}: "$excerpt"'
-                              : 'Clipboard looks like ${match.name(ctx)}',
-                          overflow: TextOverflow.ellipsis,
-                        );
-                      },
-                    ),
-                  ),
-                ],
+              content: Builder(
+                builder: (ctx) {
+                  final excerpt = widget.clipboardRecognizer.matchedExcerpt;
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(match.icon, size: 16),
+                          const SizedBox(width: 6),
+                          Text(match.name(ctx), style: const TextStyle(fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                      if (excerpt != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(
+                            '"$excerpt"',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: DefaultTextStyle.of(ctx).style.color?.withValues(alpha: 0.7),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
               action: SnackBarAction(
                 label: 'Open',
-                onPressed: () {
-                  widget.clipboardRecognizer.dismiss();
-                  _navigateTo(match.id);
-                },
+                onPressed: () => _navigateTo(match.id),
               ),
               behavior: SnackBarBehavior.floating,
               duration: const Duration(seconds: 8),
             ),
           )
           .closed
-          .then((_) => widget.clipboardRecognizer.dismiss());
+          .then((reason) {
+            switch (reason) {
+              case SnackBarClosedReason.action:
+                break; // _navigateTo already clears the match
+              case SnackBarClosedReason.swipe || SnackBarClosedReason.dismiss:
+                widget.clipboardRecognizer.dismiss(); // explicit user dismiss → cooldown
+              default:
+                widget.clipboardRecognizer.clearMatch(); // timeout/programmatic → no cooldown
+            }
+          });
     });
   }
 
@@ -137,6 +154,9 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
     if (!mounted) return;
     final idx = widget.toolOrder.visibleTools.indexWhere((t) => t.id == toolId);
     if (idx >= 0) setState(() => selectedIndex = idx);
+    if (widget.clipboardRecognizer.match?.id == toolId) {
+      widget.clipboardRecognizer.clearMatch();
+    }
   }
 
   @override
@@ -186,10 +206,16 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
             ),
             leading: SizedBox(height: defaultTargetPlatform == TargetPlatform.macOS ? 44 : 0),
             length: tools.length,
-            onSelected: (value) => setState(() {
-              _isMovingDown = value > selectedIndex;
-              selectedIndex = value;
-            }),
+            onSelected: (value) {
+              final toolId = widget.toolOrder.visibleTools[value].id;
+              setState(() {
+                _isMovingDown = value > selectedIndex;
+                selectedIndex = value;
+              });
+              if (widget.clipboardRecognizer.match?.id == toolId) {
+                widget.clipboardRecognizer.clearMatch();
+              }
+            },
             initialIndex: clampedIndex,
             itemBuilder: (context, index, selected) => YaruNavigationRailItem(
               key: AdaptiveNavigationPane.navItemKey(tools[index].id),

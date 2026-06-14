@@ -23,13 +23,14 @@ class ClipboardRecognizer extends ChangeNotifier {
   /// Pure-function, used by both [check] and the quick-transform tray action.
   static ToolDescriptor? detectBest(String text) {
     ToolDescriptor? best;
-    int bestPriority = -1;
+    double bestConfidence = 0.0;
     for (final tool in toolRegistry) {
       final detector = tool.detector;
       if (detector == null) continue;
-      if (detector.priority > bestPriority && detector.canHandle(text)) {
+      final c = detector.confidence(text);
+      if (c > bestConfidence) {
         best = tool;
-        bestPriority = detector.priority;
+        bestConfidence = c;
       }
     }
     return best;
@@ -53,6 +54,15 @@ class ClipboardRecognizer extends ChangeNotifier {
   void dismiss() {
     _match = null;
     _dismissedAt = DateTime.now();
+    notifyListeners();
+  }
+
+  /// Clears the current match without starting the dismiss cooldown.
+  /// Use when the user acted on the suggestion (opened the tool) or the
+  /// banner closed for a non-intentional reason (timeout, programmatic removal).
+  void clearMatch() {
+    if (_match == null) return;
+    _match = null;
     notifyListeners();
   }
 }
