@@ -207,41 +207,81 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
   }
 }
 
-class _ClipboardMatchButton extends StatelessWidget {
+class _ClipboardMatchButton extends StatefulWidget {
   const _ClipboardMatchButton({required this.recognizer, required this.onNavigate});
 
   final ClipboardRecognizer recognizer;
   final void Function(String toolId) onNavigate;
 
   @override
+  State<_ClipboardMatchButton> createState() => _ClipboardMatchButtonState();
+}
+
+class _ClipboardMatchButtonState extends State<_ClipboardMatchButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
+    widget.recognizer.addListener(_onMatchChanged);
+    _onMatchChanged();
+  }
+
+  @override
+  void dispose() {
+    widget.recognizer.removeListener(_onMatchChanged);
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  void _onMatchChanged() {
+    if (widget.recognizer.match != null) {
+      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
+    } else {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: recognizer,
+      listenable: widget.recognizer,
       builder: (context, _) {
-        final match = recognizer.match;
+        final match = widget.recognizer.match;
         final hasMatch = match != null;
         final glowColor = Theme.of(context).colorScheme.primary;
 
         final tooltip = hasMatch
             ? [
                 'Open in ${match.name(context)}',
-                if (recognizer.matchedExcerpt case final e?) '"$e"',
+                if (widget.recognizer.matchedExcerpt case final e?) '"$e"',
               ].join('\n')
             : 'Clipboard';
 
         return Tooltip(
           message: tooltip,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 350),
-            curve: Curves.easeInOut,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6),
-              boxShadow: hasMatch
-                  ? [BoxShadow(color: glowColor.withValues(alpha: 0.55), blurRadius: 14, spreadRadius: 0)]
-                  : const [],
+          child: AnimatedBuilder(
+            animation: _pulse,
+            builder: (context, child) => DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                boxShadow: hasMatch
+                    ? [
+                        BoxShadow(
+                          color: glowColor.withValues(alpha: 0.15 + _pulse.value * 0.20),
+                          blurRadius: 10,
+                          spreadRadius: 0,
+                        ),
+                      ]
+                    : const [],
+              ),
+              child: child,
             ),
             child: YaruOptionButton(
-              onPressed: hasMatch ? () => onNavigate(match.id) : null,
+              onPressed: hasMatch ? () => widget.onNavigate(match.id) : null,
               child: const Icon(Icons.bolt, size: 18),
             ),
           ),
