@@ -163,35 +163,38 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
             ),
             pageBuilder: (context, index) => YaruDetailPage(
               appBar: YaruWindowTitleBar(
-                leading: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      tooltip: _forceCollapsed ? 'Expand sidebar' : 'Collapse sidebar',
-                      icon: SvgPicture.asset(
-                        _forceCollapsed
-                            ? 'assets/icons/sidebar-right-svgrepo-com.svg'
-                            : 'assets/icons/sidebar-left-svgrepo-com.svg',
-                        width: 20,
-                        height: 20,
-                        colorFilter: ColorFilter.mode(
-                          IconTheme.of(context).color ?? Theme.of(context).iconTheme.color ?? Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                      onPressed: () => setState(() => _forceCollapsed = !_forceCollapsed),
+                leading: IconButton(
+                  tooltip: _forceCollapsed ? 'Expand sidebar' : 'Collapse sidebar',
+                  icon: SvgPicture.asset(
+                    _forceCollapsed
+                        ? 'assets/icons/sidebar-right-svgrepo-com.svg'
+                        : 'assets/icons/sidebar-left-svgrepo-com.svg',
+                    width: 20,
+                    height: 20,
+                    colorFilter: ColorFilter.mode(
+                      IconTheme.of(context).color ?? Theme.of(context).iconTheme.color ?? Colors.white,
+                      BlendMode.srcIn,
                     ),
-                    _ClipboardMatchButton(
-                      recognizer: widget.clipboardRecognizer,
-                      onNavigate: _navigateTo,
-                    ),
-                  ],
+                  ),
+                  onPressed: () => setState(() => _forceCollapsed = !_forceCollapsed),
                 ),
                 title: ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 46, maxWidth: 420),
-                  child: PaletteSearchPrompt(
-                    currentToolName: context.l10n.toolName(tools[index].id),
-                    onTap: _showPalette,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _ClipboardMatchButton(
+                        recognizer: widget.clipboardRecognizer,
+                        onNavigate: _navigateTo,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: PaletteSearchPrompt(
+                          currentToolName: context.l10n.toolName(tools[index].id),
+                          onTap: _showPalette,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
