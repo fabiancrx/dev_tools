@@ -84,6 +84,15 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
     );
   }
 
+  // Mirrors the itemStyle breakpoints in build() to estimate the rendered nav rail width.
+  // Used to align the floating snackbar to the right content area.
+  double _estimatedNavRailWidth() {
+    final w = MediaQuery.sizeOf(context).width;
+    if (_forceCollapsed || w <= 800) return 70.0;
+    if (w > 1200) return 208.0;
+    return 90.0;
+  }
+
   void _onClipboardMatch() {
     final match = widget.clipboardRecognizer.match;
     final messenger = ScaffoldMessenger.of(context);
@@ -92,35 +101,57 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      const hPad = 12.0;
+      final recognizer = widget.clipboardRecognizer;
       ScaffoldMessenger.of(context)
           .showSnackBar(
             SnackBar(
+              margin: EdgeInsets.only(
+                left: _estimatedNavRailWidth() + hPad,
+                right: hPad,
+                bottom: 8,
+              ),
               content: Builder(
                 builder: (ctx) {
-                  final excerpt = widget.clipboardRecognizer.matchedExcerpt;
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  final excerpt = recognizer.matchedExcerpt;
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Row(
-                        children: [
-                          Icon(match.icon, size: 16),
-                          const SizedBox(width: 6),
-                          Text(match.name(ctx), style: const TextStyle(fontWeight: FontWeight.w600)),
-                        ],
-                      ),
-                      if (excerpt != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(
-                            '"$excerpt"',
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: DefaultTextStyle.of(ctx).style.color?.withValues(alpha: 0.7),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(match.icon, size: 16),
+                                const SizedBox(width: 6),
+                                Text(match.name(ctx), style: const TextStyle(fontWeight: FontWeight.w600)),
+                              ],
                             ),
-                          ),
+                            if (excerpt != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Text(
+                                  '"$excerpt"',
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: DefaultTextStyle.of(ctx).style.color?.withValues(alpha: 0.7),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close, size: 16),
+                        onPressed: recognizer.dismiss,
+                        tooltip: 'Dismiss',
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                        visualDensity: VisualDensity.compact,
+                      ),
                     ],
                   );
                 },
@@ -139,9 +170,9 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
               case SnackBarClosedReason.action:
                 break; // _navigateTo already clears the match
               case SnackBarClosedReason.swipe || SnackBarClosedReason.dismiss:
-                widget.clipboardRecognizer.dismiss(); // explicit user dismiss → cooldown
+                recognizer.dismiss(); // explicit user dismiss → cooldown
               default:
-                widget.clipboardRecognizer.clearMatch(); // timeout/programmatic → no cooldown
+                recognizer.clearMatch(); // timeout/programmatic → no cooldown
             }
           });
     });
