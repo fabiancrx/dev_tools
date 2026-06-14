@@ -97,7 +97,7 @@ final List<ToolDescriptor> toolRegistry = [
     icon: Icons.data_object,
     builder: (ctx) => const JsonFormatterScreen(key: ValueKey('json_formatter')),
     aliases: ['json', 'prettify', 'minify', 'format'],
-    detector: const _JsonDetector(priority: 6),
+    detector: const _JsonDetector(matchConfidence: 0.6),
     quickTransform: jsonFormatQuick,
   ),
   ToolDescriptor(
@@ -140,7 +140,7 @@ final List<ToolDescriptor> toolRegistry = [
     icon: Icons.text_snippet_outlined,
     builder: (ctx) => const JsonConverterScreen(key: ValueKey('json_escape')),
     aliases: ['escape', 'unescape', 'json string'],
-    detector: const _JsonDetector(priority: 4),
+    detector: const _JsonDetector(matchConfidence: 0.4),
   ),
   ToolDescriptor(
     id: 'jwt_debugger',
@@ -356,42 +356,70 @@ class _Base64TextDetector implements ClipboardDetector {
   const _Base64TextDetector();
 
   @override
-  int get priority => 5;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    if (trimmed.isEmpty || trimmed.length % 4 != 0) return false;
-    return RegExp(r'^[A-Za-z0-9+/=]+$').hasMatch(trimmed);
+    if (trimmed.isEmpty || trimmed.length % 4 != 0) return 0.0;
+    if (!RegExp(r'^[A-Za-z0-9+/=]+$').hasMatch(trimmed)) return 0.0;
+    // Longer strings are more likely intentional; short ones could be coincidental
+    final lengthScore = (trimmed.length / 200.0).clamp(0.0, 0.25);
+    // Bonus if it decodes to readable UTF-8 rather than binary
+    double decodeBonus = 0.0;
+    try {
+      utf8.decode(base64.decode(trimmed));
+      decodeBonus = 0.1;
+    } catch (_) {}
+    return (0.15 + lengthScore + decodeBonus).clamp(0.0, 0.5);
   }
 }
 
 class _JwtDetector implements ClipboardDetector {
   const _JwtDetector();
 
-  @override
-  int get priority => 10;
+  static String _pad(String s) {
+    switch (s.length % 4) {
+      case 2:
+        return '$s==';
+      case 3:
+        return '$s=';
+      default:
+        return s;
+    }
+  }
 
   @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final parts = input.trim().split('.');
-    return parts.length == 3 && parts[0].startsWith('eyJ');
+    if (parts.length != 3 || !parts[0].startsWith('eyJ')) return 0.0;
+    double score = 0.6;
+    // Each part that decodes to valid JSON adds confidence
+    for (final part in [parts[0], parts[1]]) {
+      try {
+        jsonDecode(utf8.decode(base64Url.decode(_pad(part))));
+        score += 0.2;
+      } catch (_) {}
+    }
+    return score.clamp(0.0, 1.0);
   }
 }
 
 class _JsonDetector implements ClipboardDetector {
-  const _JsonDetector({required this.priority});
+  const _JsonDetector({required this.matchConfidence});
+
+  final double matchConfidence;
 
   @override
-  final int priority;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     try {
-      jsonDecode(input);
-      return true;
+      final decoded = jsonDecode(input);
+      // Non-empty objects and arrays are unambiguously JSON; primitives less so
+      final factor = switch (decoded) {
+        Map<String, dynamic> m when m.isNotEmpty => 1.0,
+        List<dynamic> l when l.isNotEmpty => 1.0,
+        _ => 0.5,
+      };
+      return matchConfidence * factor;
     } catch (_) {
-      return false;
+      return 0.0;
     }
   }
 }
@@ -399,14 +427,18 @@ class _JsonDetector implements ClipboardDetector {
 class _HexAsciiDetector implements ClipboardDetector {
   const _HexAsciiDetector();
 
-  @override
-  int get priority => 3;
+  // Common cryptographic hash lengths in hex chars
+  static const _hashLengths = {32, 40, 64, 128};
 
   @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final cleaned = input.replaceAll(RegExp(r'\s+'), '');
-    if (cleaned.isEmpty || cleaned.length % 2 != 0) return false;
-    return RegExp(r'^[0-9a-fA-F]+$').hasMatch(cleaned);
+    if (cleaned.isEmpty || cleaned.length % 2 != 0) return 0.0;
+    if (!RegExp(r'^[0-9a-fA-F]+$').hasMatch(cleaned)) return 0.0;
+    // Known hash lengths get a confidence bump (MD5=32, SHA1=40, SHA256=64, SHA512=128)
+    if (_hashLengths.contains(cleaned.length)) return 0.6;
+    // Otherwise scale with length: longer strings are more likely intentional
+    return (0.2 + (cleaned.length / 200.0).clamp(0.0, 0.25)).clamp(0.0, 0.45);
   }
 }
 
@@ -414,14 +446,15 @@ class _UrlEncodedDetector implements ClipboardDetector {
   const _UrlEncodedDetector();
 
   @override
-  int get priority => 7;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    if (trimmed.isEmpty) return false;
-    // Contains percent-encoded sequences like %20, %3A, etc.
-    return RegExp(r'%[0-9A-Fa-f]{2}').hasMatch(trimmed);
+    if (trimmed.isEmpty) return 0.0;
+    final matches = RegExp(r'%[0-9A-Fa-f]{2}').allMatches(trimmed);
+    if (matches.isEmpty) return 0.0;
+    // Ratio of percent-encoded chars (3 chars each = 1 encoded byte) to total length
+    final encodedChars = matches.length * 3;
+    final ratio = encodedChars / trimmed.length;
+    return (0.4 + ratio * 0.45).clamp(0.0, 0.85);
   }
 }
 
@@ -429,15 +462,25 @@ class _UnixTimestampDetector implements ClipboardDetector {
   const _UnixTimestampDetector();
 
   @override
-  int get priority => 8;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
     final n = int.tryParse(trimmed);
-    if (n == null) return false;
-    // Valid Unix timestamps: roughly 1970..2100 in seconds (9-11 digits) or ms (12-13 digits)
-    return (n >= 0 && n <= 4102444800) || (n >= 0 && n <= 4102444800000);
+    if (n == null || n < 0) return 0.0;
+    final nowSeconds = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    // Seconds range: expect 9–11 digits to avoid tiny numbers being false positives
+    if (trimmed.length >= 9 && n <= 4102444800) {
+      final ageDays = (n - nowSeconds).abs() / 86400;
+      // Full confidence within ~5 years, decays to 0.4 at ~50 years from now
+      final recency = (1.0 - ageDays / 18250).clamp(0.0, 1.0);
+      return (0.4 + recency * 0.4).clamp(0.0, 0.8);
+    }
+    // Milliseconds range: 12–13 digits
+    if (trimmed.length >= 12 && n <= 4102444800000) {
+      final ageDays = (n - nowSeconds * 1000).abs() / 86400000;
+      final recency = (1.0 - ageDays / 18250).clamp(0.0, 1.0);
+      return (0.35 + recency * 0.4).clamp(0.0, 0.75);
+    }
+    return 0.0;
   }
 }
 
@@ -445,28 +488,33 @@ class _QueryStringDetector implements ClipboardDetector {
   const _QueryStringDetector();
 
   @override
-  int get priority => 6;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    if (trimmed.isEmpty) return false;
-    // Contains key=value pairs separated by &
+    if (trimmed.isEmpty || trimmed.startsWith('{')) return 0.0;
     final withoutLeadingQ = trimmed.startsWith('?') ? trimmed.substring(1) : trimmed;
-    return RegExp(r'^[^&=\s]+=.+(&[^&=\s]+=.*)*$').hasMatch(withoutLeadingQ) && !trimmed.startsWith('{');
+    if (!RegExp(r'^[^&=\s]+=.+(&[^&=\s]+=.*)*$').hasMatch(withoutLeadingQ)) return 0.0;
+    // More key=value pairs → higher confidence it's an actual query string
+    final pairs = withoutLeadingQ.split('&').length;
+    if (pairs >= 4) return 0.70;
+    if (pairs >= 2) return 0.55;
+    return 0.40; // single pair is ambiguous
   }
 }
 
 class _UuidDetector implements ClipboardDetector {
   const _UuidDetector();
 
-  @override
-  int get priority => 9;
+  static final _uuidRegex = RegExp(
+    r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-([0-9a-fA-F])[0-9a-fA-F]{3}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+  );
 
   @override
-  bool canHandle(String input) {
-    final trimmed = input.trim();
-    return RegExp(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$').hasMatch(trimmed);
+  double confidence(String input) {
+    final match = _uuidRegex.firstMatch(input.trim());
+    if (match == null) return 0.0;
+    final version = int.tryParse(match.group(1)!, radix: 16) ?? 0;
+    // RFC 4122 versions 1–7 are well-known; anything else is unusual
+    return (version >= 1 && version <= 7) ? 0.9 : 0.75;
   }
 }
 
@@ -474,13 +522,14 @@ class _CronDetector implements ClipboardDetector {
   const _CronDetector();
 
   @override
-  int get priority => 7;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final parts = input.trim().split(RegExp(r'\s+'));
-    if (parts.length != 5) return false;
-    return RegExp(r'^[\d*/,\-]+$').hasMatch(parts[0]) && RegExp(r'^[\d*/,\-]+$').hasMatch(parts[1]);
+    if (parts.length != 5) return 0.0;
+    if (!RegExp(r'^[\d*/,\-]+$').hasMatch(parts[0]) || !RegExp(r'^[\d*/,\-]+$').hasMatch(parts[1])) return 0.0;
+    // Specific (non-wildcard) fields and complex patterns (with , - /) add confidence
+    final specific = parts.where((p) => p != '*').length;
+    final complex = parts.where((p) => p.contains(RegExp(r'[,\-/]'))).length;
+    return (0.35 + specific * 0.07 + complex * 0.08).clamp(0.0, 0.80);
   }
 }
 
@@ -488,12 +537,17 @@ class _XmlDetector implements ClipboardDetector {
   const _XmlDetector();
 
   @override
-  int get priority => 7;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    return trimmed.startsWith('<?xml') || (trimmed.startsWith('<') && trimmed.endsWith('>'));
+    final hasDeclaration = trimmed.startsWith('<?xml');
+    final hasTagStructure = trimmed.startsWith('<') && trimmed.endsWith('>');
+    if (!hasDeclaration && !hasTagStructure) return 0.0;
+    double score = 0.4;
+    if (hasDeclaration) score += 0.25;
+    // Each opening element tag adds a bit of confidence (capped so even large docs don't go wild)
+    final openTags = RegExp(r'<[a-zA-Z][^/!?][^>]*[^/]>').allMatches(trimmed).length;
+    score += (openTags * 0.06).clamp(0.0, 0.20);
+    return score.clamp(0.0, 0.85);
   }
 }
 
@@ -501,13 +555,16 @@ class _YamlDetector implements ClipboardDetector {
   const _YamlDetector();
 
   @override
-  int get priority => 4;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    if (trimmed.isEmpty || trimmed.startsWith('{') || trimmed.startsWith('[')) return false;
-    return RegExp(r'^[a-zA-Z_][a-zA-Z0-9_]*\s*:', multiLine: true).hasMatch(trimmed);
+    if (trimmed.isEmpty || trimmed.startsWith('{') || trimmed.startsWith('[')) return 0.0;
+    final keyMatches = RegExp(r'^[a-zA-Z_][a-zA-Z0-9_]*\s*:', multiLine: true).allMatches(trimmed);
+    if (keyMatches.isEmpty) return 0.0;
+    final keyCount = keyMatches.length;
+    final lineCount = trimmed.split('\n').length;
+    // More key:value lines relative to total lines = higher confidence
+    final keyRatio = keyCount / lineCount;
+    return (0.2 + keyCount * 0.07 + keyRatio * 0.15).clamp(0.0, 0.60);
   }
 }
 
@@ -515,13 +572,15 @@ class _HtmlEntityDetector implements ClipboardDetector {
   const _HtmlEntityDetector();
 
   @override
-  int get priority => 6;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    if (trimmed.isEmpty) return false;
-    return RegExp(r'&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);').hasMatch(trimmed);
+    if (trimmed.isEmpty) return 0.0;
+    final matches = RegExp(r'&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);').allMatches(trimmed);
+    if (matches.isEmpty) return 0.0;
+    // Ratio of chars consumed by entity patterns to total length
+    final entityChars = matches.fold<int>(0, (sum, m) => sum + m.end - m.start);
+    final ratio = entityChars / trimmed.length;
+    return (0.3 + ratio * 0.45).clamp(0.0, 0.75);
   }
 }
 
@@ -529,12 +588,12 @@ class _DockerRunDetector implements ClipboardDetector {
   const _DockerRunDetector();
 
   @override
-  int get priority => 9;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    return trimmed.startsWith('docker run ') || trimmed.startsWith('docker container run ');
+    if (!trimmed.startsWith('docker run ') && !trimmed.startsWith('docker container run ')) return 0.0;
+    // More flags/options → higher confidence it's a real docker command
+    final flags = RegExp(r'\s--?\w+').allMatches(trimmed).length;
+    return (0.70 + flags * 0.05).clamp(0.0, 0.95);
   }
 }
 
@@ -542,12 +601,15 @@ class _RegexDetector implements ClipboardDetector {
   const _RegexDetector();
 
   @override
-  int get priority => 3;
-
-  @override
-  bool canHandle(String input) {
+  double confidence(String input) {
     final trimmed = input.trim();
-    // Looks like a regex literal: /pattern/flags
-    return RegExp(r'^/[^/]+/[gimsuy]*$').hasMatch(trimmed);
+    final match = RegExp(r'^/([^/]+)/([gimsuy]*)$').firstMatch(trimmed);
+    if (match == null) return 0.0;
+    final pattern = match.group(1)!;
+    final flags = match.group(2)!;
+    // Regex metacharacters make it unambiguously a regex (vs a file path)
+    final metachars = RegExp(r'[\^\$\+\*\?\[\]\{\}\|\(\)\\]').allMatches(pattern).length;
+    final flagBonus = flags.isNotEmpty ? 0.10 : 0.0;
+    return (0.20 + (metachars * 0.06).clamp(0.0, 0.30) + flagBonus).clamp(0.0, 0.60);
   }
 }

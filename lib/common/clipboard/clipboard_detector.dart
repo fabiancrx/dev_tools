@@ -1,5 +1,6 @@
 abstract class ClipboardDetector {
-  /// Higher priority = checked first (e.g. JWT=10 beats base64=5 for eyJ… strings).
-  int get priority;
-  bool canHandle(String input);
+  /// Confidence that this detector can handle [input], in [0.0, 1.0].
+  /// 0.0 means no match; any positive value is a match.
+  /// When multiple detectors match the same input, the highest score wins.
+  double confidence(String input);
 }

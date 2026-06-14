@@ -18,7 +18,7 @@ void main() {
       expect(detectId('hello world'), isNot('jwt_debugger'));
     });
 
-    test('beats base64 for eyJ… input (priority 10 > 5)', () {
+    test('beats base64 for eyJ… input (confidence 1.0 > 0.5)', () {
       // A JWT header is also valid base64 — JWT must win
       expect(detectId(validJwt), 'jwt_debugger');
     });
@@ -79,7 +79,7 @@ void main() {
       expect(detectId('docker ps'), isNot('docker_run_compose'));
     });
 
-    test('beats other detectors for docker run input (priority 9)', () {
+    test('beats other detectors for docker run input (confidence 0.9)', () {
       expect(detectId('docker run -e KEY=value nginx'), 'docker_run_compose');
     });
   });
@@ -156,7 +156,7 @@ void main() {
       expect(detectId('name: Alice\nage: 30'), 'yaml_formatter');
     });
 
-    test('does not claim plain JSON objects (JSON wins at higher priority)', () {
+    test('does not claim plain JSON objects (JSON wins at higher confidence)', () {
       // JSON object starts with { — YAML detector explicitly rejects it
       final id = detectId('{"name": "Alice"}');
       expect(id, isNot('yaml_formatter'));
@@ -197,7 +197,7 @@ void main() {
     });
 
     test('accepts spaced hex bytes (3 bytes, avoids cron 5-field ambiguity)', () {
-      // 5-part spaced hex like "68 65 6c 6c 6f" is claimed by cron (priority 7 > 3)
+      // 5-part spaced hex like "68 65 6c 6c 6f" is claimed by cron (confidence 0.7 > 0.3)
       // because the first two parts look like valid cron fields (pure digits).
       // Use a 3-byte sequence so cron's 5-field guard rejects it.
       expect(detectId('68 65 6c'), 'hex_ascii');
@@ -210,7 +210,7 @@ void main() {
 
   group('Priority disambiguation', () {
     test('JWT beats Base64 for eyJ… input', () {
-      // JWT header is valid base64, but JWT priority (10) > base64 (5)
+      // JWT header is valid base64, but JWT confidence (1.0) > base64 (0.5)
       const jwt =
           'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
           '.eyJzdWIiOiIxMjMifQ'
