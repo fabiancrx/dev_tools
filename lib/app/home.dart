@@ -186,6 +186,7 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
                       _ClipboardMatchButton(
                         recognizer: widget.clipboardRecognizer,
                         onNavigate: _navigateTo,
+                        currentToolId: tools[index].id,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -208,10 +209,15 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
 }
 
 class _ClipboardMatchButton extends StatefulWidget {
-  const _ClipboardMatchButton({required this.recognizer, required this.onNavigate});
+  const _ClipboardMatchButton({
+    required this.recognizer,
+    required this.onNavigate,
+    required this.currentToolId,
+  });
 
   final ClipboardRecognizer recognizer;
   final void Function(String toolId) onNavigate;
+  final String currentToolId;
 
   @override
   State<_ClipboardMatchButton> createState() => _ClipboardMatchButtonState();
@@ -230,14 +236,24 @@ class _ClipboardMatchButtonState extends State<_ClipboardMatchButton>
   }
 
   @override
+  void didUpdateWidget(_ClipboardMatchButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentToolId != widget.currentToolId) _onMatchChanged();
+  }
+
+  @override
   void dispose() {
     widget.recognizer.removeListener(_onMatchChanged);
     _pulse.dispose();
     super.dispose();
   }
 
+  bool get _hasMatch =>
+      widget.recognizer.match != null &&
+      widget.recognizer.match!.id != widget.currentToolId;
+
   void _onMatchChanged() {
-    if (widget.recognizer.match != null) {
+    if (_hasMatch) {
       if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
     } else {
       _pulse.stop();
@@ -251,12 +267,12 @@ class _ClipboardMatchButtonState extends State<_ClipboardMatchButton>
       listenable: widget.recognizer,
       builder: (context, _) {
         final match = widget.recognizer.match;
-        final hasMatch = match != null;
+        final hasMatch = _hasMatch;
         final glowColor = Theme.of(context).colorScheme.primary;
 
         final tooltip = hasMatch
             ? [
-                'Open in ${match.name(context)}',
+                'Open in ${match!.name(context)}',
                 if (widget.recognizer.matchedExcerpt case final e?) '"$e"',
               ].join('\n')
             : 'No clipboard match';
@@ -281,7 +297,7 @@ class _ClipboardMatchButtonState extends State<_ClipboardMatchButton>
               child: child,
             ),
             child: YaruOptionButton(
-              onPressed: hasMatch ? () => widget.onNavigate(match.id) : null,
+              onPressed: hasMatch ? () => widget.onNavigate(match!.id) : null,
               child: const Icon(Icons.bolt, size: 18),
             ),
           ),
