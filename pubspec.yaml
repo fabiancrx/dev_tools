@@ -50,6 +50,10 @@ dependencies:
 dependency_overrides:
   # Overrides format bytes depending on 0.18.0
   intl: ^0.20.2
+  # code_forge's generated Rust bridge code was codegen'd against
+  # flutter_rust_bridge 2.12.0 exactly; its own `^2.12.0` constraint lets pub
+  # resolve to 2.13.0, which fails RustLib's codegen/runtime version check.
+  flutter_rust_bridge: 2.12.0
 
 dev_dependencies:
   flutter_lints: ^6.0.0
@@ -63,3 +67,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/data/
+  config:
+    # code_forge's macOS Swift Package manifest embeds a broken framework
+    # (missing FFI symbols); its CocoaPods/cargokit path works, so use that.
+    enable-swift-package-manager: false
