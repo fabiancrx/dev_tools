@@ -1,5 +1,6 @@
 import 'package:dash_tools/common/clipboard_recognizer.dart';
 import 'package:dash_tools/common/tool_order.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/test_app.dart';
@@ -39,6 +40,29 @@ void main() {
       await pump(tester);
 
       app.verifyCurrentScreenHasScaffold();
+    });
+  });
+
+  group('App — categories', () {
+    testWidgets('the sidebar names each category once', (tester) async {
+      await pump(tester);
+      for (final name in ['Encoders', 'Formatters', 'Converters', 'Inspectors', 'Generators', 'Reference', 'Network']) {
+        expect(find.text(name), findsOneWidget);
+      }
+    });
+
+    testWidgets('a category with every tool hidden has no header', (tester) async {
+      await notifier.toggleHidden('mac_address'); // the only network tool
+      await pump(tester);
+      expect(find.text('Network'), findsNothing);
+    });
+
+    testWidgets('collapsed, names give way to lines between categories', (tester) async {
+      await pump(tester);
+      await tester.tap(find.byTooltip('Collapse sidebar'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Encoders'), findsNothing);
+      expect(find.byType(Divider), findsNWidgets(6));
     });
   });
 

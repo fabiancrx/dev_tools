@@ -134,7 +134,7 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
           data: YaruNavigationPageThemeData(pageTransitions: navTransition),
           child: YaruNavigationPage(
             trailing: Padding(
-              padding: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: YaruNavigationRailItem(
                 icon: const Icon(Icons.settings),
                 label: Text(context.l10n.settings),
@@ -161,15 +161,26 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
               }
             },
             initialIndex: clampedIndex,
-            itemBuilder: (context, index, selected) => YaruNavigationRailItem(
-              key: AdaptiveNavigationPane.navItemKey(tools[index].id),
-              tooltip: wideWindowSize
-                  ? context.l10n.toolDescription(tools[index].id)
-                  : context.l10n.toolName(tools[index].id),
-              icon: Icon(tools[index].icon),
-              label: Text(context.l10n.toolName(tools[index].id)),
-              style: itemStyle,
-            ),
+            itemBuilder: (context, index, selected) {
+              final item = YaruNavigationRailItem(
+                key: AdaptiveNavigationPane.navItemKey(tools[index].id),
+                tooltip: wideWindowSize
+                    ? context.l10n.toolDescription(tools[index].id)
+                    : context.l10n.toolName(tools[index].id),
+                icon: Icon(tools[index].icon),
+                label: Text(context.l10n.toolName(tools[index].id)),
+                width: paneWidth,
+                style: itemStyle,
+              );
+              return Column(
+                children: [
+                  if (startsCategory(tools, index))
+                    _CategoryHeader(category: tools[index].category, style: itemStyle, isFirst: index == 0),
+                  item,
+                  if (index == tools.length - 1) const SizedBox(height: 8),
+                ],
+              );
+            },
             pageBuilder: (context, index) => YaruDetailPage(
               appBar: YaruWindowTitleBar(
                 leading: IconButton(
@@ -216,6 +227,42 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
           ),
         );
       },
+    );
+  }
+}
+
+/// Separates the categories in the sidebar: by name, or by a line when it is
+/// collapsed to icons.
+class _CategoryHeader extends StatelessWidget {
+  const _CategoryHeader({required this.category, required this.style, required this.isFirst});
+
+  final ToolCategory category;
+  final YaruNavigationRailStyle style;
+  final bool isFirst;
+
+  @override
+  Widget build(BuildContext context) {
+    if (style == YaruNavigationRailStyle.compact) {
+      return isFirst
+          ? const SizedBox(height: 8)
+          : const SizedBox(width: 38, child: Divider(height: 17));
+    }
+    final extended = style == YaruNavigationRailStyle.labelledExtended;
+    return Container(
+      // The same widths as the items'.
+      width: extended ? 250 : 100,
+      // Extended, the name lines up with the icons below it.
+      padding: EdgeInsets.fromLTRB(extended ? 18 : 4, isFirst ? 12 : 20, extended ? 18 : 4, 6),
+      child: Text(
+        category.displayName(context.l10n),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textAlign: extended ? TextAlign.start : TextAlign.center,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
     );
   }
 }

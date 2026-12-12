@@ -1,5 +1,6 @@
 import 'package:dash_tools/app/reorder_screen.dart';
 import 'package:dash_tools/common/tool_order.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/test_app.dart';
@@ -47,6 +48,33 @@ void main() {
       await robot.verifyCompactMode(false);
       await robot.tapCompactModeToggle();
       await robot.verifyCompactMode(true);
+    });
+  });
+
+  group('Settings — tools dialog', () {
+    testWidgets('dragging a tool reorders it within its category', (tester) async {
+      setUpView(tester);
+      final notifier = await ToolOrderNotifier.load();
+      await tester.pumpWidget(testApp(ReorderScreen(notifier: notifier)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Customize tools'));
+      await tester.pumpAndSettle();
+      expect(find.text('ENCODERS'), findsOneWidget);
+
+      // The first tool, which also carries its category's header.
+      final gesture = await tester.startGesture(tester.getCenter(find.byIcon(Icons.drag_handle).first));
+      await tester.pump(const Duration(milliseconds: 100));
+      for (var i = 0; i < 6; i++) {
+        await gesture.moveBy(const Offset(0, 20));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      final order = notifier.tools.map((t) => t.id).toList();
+      expect(order.first, isNot('base64_text'));
+      expect(order.indexOf('base64_text'), inInclusiveRange(1, 3));
+      expect(find.text('ENCODERS'), findsOneWidget);
     });
   });
 

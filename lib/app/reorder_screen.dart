@@ -6,6 +6,7 @@ import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/platform_keys.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/common/tool_order.dart';
+import 'package:dash_tools/tools/registry.dart';
 import 'package:dash_tools/widgets/adaptive_navigation.dart';
 import 'package:dash_tools/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
@@ -143,7 +144,6 @@ class _ToolsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Dialog(
       child: SizedBox(
         width: 380,
@@ -168,40 +168,55 @@ class _ToolsDialog extends StatelessWidget {
                   final tools = notifier.tools;
                   return ReorderableListView.builder(
                     buildDefaultDragHandles: false,
-                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    padding: const EdgeInsets.only(bottom: 8),
                     itemCount: tools.length,
                     onReorderItem: notifier.reorder,
-                    itemBuilder: (context, index) {
-                      final tool = tools[index];
-                      final visible = !notifier.isHidden(tool.id);
-                      return ListTile(
-                        key: ValueKey(tool.id),
-                        dense: true,
-                        leading: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              visible ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
-                              color: visible ? scheme.primary : scheme.onSurfaceVariant,
-                            ),
-                            const SizedBox(width: 10),
-                            Icon(tool.icon, color: visible ? null : scheme.onSurfaceVariant),
-                          ],
-                        ),
-                        title: Text(tool.name(context)),
-                        onTap: () => notifier.toggleHidden(tool.id),
-                        trailing: ReorderableDragStartListener(
-                          index: index,
-                          child: Icon(Icons.drag_handle, color: scheme.onSurfaceVariant),
-                        ),
-                      );
-                    },
+                    // Drag the tool alone, without the header above it.
+                    proxyDecorator: (_, index, _) => Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Material(elevation: 4, child: _tile(context, tools, index)),
+                    ),
+                    itemBuilder: (context, index) => Column(
+                      key: ValueKey(tools[index].id),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (startsCategory(tools, index))
+                          _SectionHeader(tools[index].category.displayName(context.l10n)),
+                        _tile(context, tools, index),
+                      ],
+                    ),
                   );
                 },
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _tile(BuildContext context, List<ToolDescriptor> tools, int index) {
+    final scheme = Theme.of(context).colorScheme;
+    final tool = tools[index];
+    final visible = !notifier.isHidden(tool.id);
+    return ListTile(
+      dense: true,
+      leading: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            visible ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
+            color: visible ? scheme.primary : scheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 10),
+          Icon(tool.icon, color: visible ? null : scheme.onSurfaceVariant),
+        ],
+      ),
+      title: Text(tool.name(context)),
+      onTap: () => notifier.toggleHidden(tool.id),
+      trailing: ReorderableDragStartListener(
+        index: index,
+        child: Icon(Icons.drag_handle, color: scheme.onSurfaceVariant),
       ),
     );
   }

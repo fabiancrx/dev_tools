@@ -109,7 +109,8 @@ void main() {
 
   testWidgets('clipboard text stays with its tool when the sidebar is reordered', (tester) async {
     await openFromClipboard(tester, 'a=1&b=2', 'query_string');
-    final from = notifier.tools.indexWhere((t) => t.id == 'url_encoder');
+    // From the same category: a tool can't be moved into another one.
+    final from = notifier.tools.indexWhere((t) => t.id == 'number_base');
     await notifier.reorder(from, notifier.tools.indexWhere((t) => t.id == 'query_string'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
