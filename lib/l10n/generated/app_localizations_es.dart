@@ -444,6 +444,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsSampleHint => 'Rellena las herramientas con un ejemplo cuando no tienen una entrada guardada';
 
   @override
+  String get settingsClearInputs => 'Borrar entradas guardadas';
+
+  @override
+  String get settingsClearInputsHint => 'Elimina el texto que las herramientas recuerdan entre sesiones';
+
+  @override
+  String get settingsClearInputsConfirm =>
+      'Se eliminará el texto guardado por todas las herramientas y no se puede deshacer. El texto de la herramienta abierta se mantiene hasta que salgas de ella.';
+
+  @override
   String get settingsLicenses => 'Licencias';
 
   @override

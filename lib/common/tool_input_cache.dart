@@ -15,6 +15,13 @@ class ToolInputCache {
     }
   }
 
+  static Future<void> clearAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    for (final key in prefs.getKeys().where((k) => k.startsWith('tool_input_')).toList()) {
+      await prefs.remove(key);
+    }
+  }
+
   /// Deletes the HMAC key, which older versions saved in plain text.
   static Future<void> deleteSavedSecrets() => save('hash_generator_hmac', '');
 }
@@ -30,15 +37,16 @@ class CachedInput {
 
   final String toolId;
 
-  /// Text put in the field by the app; null once the user has edited it.
-  String? _prefilled = '';
+  /// The text last pre-filled or saved. Saving only on a change also keeps
+  /// [ToolInputCache.clearAll] from being undone when an open field is focused.
+  String _last = '';
 
   /// Marks [text] as put there by the app. Call before assigning it.
-  String prefill(String text) => _prefilled = text;
+  String prefill(String text) => _last = text;
 
   void save(String text) {
-    if (text == _prefilled) return;
-    _prefilled = null;
+    if (text == _last) return;
+    _last = text;
     ToolInputCache.save(toolId, text);
   }
 }

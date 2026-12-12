@@ -444,6 +444,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSampleHint => 'Fill tools with an example when they have no saved input';
 
   @override
+  String get settingsClearInputs => 'Clear saved inputs';
+
+  @override
+  String get settingsClearInputsHint => 'Erase the text tools remember between sessions';
+
+  @override
+  String get settingsClearInputsConfirm =>
+      'This deletes the text saved by every tool and can\'t be undone. Text in the tool that is open now stays until you leave it.';
+
+  @override
   String get settingsLicenses => 'Licenses';
 
   @override

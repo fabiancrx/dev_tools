@@ -4,6 +4,7 @@ import 'package:dash_tools/app/tray.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/platform_keys.dart';
+import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/common/tool_order.dart';
 import 'package:dash_tools/widgets/adaptive_navigation.dart';
 import 'package:dash_tools/widgets/app_logo.dart';
@@ -78,6 +79,12 @@ class ReorderScreen extends StatelessWidget {
               onChanged: AppSettings.instance.setSampleOnFirstOpen,
             ),
           ),
+          ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: Text(context.l10n.settingsClearInputs),
+            subtitle: Text(context.l10n.settingsClearInputsHint),
+            onTap: () => _confirmClearInputs(context),
+          ),
           const Divider(height: 1),
           _SectionHeader(context.l10n.settingsKeyboard),
           const _ShortcutsSection(),
@@ -91,6 +98,29 @@ class ReorderScreen extends StatelessWidget {
               applicationIcon: const Padding(padding: EdgeInsets.all(8.0), child: AppLogo()),
               applicationVersion: '0.0.2+2',
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static void _confirmClearInputs(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.settingsClearInputs),
+        content: Text(context.l10n.settingsClearInputsConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () async {
+              await ToolInputCache.clearAll();
+              if (context.mounted) Navigator.of(context).pop();
+            },
+            child: Text(context.l10n.clear),
           ),
         ],
       ),

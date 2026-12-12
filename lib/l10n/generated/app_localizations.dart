@@ -932,6 +932,24 @@ abstract class AppLocalizations {
   /// **'Fill tools with an example when they have no saved input'**
   String get settingsSampleHint;
 
+  /// No description provided for @settingsClearInputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear saved inputs'**
+  String get settingsClearInputs;
+
+  /// No description provided for @settingsClearInputsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase the text tools remember between sessions'**
+  String get settingsClearInputsHint;
+
+  /// No description provided for @settingsClearInputsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the text saved by every tool and can\'t be undone. Text in the tool that is open now stays until you leave it.'**
+  String get settingsClearInputsConfirm;
+
   /// No description provided for @settingsLicenses.
   ///
   /// In en, this message translates to:

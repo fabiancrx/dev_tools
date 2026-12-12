@@ -17,6 +17,8 @@ class SettingsRobot {
   }
 
   Future<void> tapLicenses() async {
+    await tester.scrollUntilVisible(find.text('Licenses'), 100, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Licenses'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
