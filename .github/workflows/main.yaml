@@ -43,6 +43,11 @@ jobs:
             bundle: build/windows/x64/runner/Release
     steps:
       - uses: actions/checkout@v7
+      # The Windows image no longer ships unzip, which flutter-action needs:
+      # https://github.com/subosito/flutter-action/issues/408
+      - name: Install unzip
+        if: matrix.target == 'windows'
+        run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
