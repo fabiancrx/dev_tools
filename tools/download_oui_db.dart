@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 /// Downloads the IEEE MA-L OUI registry and writes a compact TSV to assets/data/oui.tsv.
 ///
 /// Usage: dart run tools/download_oui_db.dart
