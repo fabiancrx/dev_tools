@@ -24,6 +24,45 @@ class CronInvalidException extends CronParseException {
   const CronInvalidException();
 }
 
+const _aliases = {
+  '@yearly': '0 0 1 1 *',
+  '@annually': '0 0 1 1 *',
+  '@monthly': '0 0 1 * *',
+  '@weekly': '0 0 * * 0',
+  '@daily': '0 0 * * *',
+  '@midnight': '0 0 * * *',
+  '@hourly': '0 * * * *',
+};
+
+const _monthNames = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const _weekdayNames = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+/// Whether [expression] is `@reboot`, which runs at startup instead of at set
+/// times, so it has no [nextRuns] or [parseSchedule].
+bool isReboot(String expression) => expression.trim().toLowerCase() == '@reboot';
+
+/// The five fields of [expression], with shortcuts like `@daily` and names like
+/// `mon` replaced by numbers.
+List<String> _fields(String expression) {
+  final trimmed = expression.trim().toLowerCase();
+  final parts = (_aliases[trimmed] ?? trimmed).split(RegExp(r'\s+'));
+  if (parts.length != 5) throw CronFieldCountException(parts.length);
+  return [
+    ...parts.take(3),
+    parts[3].replaceAllMapped(_word, (m) => _number(m[0]!, _monthNames, 1)),
+    // Sunday is 0 or 7; at the end of a range, as in fri-sun, only 7 works.
+    parts[4].replaceAll('-sun', '-7').replaceAllMapped(_word, (m) => _number(m[0]!, _weekdayNames, 0)),
+  ];
+}
+
+final _word = RegExp('[a-z]+');
+
+String _number(String name, List<String> names, int first) {
+  final i = names.indexOf(name);
+  if (i < 0) throw const CronInvalidException();
+  return '${i + first}';
+}
+
 Set<int> _parseField(String field, int min, int max) {
   if (field == '*') return {for (var i = min; i <= max; i++) i};
   final result = <int>{};
@@ -62,14 +101,21 @@ Set<int> _parseField(String field, int min, int max) {
   if (result.any((v) => v < min || v > max)) {
     throw CronRangeException(field, min, max);
   }
+  // A backwards range, like 5-1.
+  if (result.isEmpty) throw const CronInvalidException();
   return result;
 }
 
-List<DateTime> nextRuns(String expression, {int count = 10}) {
-  final parts = expression.trim().split(RegExp(r'\s+'));
-  if (parts.length != 5) {
-    throw CronFieldCountException(parts.length);
-  }
+/// Cron's rule for a day: if both the day of the month and the weekday are
+/// restricted, matching either is enough. A field starting with `*` doesn't
+/// count as restricted, not even `*/2`.
+bool _eitherDay(List<String> fields) => !fields[2].startsWith('*') && !fields[4].startsWith('*');
+
+/// The next [count] times [expression] runs after [from], which is now by
+/// default.
+List<DateTime> nextRuns(String expression, {int count = 10, DateTime? from}) {
+  final parts = _fields(expression);
+  final eitherDay = _eitherDay(parts);
   final minutes = _parseField(parts[0], 0, 59);
   final hours = _parseField(parts[1], 0, 23);
   final days = _parseField(parts[2], 1, 31);
@@ -81,18 +127,19 @@ List<DateTime> nextRuns(String expression, {int count = 10}) {
 
   final results = <DateTime>[];
   // Start 1 minute in the future, truncated to whole minutes
-  var cursor = DateTime.now().add(const Duration(minutes: 1));
+  var cursor = (from ?? DateTime.now()).add(const Duration(minutes: 1));
   cursor = DateTime(cursor.year, cursor.month, cursor.day, cursor.hour, cursor.minute);
 
   final limit = cursor.add(const Duration(days: 366 * 4));
   while (results.length < count && cursor.isBefore(limit)) {
     // Dart weekday: Mon=1..Sun=7 → cron: Mon=1..Sat=6,Sun=0
     final cronDow = cursor.weekday % 7;
+    final dayMatches = days.contains(cursor.day);
+    final weekdayMatches = weekdays.contains(cronDow);
     if (months.contains(cursor.month) &&
-        days.contains(cursor.day) &&
+        (eitherDay ? dayMatches || weekdayMatches : dayMatches && weekdayMatches) &&
         hours.contains(cursor.hour) &&
-        minutes.contains(cursor.minute) &&
-        weekdays.contains(cronDow)) {
+        minutes.contains(cursor.minute)) {
       results.add(cursor);
     }
     cursor = cursor.add(const Duration(minutes: 1));
@@ -133,13 +180,20 @@ class CronField {
   };
 }
 
-typedef CronSchedule = ({CronField minute, CronField hour, CronField day, CronField month, CronField weekday});
+/// [eitherDay] is whether a day has to match only one of [day] and [weekday].
+typedef CronSchedule = ({
+  CronField minute,
+  CronField hour,
+  CronField day,
+  CronField month,
+  CronField weekday,
+  bool eitherDay,
+});
 
 /// Splits [expression] into what each field matches. Weekdays are 1 (Monday)
 /// to 7 (Sunday). Throws [CronParseException] if it isn't valid.
 CronSchedule parseSchedule(String expression) {
-  final parts = expression.trim().split(RegExp(r'\s+'));
-  if (parts.length != 5) throw CronFieldCountException(parts.length);
+  final parts = _fields(expression);
   // Cron writes Sunday as 0 or 7. Use 7 only, so that a weekend is a range.
   final weekdays = _parseField(parts[4], 0, 7).map((d) => d == 0 ? 7 : d).toSet();
   return (
@@ -148,5 +202,6 @@ CronSchedule parseSchedule(String expression) {
     day: CronField._parse(parts[2], 1, 31),
     month: CronField._parse(parts[3], 1, 12),
     weekday: CronField._parse(weekdays.join(','), 1, 7),
+    eitherDay: _eitherDay(parts),
   );
 }

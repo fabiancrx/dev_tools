@@ -11,10 +11,14 @@ class CronExpressionController extends ChangeNotifier {
   List<DateTime> _nextRuns = [];
   cron.CronSchedule? _schedule;
   cron.CronParseException? _error;
+  bool _isReboot = false;
 
   String get input => _input;
   List<DateTime> get nextRuns => _nextRuns;
   cron.CronSchedule? get schedule => _schedule;
+
+  /// Whether the input is `@reboot`, which has no [schedule] or [nextRuns].
+  bool get isReboot => _isReboot;
   cron.CronParseException? get error => _error;
 
   CronExpressionController() {
@@ -34,7 +38,8 @@ class CronExpressionController extends ChangeNotifier {
   }
 
   void _compute() {
-    if (_input.trim().isEmpty) {
+    _isReboot = cron.isReboot(_input);
+    if (_input.trim().isEmpty || _isReboot) {
       _nextRuns = [];
       _schedule = null;
       _error = null;

@@ -1528,4 +1528,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get regexRefAnyWhitespace => 'Espacio en blanco (espacio, tabulación, salto de línea)';
+
+  @override
+  String cronEither(String a, String b) {
+    return '$a o $b';
+  }
 }

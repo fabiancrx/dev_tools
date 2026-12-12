@@ -2833,6 +2833,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whitespace (space, tab, newline)'**
   String get regexRefAnyWhitespace;
+
+  /// No description provided for @cronEither.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} or {b}'**
+  String cronEither(String a, String b);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

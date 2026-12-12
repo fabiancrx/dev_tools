@@ -549,5 +549,7 @@
     "@trayTransformed": {"placeholders": {"tool": {"type": "String"}}},
     "trayFailed": "No se pudo transformar el portapapeles",
     "dockerErrorOther": "No se pudo convertir este comando",
-    "regexRefAnyWhitespace": "Espacio en blanco (espacio, tabulación, salto de línea)"
+    "regexRefAnyWhitespace": "Espacio en blanco (espacio, tabulación, salto de línea)",
+    "cronEither": "{a} o {b}",
+    "@cronEither": {"placeholders": {"a": {"type": "String"}, "b": {"type": "String"}}}
 }

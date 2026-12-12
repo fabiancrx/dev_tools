@@ -1514,4 +1514,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regexRefAnyWhitespace => 'Whitespace (space, tab, newline)';
+
+  @override
+  String cronEither(String a, String b) {
+    return '$a or $b';
+  }
 }

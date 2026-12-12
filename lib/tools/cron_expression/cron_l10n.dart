@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 extension CronL10n on AppLocalizations {
   String cronDescription(CronSchedule schedule) => [
     ..._time(schedule.minute, schedule.hour),
-    ..._days(schedule.day, schedule.weekday),
+    ..._days(schedule),
     if (!schedule.month.isEvery)
       _names(schedule.month, (m) => DateFormat.MMMM(localeName).format(DateTime(2024, m)), cronInMonths),
   ].join(', ');
@@ -33,14 +33,18 @@ extension CronL10n on AppLocalizations {
     return [minutes, cronDuringHours(hour.single != null ? 1 : 2, _numbers(hour))];
   }
 
-  List<String> _days(CronField day, CronField weekday) => [
-    if (day.isEvery && weekday.isEvery) cronEveryDay,
-    if (!day.isEvery)
-      day.step != null ? cronEveryNDays(day.step!) : cronOnDays(day.single != null ? 1 : 2, _numbers(day)),
-    if (!weekday.isEvery)
-      // 2024-01-01 was a Monday.
-      _names(weekday, (d) => DateFormat.EEEE(localeName).format(DateTime(2024, 1, d)), cronOnWeekdays),
-  ];
+  List<String> _days(CronSchedule schedule) {
+    final (:day, :weekday, :eitherDay, minute: _, hour: _, month: _) = schedule;
+    if (day.isEvery && weekday.isEvery) return [cronEveryDay];
+    final days = day.step != null ? cronEveryNDays(day.step!) : cronOnDays(day.single != null ? 1 : 2, _numbers(day));
+    // 2024-01-01 was a Monday.
+    final weekdays = _names(weekday, (d) => DateFormat.EEEE(localeName).format(DateTime(2024, 1, d)), cronOnWeekdays);
+    if (eitherDay) {
+      // Written to match every day, as in `1-31`, it makes the other irrelevant.
+      return [day.isEvery || weekday.isEvery ? cronEveryDay : cronEither(days, weekdays)];
+    }
+    return [if (!day.isEvery) days, if (!weekday.isEvery) weekdays];
+  }
 
   String _numbers(CronField field) => field.ranges
       .map(

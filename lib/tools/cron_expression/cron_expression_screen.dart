@@ -127,11 +127,11 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                         );
                       }
                       final schedule = _controller.schedule;
-                      if (schedule == null) return const SizedBox.shrink();
+                      if (schedule == null && !_controller.isReboot) return const SizedBox.shrink();
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
                         child: Text(
-                          context.l10n.cronDescription(schedule),
+                          schedule != null ? context.l10n.cronDescription(schedule) : context.l10n.cronRefReboot,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       );

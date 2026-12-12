@@ -775,5 +775,7 @@
     "@trayTransformed": {"placeholders": {"tool": {"type": "String"}}},
     "trayFailed": "Clipboard transform failed",
     "dockerErrorOther": "This command could not be converted",
-    "regexRefAnyWhitespace": "Whitespace (space, tab, newline)"
+    "regexRefAnyWhitespace": "Whitespace (space, tab, newline)",
+    "cronEither": "{a} or {b}",
+    "@cronEither": {"placeholders": {"a": {"type": "String"}, "b": {"type": "String"}}}
 }
