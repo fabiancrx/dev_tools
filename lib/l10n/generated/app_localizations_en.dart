@@ -219,55 +219,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jsonModeTab => 'Tab';
 
   @override
-  String get toolBase64Name => 'BASE 64 encoder/decoder';
+  String get toolBase64Name => 'Base64';
 
   @override
   String get toolBase64Description => 'Encode or decode a String as base64';
 
   @override
-  String get toolJsonFormatterName => 'JSON formatter';
+  String get toolJsonFormatterName => 'JSON';
 
   @override
   String get toolJsonFormatterDescription => 'Prettify, minify or just validate a String as JSON';
 
   @override
-  String get toolBase64ImageName => 'BASE 64 Image encoder/decoder';
+  String get toolBase64ImageName => 'Base64 image';
 
   @override
   String get toolBase64ImageDescription => 'Encode or decode an image as base64';
 
   @override
-  String get toolNumberConverterName => 'Number Converter';
+  String get toolNumberConverterName => 'Numbers';
 
   @override
   String get toolNumberConverterDescription => 'Convert numbers from one base to another';
 
   @override
-  String get toolHexToAsciiName => 'Hex to ASCII';
+  String get toolHexToAsciiName => 'Hex ↔ ASCII';
 
   @override
   String get toolHexToAsciiDescription => 'Hex to ASCII conversion';
 
   @override
-  String get toolJsonEscapeName => 'JSON escape/unescape';
+  String get toolJsonEscapeName => 'JSON escape';
 
   @override
   String get toolJsonEscapeDescription => 'Escape or unescape a JSON string';
 
   @override
-  String get toolJwtDebuggerName => 'JWT Debugger';
+  String get toolJwtDebuggerName => 'JWT';
 
   @override
   String get toolJwtDebuggerDescription => 'JSON Web Token payload and header debugger';
 
   @override
-  String get toolUrlEncoderName => 'URL Encoder/Decoder';
+  String get toolUrlEncoderName => 'URL';
 
   @override
   String get toolUrlEncoderDescription => 'Encode or decode URL components';
 
   @override
-  String get toolUnixTimestampName => 'Unix Timestamp';
+  String get toolUnixTimestampName => 'Timestamp';
 
   @override
   String get toolUnixTimestampDescription => 'Convert between Unix timestamps and ISO 8601 dates';
@@ -276,49 +276,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldClocks => 'World clocks';
 
   @override
-  String get toolQueryStringName => 'Query String Parser';
+  String get toolQueryStringName => 'Query string';
 
   @override
   String get toolQueryStringDescription => 'Parse URL query strings into JSON';
 
   @override
-  String get toolStringInspectorName => 'String Inspector';
+  String get toolStringInspectorName => 'Strings';
 
   @override
   String get toolStringInspectorDescription => 'Analyze strings: characters, bytes, words, lines';
 
   @override
-  String get toolUuidGeneratorName => 'UUID Generator';
+  String get toolUuidGeneratorName => 'UUID';
 
   @override
   String get toolUuidGeneratorDescription => 'Generate UUIDs (v1, v4, v7)';
 
   @override
-  String get toolHashGeneratorName => 'Hash Generator';
+  String get toolHashGeneratorName => 'Hash';
 
   @override
   String get toolHashGeneratorDescription => 'Generate MD5, SHA-1, SHA-256, SHA-512 and HMAC hashes';
 
   @override
-  String get toolCaseConverterName => 'Case Converter';
+  String get toolCaseConverterName => 'Text case';
 
   @override
   String get toolCaseConverterDescription => 'Convert text between camelCase, snake_case, kebab-case and more';
 
   @override
-  String get toolHttpStatusName => 'HTTP Status Codes';
+  String get toolHttpStatusName => 'HTTP status';
 
   @override
   String get toolHttpStatusDescription => 'Reference for HTTP status codes and their meanings';
 
   @override
-  String get toolCronExpressionName => 'Cron Expression';
+  String get toolCronExpressionName => 'Cron';
 
   @override
   String get toolCronExpressionDescription => 'Parse cron expressions and preview next run times';
 
   @override
-  String get toolQrCodeName => 'QR Code Generator';
+  String get toolQrCodeName => 'QR code';
 
   @override
   String get toolQrCodeDescription => 'Generate QR codes from any text or URL';
@@ -348,13 +348,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jsonYamlModeYamlToJson => 'YAML → JSON';
 
   @override
-  String get toolXmlFormatterName => 'XML Formatter';
+  String get toolXmlFormatterName => 'XML';
 
   @override
   String get toolXmlFormatterDescription => 'Prettify, minify or validate XML';
 
   @override
-  String get toolYamlFormatterName => 'YAML Formatter';
+  String get toolYamlFormatterName => 'YAML';
 
   @override
   String get toolYamlFormatterDescription => 'Format and validate YAML';
@@ -366,37 +366,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolJsonYamlConverterDescription => 'Convert between JSON and YAML';
 
   @override
-  String get toolMimeLookupName => 'MIME Types';
+  String get toolMimeLookupName => 'MIME types';
 
   @override
   String get toolMimeLookupDescription => 'Look up MIME types by file extension';
 
   @override
-  String get toolMacAddressName => 'MAC Address';
+  String get toolMacAddressName => 'MAC address';
 
   @override
   String get toolMacAddressDescription => 'Look up OUI vendor or generate a random MAC address';
 
   @override
-  String get toolHtmlEntityName => 'HTML Entity Encode/Decode';
+  String get toolHtmlEntityName => 'HTML entities';
 
   @override
   String get toolHtmlEntityDescription => 'Encode or decode HTML entities';
 
   @override
-  String get toolRegexTesterName => 'Regex Tester';
+  String get toolRegexTesterName => 'Regex';
 
   @override
   String get toolRegexTesterDescription => 'Test regular expressions with live match highlighting';
 
   @override
-  String get toolWifiQrName => 'WiFi QR Code';
+  String get toolWifiQrName => 'WiFi QR';
 
   @override
   String get toolWifiQrDescription => 'Generate a QR code to share WiFi credentials';
 
   @override
-  String get toolDockerRunComposeName => 'Docker Run → Compose';
+  String get toolDockerRunComposeName => 'Docker run';
 
   @override
   String get toolDockerRunComposeDescription => 'Convert a docker run command to a Docker Compose file';

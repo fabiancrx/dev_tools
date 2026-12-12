@@ -38,14 +38,19 @@ class _CommandPaletteState extends State<CommandPalette> {
 
   void _onQuery() {
     final q = _tec.text.toLowerCase().trim();
+    final words = q.split(RegExp(r'\s+'));
     setState(() {
       _cursor = 0;
       _results = q.isEmpty
           ? widget.allTools
           : widget.allTools.where((t) {
-              if (t.name(context).toLowerCase().contains(q)) return true;
-              if (t.category.displayName(context.l10n).toLowerCase().contains(q)) return true;
-              return t.aliases.any((a) => a.toLowerCase().contains(q));
+              final texts = [
+                t.name(context),
+                t.category.displayName(context.l10n),
+                ...t.aliases,
+              ].map((s) => s.toLowerCase());
+              // Word by word, so "json formatter" finds JSON under Formatters.
+              return words.every((w) => texts.any((s) => s.contains(w)));
             }).toList();
     });
   }

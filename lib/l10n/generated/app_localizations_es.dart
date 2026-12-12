@@ -219,55 +219,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String get jsonModeTab => 'Tabulación';
 
   @override
-  String get toolBase64Name => 'Codificador/decodificador BASE 64';
+  String get toolBase64Name => 'Base64';
 
   @override
   String get toolBase64Description => 'Codifica o decodifica una cadena en base64';
 
   @override
-  String get toolJsonFormatterName => 'Formateador JSON';
+  String get toolJsonFormatterName => 'JSON';
 
   @override
   String get toolJsonFormatterDescription => 'Embellece, minifica o valida una cadena JSON';
 
   @override
-  String get toolBase64ImageName => 'Codificador/decodificador de imágenes BASE 64';
+  String get toolBase64ImageName => 'Imagen Base64';
 
   @override
   String get toolBase64ImageDescription => 'Codifica o decodifica una imagen en base64';
 
   @override
-  String get toolNumberConverterName => 'Convertidor de números';
+  String get toolNumberConverterName => 'Números';
 
   @override
   String get toolNumberConverterDescription => 'Convierte números de una base a otra';
 
   @override
-  String get toolHexToAsciiName => 'Hex a ASCII';
+  String get toolHexToAsciiName => 'Hex ↔ ASCII';
 
   @override
   String get toolHexToAsciiDescription => 'Conversión de Hex a ASCII';
 
   @override
-  String get toolJsonEscapeName => 'Escapado/desescapado JSON';
+  String get toolJsonEscapeName => 'Escape JSON';
 
   @override
   String get toolJsonEscapeDescription => 'Escapa o desescapa una cadena JSON';
 
   @override
-  String get toolJwtDebuggerName => 'Depurador JWT';
+  String get toolJwtDebuggerName => 'JWT';
 
   @override
   String get toolJwtDebuggerDescription => 'Depurador de carga útil y encabezado de Token Web JSON';
 
   @override
-  String get toolUrlEncoderName => 'Codificador/Decodificador URL';
+  String get toolUrlEncoderName => 'URL';
 
   @override
   String get toolUrlEncoderDescription => 'Codifica o decodifica componentes de URL';
 
   @override
-  String get toolUnixTimestampName => 'Marca de tiempo Unix';
+  String get toolUnixTimestampName => 'Timestamp';
 
   @override
   String get toolUnixTimestampDescription => 'Convierte entre marcas de tiempo Unix y fechas ISO 8601';
@@ -276,49 +276,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get worldClocks => 'Husos horarios';
 
   @override
-  String get toolQueryStringName => 'Analizador de cadena de consulta';
+  String get toolQueryStringName => 'Query string';
 
   @override
   String get toolQueryStringDescription => 'Analiza cadenas de consulta URL en JSON';
 
   @override
-  String get toolStringInspectorName => 'Inspector de cadenas';
+  String get toolStringInspectorName => 'Cadenas';
 
   @override
   String get toolStringInspectorDescription => 'Analiza cadenas: caracteres, bytes, palabras, líneas';
 
   @override
-  String get toolUuidGeneratorName => 'Generador de UUID';
+  String get toolUuidGeneratorName => 'UUID';
 
   @override
   String get toolUuidGeneratorDescription => 'Genera UUIDs (v1, v4, v7)';
 
   @override
-  String get toolHashGeneratorName => 'Generador de Hash';
+  String get toolHashGeneratorName => 'Hash';
 
   @override
   String get toolHashGeneratorDescription => 'Genera hashes MD5, SHA-1, SHA-256, SHA-512 y HMAC';
 
   @override
-  String get toolCaseConverterName => 'Convertidor de Case';
+  String get toolCaseConverterName => 'Tipo de case';
 
   @override
   String get toolCaseConverterDescription => 'Convierte texto entre camelCase, snake_case, kebab-case y más';
 
   @override
-  String get toolHttpStatusName => 'Códigos de estado HTTP';
+  String get toolHttpStatusName => 'Estados HTTP';
 
   @override
   String get toolHttpStatusDescription => 'Referencia de códigos de estado HTTP y sus significados';
 
   @override
-  String get toolCronExpressionName => 'Expresión Cron';
+  String get toolCronExpressionName => 'Cron';
 
   @override
   String get toolCronExpressionDescription => 'Analiza expresiones cron y previsualiza las próximas ejecuciones';
 
   @override
-  String get toolQrCodeName => 'Generador de código QR';
+  String get toolQrCodeName => 'Código QR';
 
   @override
   String get toolQrCodeDescription => 'Genera códigos QR desde cualquier texto o URL';
@@ -348,13 +348,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get jsonYamlModeYamlToJson => 'YAML → JSON';
 
   @override
-  String get toolXmlFormatterName => 'Formateador XML';
+  String get toolXmlFormatterName => 'XML';
 
   @override
   String get toolXmlFormatterDescription => 'Embellece, minifica o valida XML';
 
   @override
-  String get toolYamlFormatterName => 'Formateador YAML';
+  String get toolYamlFormatterName => 'YAML';
 
   @override
   String get toolYamlFormatterDescription => 'Formatea y valida YAML';
@@ -378,25 +378,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get toolMacAddressDescription => 'Consulta el fabricante OUI o genera una dirección MAC aleatoria';
 
   @override
-  String get toolHtmlEntityName => 'Codificador/decodificador de entidades HTML';
+  String get toolHtmlEntityName => 'Entidad HTML';
 
   @override
   String get toolHtmlEntityDescription => 'Codifica o decodifica entidades HTML';
 
   @override
-  String get toolRegexTesterName => 'Probador de Expresiones Regulares';
+  String get toolRegexTesterName => 'Regex';
 
   @override
   String get toolRegexTesterDescription => 'Prueba expresiones regulares con resaltado de coincidencias en tiempo real';
 
   @override
-  String get toolWifiQrName => 'Código QR WiFi';
+  String get toolWifiQrName => 'QR WiFi';
 
   @override
   String get toolWifiQrDescription => 'Genera un código QR para compartir credenciales WiFi';
 
   @override
-  String get toolDockerRunComposeName => 'Docker Run → Compose';
+  String get toolDockerRunComposeName => 'Docker run';
 
   @override
   String get toolDockerRunComposeDescription => 'Convierte un comando docker run a un archivo Docker Compose';

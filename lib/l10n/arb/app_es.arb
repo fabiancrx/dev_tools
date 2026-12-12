@@ -70,51 +70,51 @@
     "jsonModeFourSpaces": "4 Espacios",
     "jsonModeTab": "Tabulación",
 
-    "toolBase64Name": "Codificador/decodificador BASE 64",
+    "toolBase64Name": "Base64",
     "toolBase64Description": "Codifica o decodifica una cadena en base64",
-    "toolJsonFormatterName": "Formateador JSON",
+    "toolJsonFormatterName": "JSON",
     "toolJsonFormatterDescription": "Embellece, minifica o valida una cadena JSON",
-    "toolBase64ImageName": "Codificador/decodificador de imágenes BASE 64",
+    "toolBase64ImageName": "Imagen Base64",
     "toolBase64ImageDescription": "Codifica o decodifica una imagen en base64",
-    "toolNumberConverterName": "Convertidor de números",
+    "toolNumberConverterName": "Números",
     "toolNumberConverterDescription": "Convierte números de una base a otra",
-    "toolHexToAsciiName": "Hex a ASCII",
+    "toolHexToAsciiName": "Hex ↔ ASCII",
     "toolHexToAsciiDescription": "Conversión de Hex a ASCII",
-    "toolJsonEscapeName": "Escapado/desescapado JSON",
+    "toolJsonEscapeName": "Escape JSON",
     "toolJsonEscapeDescription": "Escapa o desescapa una cadena JSON",
-    "toolJwtDebuggerName": "Depurador JWT",
+    "toolJwtDebuggerName": "JWT",
     "toolJwtDebuggerDescription": "Depurador de carga útil y encabezado de Token Web JSON",
 
-    "toolUrlEncoderName": "Codificador/Decodificador URL",
+    "toolUrlEncoderName": "URL",
     "toolUrlEncoderDescription": "Codifica o decodifica componentes de URL",
 
-    "toolUnixTimestampName": "Marca de tiempo Unix",
+    "toolUnixTimestampName": "Timestamp",
     "toolUnixTimestampDescription": "Convierte entre marcas de tiempo Unix y fechas ISO 8601",
 
     "worldClocks": "Husos horarios",
 
-    "toolQueryStringName": "Analizador de cadena de consulta",
+    "toolQueryStringName": "Query string",
     "toolQueryStringDescription": "Analiza cadenas de consulta URL en JSON",
 
-    "toolStringInspectorName": "Inspector de cadenas",
+    "toolStringInspectorName": "Cadenas",
     "toolStringInspectorDescription": "Analiza cadenas: caracteres, bytes, palabras, líneas",
 
-    "toolUuidGeneratorName": "Generador de UUID",
+    "toolUuidGeneratorName": "UUID",
     "toolUuidGeneratorDescription": "Genera UUIDs (v1, v4, v7)",
 
-    "toolHashGeneratorName": "Generador de Hash",
+    "toolHashGeneratorName": "Hash",
     "toolHashGeneratorDescription": "Genera hashes MD5, SHA-1, SHA-256, SHA-512 y HMAC",
 
-    "toolCaseConverterName": "Convertidor de Case",
+    "toolCaseConverterName": "Tipo de case",
     "toolCaseConverterDescription": "Convierte texto entre camelCase, snake_case, kebab-case y más",
 
-    "toolHttpStatusName": "Códigos de estado HTTP",
+    "toolHttpStatusName": "Estados HTTP",
     "toolHttpStatusDescription": "Referencia de códigos de estado HTTP y sus significados",
 
-    "toolCronExpressionName": "Expresión Cron",
+    "toolCronExpressionName": "Cron",
     "toolCronExpressionDescription": "Analiza expresiones cron y previsualiza las próximas ejecuciones",
 
-    "toolQrCodeName": "Generador de código QR",
+    "toolQrCodeName": "Código QR",
     "toolQrCodeDescription": "Genera códigos QR desde cualquier texto o URL",
 
     "xmlQueryHint": "Consulta XPath  (ej. //book[@category='cooking'])",
@@ -128,10 +128,10 @@
     "jsonYamlModeJsonToYaml": "JSON → YAML",
     "jsonYamlModeYamlToJson": "YAML → JSON",
 
-    "toolXmlFormatterName": "Formateador XML",
+    "toolXmlFormatterName": "XML",
     "toolXmlFormatterDescription": "Embellece, minifica o valida XML",
 
-    "toolYamlFormatterName": "Formateador YAML",
+    "toolYamlFormatterName": "YAML",
     "toolYamlFormatterDescription": "Formatea y valida YAML",
 
     "toolJsonYamlConverterName": "JSON ↔ YAML",
@@ -143,16 +143,16 @@
     "toolMacAddressName": "Dirección MAC",
     "toolMacAddressDescription": "Consulta el fabricante OUI o genera una dirección MAC aleatoria",
 
-    "toolHtmlEntityName": "Codificador/decodificador de entidades HTML",
+    "toolHtmlEntityName": "Entidad HTML",
     "toolHtmlEntityDescription": "Codifica o decodifica entidades HTML",
 
-    "toolRegexTesterName": "Probador de Expresiones Regulares",
+    "toolRegexTesterName": "Regex",
     "toolRegexTesterDescription": "Prueba expresiones regulares con resaltado de coincidencias en tiempo real",
 
-    "toolWifiQrName": "Código QR WiFi",
+    "toolWifiQrName": "QR WiFi",
     "toolWifiQrDescription": "Genera un código QR para compartir credenciales WiFi",
 
-    "toolDockerRunComposeName": "Docker Run → Compose",
+    "toolDockerRunComposeName": "Docker run",
     "toolDockerRunComposeDescription": "Convierte un comando docker run a un archivo Docker Compose",
     "back": "Atrás",
     "settingsAppearance": "Apariencia",

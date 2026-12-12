@@ -217,55 +217,55 @@
     "jsonModeTab": "Tab",
     "@jsonModeTab": { "description": "JSON format with tab indent label" },
 
-    "toolBase64Name": "BASE 64 encoder/decoder",
+    "toolBase64Name": "Base64",
     "@toolBase64Name": { "description": "Base64 tool name" },
 
     "toolBase64Description": "Encode or decode a String as base64",
     "@toolBase64Description": { "description": "Base64 tool description" },
 
-    "toolJsonFormatterName": "JSON formatter",
+    "toolJsonFormatterName": "JSON",
     "@toolJsonFormatterName": { "description": "JSON formatter tool name" },
 
     "toolJsonFormatterDescription": "Prettify, minify or just validate a String as JSON",
     "@toolJsonFormatterDescription": { "description": "JSON formatter tool description" },
 
-    "toolBase64ImageName": "BASE 64 Image encoder/decoder",
+    "toolBase64ImageName": "Base64 image",
     "@toolBase64ImageName": { "description": "Base64 image tool name" },
 
     "toolBase64ImageDescription": "Encode or decode an image as base64",
     "@toolBase64ImageDescription": { "description": "Base64 image tool description" },
 
-    "toolNumberConverterName": "Number Converter",
+    "toolNumberConverterName": "Numbers",
     "@toolNumberConverterName": { "description": "Number converter tool name" },
 
     "toolNumberConverterDescription": "Convert numbers from one base to another",
     "@toolNumberConverterDescription": { "description": "Number converter tool description" },
 
-    "toolHexToAsciiName": "Hex to ASCII",
+    "toolHexToAsciiName": "Hex ↔ ASCII",
     "@toolHexToAsciiName": { "description": "Hex to ASCII tool name" },
 
     "toolHexToAsciiDescription": "Hex to ASCII conversion",
     "@toolHexToAsciiDescription": { "description": "Hex to ASCII tool description" },
 
-    "toolJsonEscapeName": "JSON escape/unescape",
+    "toolJsonEscapeName": "JSON escape",
     "@toolJsonEscapeName": { "description": "JSON escape tool name" },
 
     "toolJsonEscapeDescription": "Escape or unescape a JSON string",
     "@toolJsonEscapeDescription": { "description": "JSON escape tool description" },
 
-    "toolJwtDebuggerName": "JWT Debugger",
+    "toolJwtDebuggerName": "JWT",
     "@toolJwtDebuggerName": { "description": "JWT debugger tool name" },
 
     "toolJwtDebuggerDescription": "JSON Web Token payload and header debugger",
     "@toolJwtDebuggerDescription": { "description": "JWT debugger tool description" },
 
-    "toolUrlEncoderName": "URL Encoder/Decoder",
+    "toolUrlEncoderName": "URL",
     "@toolUrlEncoderName": { "description": "URL encoder tool name" },
 
     "toolUrlEncoderDescription": "Encode or decode URL components",
     "@toolUrlEncoderDescription": { "description": "URL encoder tool description" },
 
-    "toolUnixTimestampName": "Unix Timestamp",
+    "toolUnixTimestampName": "Timestamp",
     "@toolUnixTimestampName": { "description": "Unix timestamp tool name" },
 
     "toolUnixTimestampDescription": "Convert between Unix timestamps and ISO 8601 dates",
@@ -274,49 +274,49 @@
     "worldClocks": "World clocks",
     "@worldClocks": { "description": "Section header showing the timestamp in multiple timezones" },
 
-    "toolQueryStringName": "Query String Parser",
+    "toolQueryStringName": "Query string",
     "@toolQueryStringName": { "description": "Query string parser tool name" },
 
     "toolQueryStringDescription": "Parse URL query strings into JSON",
     "@toolQueryStringDescription": { "description": "Query string parser tool description" },
 
-    "toolStringInspectorName": "String Inspector",
+    "toolStringInspectorName": "Strings",
     "@toolStringInspectorName": { "description": "String inspector tool name" },
 
     "toolStringInspectorDescription": "Analyze strings: characters, bytes, words, lines",
     "@toolStringInspectorDescription": { "description": "String inspector tool description" },
 
-    "toolUuidGeneratorName": "UUID Generator",
+    "toolUuidGeneratorName": "UUID",
     "@toolUuidGeneratorName": { "description": "UUID generator tool name" },
 
     "toolUuidGeneratorDescription": "Generate UUIDs (v1, v4, v7)",
     "@toolUuidGeneratorDescription": { "description": "UUID generator tool description" },
 
-    "toolHashGeneratorName": "Hash Generator",
+    "toolHashGeneratorName": "Hash",
     "@toolHashGeneratorName": { "description": "Hash generator tool name" },
 
     "toolHashGeneratorDescription": "Generate MD5, SHA-1, SHA-256, SHA-512 and HMAC hashes",
     "@toolHashGeneratorDescription": { "description": "Hash generator tool description" },
 
-    "toolCaseConverterName": "Case Converter",
+    "toolCaseConverterName": "Text case",
     "@toolCaseConverterName": { "description": "Case converter tool name" },
 
     "toolCaseConverterDescription": "Convert text between camelCase, snake_case, kebab-case and more",
     "@toolCaseConverterDescription": { "description": "Case converter tool description" },
 
-    "toolHttpStatusName": "HTTP Status Codes",
+    "toolHttpStatusName": "HTTP status",
     "@toolHttpStatusName": { "description": "HTTP status codes tool name" },
 
     "toolHttpStatusDescription": "Reference for HTTP status codes and their meanings",
     "@toolHttpStatusDescription": { "description": "HTTP status codes tool description" },
 
-    "toolCronExpressionName": "Cron Expression",
+    "toolCronExpressionName": "Cron",
     "@toolCronExpressionName": { "description": "Cron expression tool name" },
 
     "toolCronExpressionDescription": "Parse cron expressions and preview next run times",
     "@toolCronExpressionDescription": { "description": "Cron expression tool description" },
 
-    "toolQrCodeName": "QR Code Generator",
+    "toolQrCodeName": "QR code",
     "@toolQrCodeName": { "description": "QR code generator tool name" },
 
     "toolQrCodeDescription": "Generate QR codes from any text or URL",
@@ -346,13 +346,13 @@
     "jsonYamlModeYamlToJson": "YAML → JSON",
     "@jsonYamlModeYamlToJson": { "description": "YAML to JSON conversion mode label" },
 
-    "toolXmlFormatterName": "XML Formatter",
+    "toolXmlFormatterName": "XML",
     "@toolXmlFormatterName": { "description": "XML formatter tool name" },
 
     "toolXmlFormatterDescription": "Prettify, minify or validate XML",
     "@toolXmlFormatterDescription": { "description": "XML formatter tool description" },
 
-    "toolYamlFormatterName": "YAML Formatter",
+    "toolYamlFormatterName": "YAML",
     "@toolYamlFormatterName": { "description": "YAML formatter tool name" },
 
     "toolYamlFormatterDescription": "Format and validate YAML",
@@ -364,37 +364,37 @@
     "toolJsonYamlConverterDescription": "Convert between JSON and YAML",
     "@toolJsonYamlConverterDescription": { "description": "JSON/YAML converter tool description" },
 
-    "toolMimeLookupName": "MIME Types",
+    "toolMimeLookupName": "MIME types",
     "@toolMimeLookupName": { "description": "MIME type lookup tool name" },
 
     "toolMimeLookupDescription": "Look up MIME types by file extension",
     "@toolMimeLookupDescription": { "description": "MIME type lookup tool description" },
 
-    "toolMacAddressName": "MAC Address",
+    "toolMacAddressName": "MAC address",
     "@toolMacAddressName": { "description": "MAC address tool name" },
 
     "toolMacAddressDescription": "Look up OUI vendor or generate a random MAC address",
     "@toolMacAddressDescription": { "description": "MAC address tool description" },
 
-    "toolHtmlEntityName": "HTML Entity Encode/Decode",
+    "toolHtmlEntityName": "HTML entities",
     "@toolHtmlEntityName": { "description": "HTML entity encoder/decoder tool name" },
 
     "toolHtmlEntityDescription": "Encode or decode HTML entities",
     "@toolHtmlEntityDescription": { "description": "HTML entity encoder/decoder tool description" },
 
-    "toolRegexTesterName": "Regex Tester",
+    "toolRegexTesterName": "Regex",
     "@toolRegexTesterName": { "description": "Regex tester tool name" },
 
     "toolRegexTesterDescription": "Test regular expressions with live match highlighting",
     "@toolRegexTesterDescription": { "description": "Regex tester tool description" },
 
-    "toolWifiQrName": "WiFi QR Code",
+    "toolWifiQrName": "WiFi QR",
     "@toolWifiQrName": { "description": "WiFi QR code generator tool name" },
 
     "toolWifiQrDescription": "Generate a QR code to share WiFi credentials",
     "@toolWifiQrDescription": { "description": "WiFi QR code generator tool description" },
 
-    "toolDockerRunComposeName": "Docker Run → Compose",
+    "toolDockerRunComposeName": "Docker run",
     "@toolDockerRunComposeName": { "description": "Docker run to Compose converter tool name" },
 
     "toolDockerRunComposeDescription": "Convert a docker run command to a Docker Compose file",

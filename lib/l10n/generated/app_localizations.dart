@@ -485,7 +485,7 @@ abstract class AppLocalizations {
   /// Base64 tool name
   ///
   /// In en, this message translates to:
-  /// **'BASE 64 encoder/decoder'**
+  /// **'Base64'**
   String get toolBase64Name;
 
   /// Base64 tool description
@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// JSON formatter tool name
   ///
   /// In en, this message translates to:
-  /// **'JSON formatter'**
+  /// **'JSON'**
   String get toolJsonFormatterName;
 
   /// JSON formatter tool description
@@ -509,7 +509,7 @@ abstract class AppLocalizations {
   /// Base64 image tool name
   ///
   /// In en, this message translates to:
-  /// **'BASE 64 Image encoder/decoder'**
+  /// **'Base64 image'**
   String get toolBase64ImageName;
 
   /// Base64 image tool description
@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// Number converter tool name
   ///
   /// In en, this message translates to:
-  /// **'Number Converter'**
+  /// **'Numbers'**
   String get toolNumberConverterName;
 
   /// Number converter tool description
@@ -533,7 +533,7 @@ abstract class AppLocalizations {
   /// Hex to ASCII tool name
   ///
   /// In en, this message translates to:
-  /// **'Hex to ASCII'**
+  /// **'Hex ↔ ASCII'**
   String get toolHexToAsciiName;
 
   /// Hex to ASCII tool description
@@ -545,7 +545,7 @@ abstract class AppLocalizations {
   /// JSON escape tool name
   ///
   /// In en, this message translates to:
-  /// **'JSON escape/unescape'**
+  /// **'JSON escape'**
   String get toolJsonEscapeName;
 
   /// JSON escape tool description
@@ -557,7 +557,7 @@ abstract class AppLocalizations {
   /// JWT debugger tool name
   ///
   /// In en, this message translates to:
-  /// **'JWT Debugger'**
+  /// **'JWT'**
   String get toolJwtDebuggerName;
 
   /// JWT debugger tool description
@@ -569,7 +569,7 @@ abstract class AppLocalizations {
   /// URL encoder tool name
   ///
   /// In en, this message translates to:
-  /// **'URL Encoder/Decoder'**
+  /// **'URL'**
   String get toolUrlEncoderName;
 
   /// URL encoder tool description
@@ -581,7 +581,7 @@ abstract class AppLocalizations {
   /// Unix timestamp tool name
   ///
   /// In en, this message translates to:
-  /// **'Unix Timestamp'**
+  /// **'Timestamp'**
   String get toolUnixTimestampName;
 
   /// Unix timestamp tool description
@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   /// Query string parser tool name
   ///
   /// In en, this message translates to:
-  /// **'Query String Parser'**
+  /// **'Query string'**
   String get toolQueryStringName;
 
   /// Query string parser tool description
@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// String inspector tool name
   ///
   /// In en, this message translates to:
-  /// **'String Inspector'**
+  /// **'Strings'**
   String get toolStringInspectorName;
 
   /// String inspector tool description
@@ -623,7 +623,7 @@ abstract class AppLocalizations {
   /// UUID generator tool name
   ///
   /// In en, this message translates to:
-  /// **'UUID Generator'**
+  /// **'UUID'**
   String get toolUuidGeneratorName;
 
   /// UUID generator tool description
@@ -635,7 +635,7 @@ abstract class AppLocalizations {
   /// Hash generator tool name
   ///
   /// In en, this message translates to:
-  /// **'Hash Generator'**
+  /// **'Hash'**
   String get toolHashGeneratorName;
 
   /// Hash generator tool description
@@ -647,7 +647,7 @@ abstract class AppLocalizations {
   /// Case converter tool name
   ///
   /// In en, this message translates to:
-  /// **'Case Converter'**
+  /// **'Text case'**
   String get toolCaseConverterName;
 
   /// Case converter tool description
@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   /// HTTP status codes tool name
   ///
   /// In en, this message translates to:
-  /// **'HTTP Status Codes'**
+  /// **'HTTP status'**
   String get toolHttpStatusName;
 
   /// HTTP status codes tool description
@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// Cron expression tool name
   ///
   /// In en, this message translates to:
-  /// **'Cron Expression'**
+  /// **'Cron'**
   String get toolCronExpressionName;
 
   /// Cron expression tool description
@@ -683,7 +683,7 @@ abstract class AppLocalizations {
   /// QR code generator tool name
   ///
   /// In en, this message translates to:
-  /// **'QR Code Generator'**
+  /// **'QR code'**
   String get toolQrCodeName;
 
   /// QR code generator tool description
@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// XML formatter tool name
   ///
   /// In en, this message translates to:
-  /// **'XML Formatter'**
+  /// **'XML'**
   String get toolXmlFormatterName;
 
   /// XML formatter tool description
@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// YAML formatter tool name
   ///
   /// In en, this message translates to:
-  /// **'YAML Formatter'**
+  /// **'YAML'**
   String get toolYamlFormatterName;
 
   /// YAML formatter tool description
@@ -779,7 +779,7 @@ abstract class AppLocalizations {
   /// MIME type lookup tool name
   ///
   /// In en, this message translates to:
-  /// **'MIME Types'**
+  /// **'MIME types'**
   String get toolMimeLookupName;
 
   /// MIME type lookup tool description
@@ -791,7 +791,7 @@ abstract class AppLocalizations {
   /// MAC address tool name
   ///
   /// In en, this message translates to:
-  /// **'MAC Address'**
+  /// **'MAC address'**
   String get toolMacAddressName;
 
   /// MAC address tool description
@@ -803,7 +803,7 @@ abstract class AppLocalizations {
   /// HTML entity encoder/decoder tool name
   ///
   /// In en, this message translates to:
-  /// **'HTML Entity Encode/Decode'**
+  /// **'HTML entities'**
   String get toolHtmlEntityName;
 
   /// HTML entity encoder/decoder tool description
@@ -815,7 +815,7 @@ abstract class AppLocalizations {
   /// Regex tester tool name
   ///
   /// In en, this message translates to:
-  /// **'Regex Tester'**
+  /// **'Regex'**
   String get toolRegexTesterName;
 
   /// Regex tester tool description
@@ -827,7 +827,7 @@ abstract class AppLocalizations {
   /// WiFi QR code generator tool name
   ///
   /// In en, this message translates to:
-  /// **'WiFi QR Code'**
+  /// **'WiFi QR'**
   String get toolWifiQrName;
 
   /// WiFi QR code generator tool description
@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// Docker run to Compose converter tool name
   ///
   /// In en, this message translates to:
-  /// **'Docker Run → Compose'**
+  /// **'Docker run'**
   String get toolDockerRunComposeName;
 
   /// Docker run to Compose converter tool description
