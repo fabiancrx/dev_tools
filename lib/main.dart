@@ -5,6 +5,7 @@ import "package:dash_tools/app/app.dart";
 import 'package:timezone/data/latest.dart' as tz;
 import "package:dash_tools/app/tray.dart";
 import "package:dash_tools/common/app_settings.dart";
+import "package:dash_tools/common/tool_input_cache.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:yaru/widgets.dart";
@@ -17,6 +18,7 @@ void main() async {
   await RustLib.init();
   tz.initializeTimeZones();
   await AppSettings.init();
+  await ToolInputCache.deleteSavedSecrets();
   // override to test different desktop titlebar behavior
   // debugDefaultTargetPlatformOverride=TargetPlatform.macOS;
 

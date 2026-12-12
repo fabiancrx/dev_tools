@@ -14,6 +14,9 @@ class ToolInputCache {
       await prefs.setString('tool_input_$toolId', value);
     }
   }
+
+  /// Deletes the HMAC key, which older versions saved in plain text.
+  static Future<void> deleteSavedSecrets() => save('hash_generator_hmac', '');
 }
 
 /// Saves one input field to [ToolInputCache], but only once the user has

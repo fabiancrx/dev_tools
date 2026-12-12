@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:yaru/widgets.dart';
 
 const _kCacheInput = 'hash_generator_input';
-const _kCacheHmac = 'hash_generator_hmac';
 
 class HashGeneratorScreen extends StatefulWidget {
   const HashGeneratorScreen({super.key});
@@ -23,7 +22,6 @@ class HashGeneratorScreen extends StatefulWidget {
 class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
   final _controller = HashGeneratorController();
   final _inputCache = CachedInput(_kCacheInput);
-  final _hmacCache = CachedInput(_kCacheHmac);
   late final _inputTec = TextEditingController();
   late final _hmacTec = TextEditingController();
 
@@ -40,9 +38,6 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
         _inputTec.text = _inputCache.prefill(HashGeneratorController.sample);
       }
     });
-    ToolInputCache.load(_kCacheHmac).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _hmacTec.text = _hmacCache.prefill(v);
-    });
   }
 
   void _onInput() {
@@ -50,10 +45,8 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
     _inputCache.save(_inputTec.text);
   }
 
-  void _onHmac() {
-    _controller.setHmacKey(_hmacTec.text);
-    _hmacCache.save(_hmacTec.text);
-  }
+  // The key is a secret, so unlike the input it is not saved.
+  void _onHmac() => _controller.setHmacKey(_hmacTec.text);
 
   @override
   void dispose() {
