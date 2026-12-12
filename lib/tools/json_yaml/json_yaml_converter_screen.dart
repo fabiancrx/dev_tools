@@ -26,6 +26,7 @@ class JsonYamlConverterScreen extends StatefulWidget {
 
 class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
   final _controller = JsonYamlConverterController();
+  final _cache = CachedInput(_kCacheKey);
   final _inputController = CodeForgeController();
   final _outputController = CodeForgeController();
 
@@ -41,9 +42,9 @@ class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputController.text = v;
+        _inputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputController.text = JsonYamlConverterController.sample;
+        _inputController.text = _cache.prefill(JsonYamlConverterController.sample);
       }
     });
     AppSettings.instance.addListener(_onSettingsChanged);
@@ -51,7 +52,7 @@ class _JsonYamlConverterScreenState extends State<JsonYamlConverterScreen> {
 
   void _onInput() {
     _controller.setInput(_inputController.text);
-    ToolInputCache.save(_kCacheKey, _inputController.text);
+    _cache.save(_inputController.text);
   }
 
   void _onSettingsChanged() => setState(() {});

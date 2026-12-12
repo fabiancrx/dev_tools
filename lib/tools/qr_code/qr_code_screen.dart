@@ -23,26 +23,28 @@ class QrCodeScreen extends StatefulWidget {
 
 class _QrCodeScreenState extends State<QrCodeScreen> {
   final _controller = QrCodeController();
+  final _cache = CachedInput(_kCacheKey);
   late final _inputTec = TextEditingController(text: _controller.input);
   late final _inputFocus = FocusNode();
 
   @override
   void initState() {
     super.initState();
+    _cache.prefill(_controller.input);
     _inputTec.addListener(_onInput);
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputTec.text = v;
+        _inputTec.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputTec.text = QrCodeController.sample;
+        _inputTec.text = _cache.prefill(QrCodeController.sample);
       }
     });
   }
 
   void _onInput() {
     _controller.setInput(_inputTec.text);
-    ToolInputCache.save(_kCacheKey, _inputTec.text);
+    _cache.save(_inputTec.text);
   }
 
   Future<void> _copyImage() async {

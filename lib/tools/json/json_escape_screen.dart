@@ -20,22 +20,24 @@ class JsonConverterScreen extends StatefulWidget {
 
 class _JsonConverterScreenState extends State<JsonConverterScreen> {
   late final _controller = JsonEscapeController();
+  final _cache = CachedInput(_kCacheKey);
   late final _inputTec = TextEditingController(text: _controller.input);
   late final _outputTec = TextEditingController(text: _controller.output);
 
   @override
   void initState() {
     super.initState();
+    _cache.prefill(_controller.input);
     _inputTec.addListener(_onInput);
     _controller.addListener(() => _outputTec.text = _controller.output);
     ToolInputCache.load(_kCacheKey).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _inputTec.text = v;
+      if (mounted && v != null && v.isNotEmpty) _inputTec.text = _cache.prefill(v);
     });
   }
 
   void _onInput() {
     _controller.setInput(_inputTec.text);
-    ToolInputCache.save(_kCacheKey, _inputTec.text);
+    _cache.save(_inputTec.text);
   }
 
   @override

@@ -24,6 +24,7 @@ class DockerRunToComposeScreen extends StatefulWidget {
 
 class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
   final _controller = DockerRunToComposeController();
+  final _cache = CachedInput(_kCacheKey);
   final _inputController = CodeForgeController();
   final _outputController = CodeForgeController();
 
@@ -39,9 +40,9 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputController.text = v;
+        _inputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputController.text = dockerRunSample.trim();
+        _inputController.text = _cache.prefill(dockerRunSample.trim());
       }
     });
     AppSettings.instance.addListener(_onSettingsChanged);
@@ -49,7 +50,7 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
 
   void _onInput() {
     _controller.setInput(_inputController.text);
-    ToolInputCache.save(_kCacheKey, _inputController.text);
+    _cache.save(_inputController.text);
   }
 
   void _onSettingsChanged() => setState(() {});

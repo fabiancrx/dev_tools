@@ -21,6 +21,7 @@ class Base64ConverterScreen extends StatefulWidget {
 
 class _Base64ConverterScreenState extends State<Base64ConverterScreen> {
   late final _controller = Base64Controller();
+  final _cache = CachedInput(_kCacheKey);
   late final _inputTec = TextEditingController(text: _controller.input);
   late final _outputTec = TextEditingController(text: _controller.output);
 
@@ -32,16 +33,16 @@ class _Base64ConverterScreenState extends State<Base64ConverterScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputTec.text = v;
+        _inputTec.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputTec.text = Base64Controller.sample;
+        _inputTec.text = _cache.prefill(Base64Controller.sample);
       }
     });
   }
 
   void _onInput() {
     _controller.setInput(_inputTec.text);
-    ToolInputCache.save(_kCacheKey, _inputTec.text);
+    _cache.save(_inputTec.text);
   }
 
   @override

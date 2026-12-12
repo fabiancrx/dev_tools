@@ -24,6 +24,7 @@ class JsonFormatterScreen extends StatefulWidget {
 
 class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   final _controller = JsonPageController();
+  final _cache = CachedInput(_kCacheKey);
   final _outputController = CodeForgeController();
   final _queryController = TextEditingController();
   String? _savedJson;
@@ -42,7 +43,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _outputController.text = v;
+        _outputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _populate();
       }
@@ -51,7 +52,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
 
   void _onOutput() {
     _clearError();
-    ToolInputCache.save(_kCacheKey, _outputController.text);
+    _cache.save(_outputController.text);
   }
 
   void _onSettingsChanged() => setState(() {});
@@ -142,7 +143,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   void _populate() {
     final result = _controller.process(kSampleJson);
     if (result case JsonFormatSuccess(:final output)) {
-      _outputController.text = output;
+      _outputController.text = _cache.prefill(output);
     }
   }
 

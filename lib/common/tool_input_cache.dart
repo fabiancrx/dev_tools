@@ -15,3 +15,27 @@ class ToolInputCache {
     }
   }
 }
+
+/// Saves one input field to [ToolInputCache], but only once the user has
+/// edited it.
+///
+/// Text controllers also notify on focus and selection changes, so a listener
+/// firing doesn't mean the text was edited. Without this check a pre-filled
+/// sample gets cached and then shows up even with `sampleOnFirstOpen` off.
+class CachedInput {
+  CachedInput(this.toolId);
+
+  final String toolId;
+
+  /// Text put in the field by the app; null once the user has edited it.
+  String? _prefilled = '';
+
+  /// Marks [text] as put there by the app. Call before assigning it.
+  String prefill(String text) => _prefilled = text;
+
+  void save(String text) {
+    if (text == _prefilled) return;
+    _prefilled = null;
+    ToolInputCache.save(toolId, text);
+  }
+}

@@ -18,6 +18,8 @@ class RegexTesterScreen extends StatefulWidget {
 
 class _RegexTesterScreenState extends State<RegexTesterScreen> {
   final _controller = RegexTesterController();
+  final _patternCache = CachedInput(_kCacheKeyPattern);
+  final _inputCache = CachedInput(_kCacheKeyInput);
   final _patternTec = TextEditingController();
   final _inputTec = _HighlightController();
   final _inputFocus = FocusNode();
@@ -28,29 +30,29 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
     super.initState();
     _patternTec.addListener(() {
       _controller.setPattern(_patternTec.text);
-      ToolInputCache.save(_kCacheKeyPattern, _patternTec.text);
+      _patternCache.save(_patternTec.text);
     });
     // Guard: setRanges() also calls notifyListeners() on _inputTec; skip if
     // text hasn't changed to avoid an infinite listener loop.
     _inputTec.addListener(() {
       if (_inputTec.text == _controller.input) return;
       _controller.setInput(_inputTec.text);
-      ToolInputCache.save(_kCacheKeyInput, _inputTec.text);
+      _inputCache.save(_inputTec.text);
     });
     ToolInputCache.load(_kCacheKeyPattern).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _patternTec.text = v;
+        _patternTec.text = _patternCache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _patternTec.text = RegexTesterController.samplePattern;
+        _patternTec.text = _patternCache.prefill(RegexTesterController.samplePattern);
       }
     });
     ToolInputCache.load(_kCacheKeyInput).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputTec.text = v;
+        _inputTec.text = _inputCache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputTec.text = RegexTesterController.sampleInput;
+        _inputTec.text = _inputCache.prefill(RegexTesterController.sampleInput);
       }
     });
     _controller.addListener(() {

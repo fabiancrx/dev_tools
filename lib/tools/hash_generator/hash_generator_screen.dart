@@ -22,6 +22,8 @@ class HashGeneratorScreen extends StatefulWidget {
 
 class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
   final _controller = HashGeneratorController();
+  final _inputCache = CachedInput(_kCacheInput);
+  final _hmacCache = CachedInput(_kCacheHmac);
   late final _inputTec = TextEditingController();
   late final _hmacTec = TextEditingController();
 
@@ -33,24 +35,24 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
     ToolInputCache.load(_kCacheInput).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputTec.text = v;
+        _inputTec.text = _inputCache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputTec.text = HashGeneratorController.sample;
+        _inputTec.text = _inputCache.prefill(HashGeneratorController.sample);
       }
     });
     ToolInputCache.load(_kCacheHmac).then((v) {
-      if (mounted && v != null && v.isNotEmpty) _hmacTec.text = v;
+      if (mounted && v != null && v.isNotEmpty) _hmacTec.text = _hmacCache.prefill(v);
     });
   }
 
   void _onInput() {
     _controller.setInput(_inputTec.text);
-    ToolInputCache.save(_kCacheInput, _inputTec.text);
+    _inputCache.save(_inputTec.text);
   }
 
   void _onHmac() {
     _controller.setHmacKey(_hmacTec.text);
-    ToolInputCache.save(_kCacheHmac, _hmacTec.text);
+    _hmacCache.save(_hmacTec.text);
   }
 
   @override

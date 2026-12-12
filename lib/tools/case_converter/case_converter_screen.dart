@@ -18,6 +18,7 @@ class CaseConverterScreen extends StatefulWidget {
 
 class _CaseConverterScreenState extends State<CaseConverterScreen> {
   final _controller = CaseConverterController();
+  final _cache = CachedInput(_kCacheKey);
   late final _inputTec = TextEditingController();
   late final _inputFocus = FocusNode();
 
@@ -28,16 +29,16 @@ class _CaseConverterScreenState extends State<CaseConverterScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputTec.text = v;
+        _inputTec.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputTec.text = CaseConverterController.sample;
+        _inputTec.text = _cache.prefill(CaseConverterController.sample);
       }
     });
   }
 
   void _onInput() {
     _controller.setInput(_inputTec.text);
-    ToolInputCache.save(_kCacheKey, _inputTec.text);
+    _cache.save(_inputTec.text);
   }
 
   @override

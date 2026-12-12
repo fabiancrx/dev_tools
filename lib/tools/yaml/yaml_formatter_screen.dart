@@ -24,6 +24,7 @@ class YamlFormatterScreen extends StatefulWidget {
 
 class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
   final _controller = YamlFormatterController();
+  final _cache = CachedInput(_kCacheKey);
   final _inputController = CodeForgeController();
   final _outputController = CodeForgeController();
 
@@ -39,9 +40,9 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputController.text = v;
+        _inputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputController.text = kSampleYaml;
+        _inputController.text = _cache.prefill(kSampleYaml);
       }
     });
     AppSettings.instance.addListener(_onSettingsChanged);
@@ -49,7 +50,7 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
 
   void _onInput() {
     _controller.setInput(_inputController.text);
-    ToolInputCache.save(_kCacheKey, _inputController.text);
+    _cache.save(_inputController.text);
   }
 
   void _onSettingsChanged() => setState(() {});

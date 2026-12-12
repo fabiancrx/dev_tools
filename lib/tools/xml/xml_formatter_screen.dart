@@ -24,6 +24,7 @@ class XmlFormatterScreen extends StatefulWidget {
 
 class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
   final _controller = XmlFormatterController();
+  final _cache = CachedInput(_kCacheKey);
   final _inputController = CodeForgeController();
   final _outputController = CodeForgeController();
   final _queryController = TextEditingController();
@@ -40,9 +41,9 @@ class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
       if (v != null && v.isNotEmpty) {
-        _inputController.text = v;
+        _inputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
-        _inputController.text = kSampleXml;
+        _inputController.text = _cache.prefill(kSampleXml);
       }
     });
     AppSettings.instance.addListener(_onSettingsChanged);
@@ -50,7 +51,7 @@ class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
 
   void _onInput() {
     _controller.setInput(_inputController.text);
-    ToolInputCache.save(_kCacheKey, _inputController.text);
+    _cache.save(_inputController.text);
   }
 
   void _clearQuery() {
