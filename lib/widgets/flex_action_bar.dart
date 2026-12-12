@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/previews.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +15,20 @@ class FlexActionBar extends StatelessWidget {
       constraints: const BoxConstraints.tightFor(height: 48),
       child: Padding(
         padding: AppSpacing.actionBarInsets,
-        child: Row(children: children),
+        // Scrolls when the pane is too narrow. IntrinsicWidth keeps Spacers
+        // working when it isn't.
+        child: LayoutBuilder(
+          builder: (context, constraints) => ScrollConfiguration(
+            behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false, dragDevices: PointerDeviceKind.values.toSet()),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                child: IntrinsicWidth(child: Row(children: children)),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

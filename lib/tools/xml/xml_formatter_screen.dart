@@ -11,7 +11,6 @@ import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/editor_themes.dart';
 import 'package:flutter/material.dart';
 import 'package:re_highlight/languages/xml.dart';
-import 'package:yaru/widgets.dart';
 
 const _kCacheKey = 'xml_formatter';
 
@@ -88,20 +87,15 @@ class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
       actions: [
         ListenableBuilder(
           listenable: _controller,
-          builder: (_, _) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: XmlMode.values
-                .map(
-                  (e) => YaruRadioButton<XmlMode>(
-                    value: e,
-                    groupValue: _controller.mode,
-                    onChanged: (_) => _controller.setMode(e),
-                    title: Text(e.label),
-                  ),
-                )
-                .toList(),
+          builder: (_, _) => DropdownButton<XmlMode>(
+            value: _controller.mode,
+            onChanged: (mode) {
+              if (mode != null) _controller.setMode(mode);
+            },
+            items: XmlMode.values.map((e) => DropdownMenuItem(value: e, child: Text(e.label))).toList(),
           ),
         ),
+        const SizedBox(width: 8),
         OutlinedButton(onPressed: () => _inputController.text = kSampleXml, child: Text(l10n.sample)),
       ],
       outputActions: [CopyButton(copyCallback: () => pasteContentToClipboard(_controller.output))],
