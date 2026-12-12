@@ -1,9 +1,8 @@
-import 'dart:convert';
-
 import 'package:dash_tools/common/extensions.dart';
 import 'package:dash_tools/common/utils.dart';
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
+import 'package:dash_tools/tools/json/json_formatter.dart';
 import 'package:dash_tools/tools/jwt/jwt_controller.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:dash_tools/widgets/flex_action_bar.dart';
@@ -370,12 +369,16 @@ class _DecodeTab extends StatelessWidget {
                 child: ListView(
                   children: [
                     const SizedBox(height: 4),
-                    if (jwt?.header case final header?)
-                      _JwtDetails(data: header, title: l10n.jwtHeader, color: _headerColor, initialBreakdown: false),
                     if (jwt != null) ...[
+                      _JwtDetails(
+                        json: controller.decodedHeaderJson,
+                        title: l10n.jwtHeader,
+                        color: _headerColor,
+                        initialBreakdown: false,
+                      ),
                       const SizedBox(height: 8),
                       _JwtDetails(
-                        data: jwt.payload,
+                        json: controller.decodedPayloadJson,
                         title: l10n.jwtPayload,
                         color: _payloadColor,
                         initialBreakdown: true,
@@ -824,12 +827,12 @@ class _JsonEditor extends StatelessWidget {
 // ── JWT details section ───────────────────────────────────────────────────────
 
 class _JwtDetails extends StatefulWidget {
-  final Map<String, dynamic> data;
+  final String json;
   final String title;
   final Color color;
   final bool initialBreakdown;
 
-  const _JwtDetails({required this.data, required this.title, required this.color, this.initialBreakdown = true});
+  const _JwtDetails({required this.json, required this.title, required this.color, this.initialBreakdown = true});
 
   @override
   State<_JwtDetails> createState() => _JwtDetailsState();
@@ -841,7 +844,6 @@ class _JwtDetailsState extends State<_JwtDetails> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final pretty = const JsonEncoder.withIndent('  ').convert(widget.data);
     return YaruSection(
       headline: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -859,7 +861,7 @@ class _JwtDetailsState extends State<_JwtDetails> {
                   padding: EdgeInsets.zero,
                 ),
               ),
-              CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(pretty)),
+              CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(widget.json)),
             ],
           ),
         ],
@@ -867,8 +869,8 @@ class _JwtDetailsState extends State<_JwtDetails> {
       child: Padding(
         padding: const EdgeInsets.all(8),
         child: _showBreakdown
-            ? _BreakdownView(data: widget.data)
-            : SelectableText(pretty, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
+            ? _BreakdownView(data: decodeJsonExact(widget.json))
+            : SelectableText(widget.json, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
       ),
     );
   }

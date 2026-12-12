@@ -42,5 +42,63 @@ String formatJson(String source, {String? indent = '  '}) {
   return out.toString();
 }
 
+/// A number kept as written in its source, since an int or double may not be
+/// able to hold it.
+class JsonNumber {
+  const JsonNumber(this.literal);
+  final String literal;
+
+  @override
+  String toString() => literal;
+}
+
+/// Like [jsonDecode], but numbers come out as [JsonNumber].
+/// Throws [FormatException] on invalid JSON.
+dynamic decodeJsonExact(String source) {
+  jsonDecode(source); // validates; the parsing below relies on it
+
+  final tokens = _token.allMatches(source).map((m) => m[0]!).toList();
+  var i = 0;
+  dynamic next() {
+    final token = tokens[i++];
+    switch (token) {
+      case '{':
+        final map = <String, dynamic>{};
+        while (tokens[i] != '}') {
+          if (tokens[i] == ',') i++;
+          final key = jsonDecode(tokens[i]) as String;
+          i += 2; // the key and the colon
+          map[key] = next();
+        }
+        i++;
+        return map;
+      case '[':
+        final list = <dynamic>[];
+        while (tokens[i] != ']') {
+          if (tokens[i] == ',') i++;
+          list.add(next());
+        }
+        i++;
+        return list;
+      default:
+        final value = jsonDecode(token);
+        return value is num ? JsonNumber(token) : value;
+    }
+  }
+
+  return next();
+}
+
+/// Like [jsonEncode], but writes each [JsonNumber] in [value] as it is.
+String encodeJsonExact(dynamic value, {String? indent = '  '}) {
+  String compact(dynamic value) => switch (value) {
+    JsonNumber() => value.literal,
+    Map() => '{${value.entries.map((e) => '${jsonEncode(e.key)}:${compact(e.value)}').join(',')}}',
+    List() => '[${value.map(compact).join(',')}]',
+    _ => jsonEncode(value),
+  };
+  return formatJson(compact(value), indent: indent);
+}
+
 /// A string, a structural character, or a number/true/false/null literal.
 final _token = RegExp(r'"[^"\\]*(?:\\.[^"\\]*)*"|[{}\[\],:]|[^\s{}\[\],:"]+');

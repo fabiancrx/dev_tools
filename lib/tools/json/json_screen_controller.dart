@@ -38,10 +38,12 @@ class JsonPageController extends ChangeNotifier {
   /// Runs [expression] against [rawJson] and returns the matched values as
   /// formatted JSON. Throws on invalid JSON or invalid expression.
   String queryJson(String rawJson, String expression) {
-    final decoded = jsonDecode(rawJson);
-    final results = JsonPath(expression).read(decoded).map((m) => m.value).toList();
-    final encoder = JsonEncoder.withIndent(_mode.indent);
-    return results.length == 1 ? encoder.convert(results.first) : encoder.convert(results);
+    // Filters need real numbers to compare, so match on those, then take the
+    // same places from the exact document.
+    final matches = JsonPath(expression).read(jsonDecode(rawJson));
+    final exact = decodeJsonExact(rawJson);
+    final results = matches.map((m) => m.pointer.read(exact)).toList();
+    return encodeJsonExact(results.length == 1 ? results.first : results, indent: _mode.indent);
   }
 
   void changeMode(JsonMode? mode) {

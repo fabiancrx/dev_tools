@@ -31,19 +31,28 @@ bool? verifyJwtSignature(String token, String secret, {bool isBase64Secret = fal
 /// Throws [FormatException] on invalid JSON, an unsupported `alg` or a
 /// malformed Base64 secret.
 String signJwt(String headerJson, String payloadJson, String secret, {bool isBase64Secret = false}) {
-  final header = jsonDecode(headerJson);
+  final header = decodeJsonExact(headerJson);
   if (header is! Map<String, dynamic>) throw const FormatException('Header must be a JSON object');
   final alg = header['alg'];
   if (!hmacAlgorithms.contains(alg)) {
     throw FormatException('Unsupported "alg": $alg. Use ${hmacAlgorithms.join(', ')}');
   }
-  // As a string the payload is signed as written; given a map, the library
-  // would overwrite `iat` with the current time.
-  return JWT(
-    formatJson(payloadJson, indent: null),
-    header: header,
-  ).sign(_hmacKey(secret, isBase64Secret), algorithm: JWTAlgorithm.fromName(alg as String));
+  header.putIfAbsent('typ', () => 'JWT');
+  // JWT.sign would round large header numbers and overwrite `iat` with the
+  // current time, so only the signature comes from the library.
+  final body =
+      '${_encodePart(utf8.encode(encodeJsonExact(header, indent: null)))}'
+      '.${_encodePart(utf8.encode(formatJson(payloadJson, indent: null)))}';
+  final signature = JWTAlgorithm.fromName(alg as String).sign(_hmacKey(secret, isBase64Secret), utf8.encode(body));
+  return '$body.${_encodePart(signature)}';
 }
+
+/// The JSON text of part [index] of [token]: 0 is the header, 1 the payload.
+/// Unlike [JWT.decode]'s maps, it has numbers as they are in the token.
+String decodeJwtPart(String token, int index) =>
+    formatJson(utf8.decode(base64Url.decode(base64Url.normalize(token.split('.')[index]))));
+
+String _encodePart(List<int> bytes) => base64Url.encode(bytes).replaceAll('=', '');
 
 SecretKey _hmacKey(String secret, bool isBase64) => isBase64
     // normalize() accepts URL-safe and unpadded input, which the library doesn't.

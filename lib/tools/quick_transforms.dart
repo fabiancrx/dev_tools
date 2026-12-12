@@ -78,8 +78,7 @@ String _b64UrlDecode(String input) {
   final bytes = base64.decode(padded);
   final text = utf8.decode(bytes);
   try {
-    final json = jsonDecode(text);
-    return const JsonEncoder.withIndent('  ').convert(json);
+    return formatJson(text);
   } catch (_) {
     return text;
   }

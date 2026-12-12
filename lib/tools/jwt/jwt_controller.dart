@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dash_tools/common/app_logger.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
+import 'package:dash_tools/tools/json/json_formatter.dart';
 import 'package:dash_tools/tools/jwt/jwt.dart';
 import 'package:flutter/foundation.dart';
 
@@ -25,6 +26,11 @@ class JwtController extends ChangeNotifier {
   String get token => _token;
   JWT? get jwt => _jwt;
   String get error => _error;
+
+  /// The decoded parts as formatted JSON. Only valid while [jwt] isn't null.
+  String get decodedHeaderJson => decodeJwtPart(_token, 0);
+  String get decodedPayloadJson => decodeJwtPart(_token, 1);
+
   DateTime? get expirationDate => _expirationDate;
   DateTime? get issuedDate => _issuedDate;
   DateTime? get notBeforeDate => _notBeforeDate;
@@ -125,8 +131,8 @@ class JwtController extends ChangeNotifier {
   void editInEncoder() {
     if (_jwt == null) return;
     try {
-      _headerJson = const JsonEncoder.withIndent('  ').convert(_jwt!.header ?? {});
-      _payloadJson = const JsonEncoder.withIndent('  ').convert(_jwt!.payload);
+      _headerJson = decodedHeaderJson;
+      _payloadJson = decodedPayloadJson;
       _syncAlgorithm();
       _encode();
     } catch (e, st) {
@@ -147,9 +153,9 @@ class JwtController extends ChangeNotifier {
 
   void _updateHeaderAlg() {
     try {
-      final map = jsonDecode(_headerJson) as Map<String, dynamic>;
+      final map = decodeJsonExact(_headerJson) as Map<String, dynamic>;
       map['alg'] = _algorithm;
-      _headerJson = const JsonEncoder.withIndent('  ').convert(map);
+      _headerJson = encodeJsonExact(map);
     } catch (e) {
       log.w('Could not update alg in JWT header JSON', error: e);
     }
@@ -272,6 +278,7 @@ enum JwtRegisteredClaims {
 
 DateTime? _extractNumericDate(dynamic entry) => switch (entry) {
   final int i => DateTime.fromMillisecondsSinceEpoch(i * 1000),
+  JsonNumber(:final literal) => _extractNumericDate(num.parse(literal)),
   final String s => DateTime.tryParse(s),
   _ => null,
 };
