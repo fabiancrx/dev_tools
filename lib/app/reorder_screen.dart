@@ -356,7 +356,7 @@ class _ShortcutsSection extends StatelessWidget {
       children: [
         _row(context, context.l10n.shortcutPalette, [PlatformKeys.palette, PlatformKeys.paletteAlt]),
         _row(context, context.l10n.shortcutRun, [PlatformKeys.run]),
-        if (isTraySupported) _row(context, context.l10n.shortcutToggleWindow, [PlatformKeys.toggleWindow]),
+        if (isGlobalHotkeySupported) _row(context, context.l10n.shortcutToggleWindow, [PlatformKeys.toggleWindow]),
         const SizedBox(height: 8),
       ],
     );

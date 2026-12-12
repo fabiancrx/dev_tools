@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:io' show exit;
+import 'dart:io' show Platform, exit;
 
 import 'package:dash_tools/common/clipboard_recognizer.dart';
 import 'package:dash_tools/common/platform_keys.dart';
@@ -43,14 +43,10 @@ class TrayService with TrayListener {
       debugPrint('TrayService: tray init failed: $e\n$st');
     }
 
+    if (!isGlobalHotkeySupported) return;
     try {
       await hotKeyManager.unregisterAll();
-      final hotKey = HotKey(
-        key: PhysicalKeyboardKey.space,
-        modifiers: [HotKeyModifier.alt, HotKeyModifier.shift],
-        scope: HotKeyScope.system,
-      );
-      await hotKeyManager.register(hotKey, keyDownHandler: (_) => _toggleWindow());
+      await hotKeyManager.register(ToggleWindowHotKey(), keyDownHandler: (_) => _toggleWindow());
     } catch (e, st) {
       debugPrint('TrayService: hotkey init failed: $e\n$st');
     }
@@ -68,7 +64,10 @@ class TrayService with TrayListener {
     await trayManager.setContextMenu(
       Menu(
         items: [
-          MenuItem(key: 'show', label: 'Show Dash Tools  (${PlatformKeys.toggleWindow})'),
+          MenuItem(
+            key: 'show',
+            label: isGlobalHotkeySupported ? 'Show Dash Tools  (${PlatformKeys.toggleWindow})' : 'Show Dash Tools',
+          ),
           MenuItem(key: 'transform', label: 'Transform clipboard with best-match tool'),
           MenuItem.separator(),
           MenuItem(key: 'quit', label: 'Quit'),
@@ -146,6 +145,29 @@ class TrayService with TrayListener {
     }
   }
 }
+
+/// Alt+Shift+Space.
+class ToggleWindowHotKey extends HotKey {
+  ToggleWindowHotKey() : super(key: PhysicalKeyboardKey.space, modifiers: [HotKeyModifier.alt, HotKeyModifier.shift]);
+
+  // On Linux the plugin looks up the keypad's Space, which can't be bound.
+  // It sends this map last, so a key code in here wins. 0x20 is GDK's Space.
+  @override
+  Map<String, dynamic> toJson() => {
+    ...super.toJson(),
+    if (defaultTargetPlatform == TargetPlatform.linux) 'keyCode': 0x20,
+  };
+}
+
+/// Whether a global hotkey can work. The plugin needs X11, and reports success
+/// on Wayland even though nothing was registered.
+bool get isGlobalHotkeySupported =>
+    isTraySupported && !(defaultTargetPlatform == TargetPlatform.linux && usesWayland(Platform.environment));
+
+/// Whether GTK runs on Wayland given [environment]. It prefers Wayland when
+/// there is one, unless `GDK_BACKEND` says otherwise.
+bool usesWayland(Map<String, String> environment) =>
+    (environment['WAYLAND_DISPLAY'] ?? '').isNotEmpty && !(environment['GDK_BACKEND'] ?? '').startsWith('x11');
 
 bool get isTraySupported =>
     !kIsWeb &&
