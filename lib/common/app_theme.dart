@@ -39,15 +39,13 @@ class AppTheme extends ThemeExtension<AppTheme> {
   AppTheme lerp(AppTheme? other, double t) => this;
 }
 
-/// [PageTransitionsBuilder] that slides in from above or below depending on [down].
-/// Used by [YaruNavigationPageTheme] in [home.dart] to give tool transitions a
-/// directional feel that matches the sidebar's vertical ordering.
-class DirectionalSlideBuilder extends PageTransitionsBuilder {
-  const DirectionalSlideBuilder({required this.down});
+/// Fades the new tool in over the old one. Nothing moves, so a tool that is
+/// slow to build its first frame doesn't make the switch stutter visibly.
+class FadeTransitionsBuilder extends PageTransitionsBuilder {
+  const FadeTransitionsBuilder();
 
-  /// True → new screen slides in from below (index increased).
-  /// False → new screen slides in from above (index decreased).
-  final bool down;
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 150);
 
   @override
   Widget buildTransitions<T>(
@@ -56,17 +54,8 @@ class DirectionalSlideBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) {
-    final position = animation.drive(
-      Tween<Offset>(
-        begin: Offset(0, down ? 0.06 : -0.06),
-        end: Offset.zero,
-      ).chain(CurveTween(curve: Curves.fastOutSlowIn)),
-    );
-    final opacity = animation.drive(CurveTween(curve: Curves.easeIn));
-    return SlideTransition(
-      position: position,
-      child: FadeTransition(opacity: opacity, child: child),
-    );
-  }
+  ) => FadeTransition(
+    opacity: animation.drive(CurveTween(curve: Curves.easeOut)),
+    child: child,
+  );
 }

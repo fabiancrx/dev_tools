@@ -28,7 +28,6 @@ class AdaptiveNavigationPane extends StatefulWidget {
 
 class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
   int selectedIndex = 0;
-  bool _isMovingDown = true;
   bool _forceCollapsed = false;
 
   /// The tool opened from the clipboard and the text it was opened with.
@@ -123,15 +122,15 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
         final tools = widget.toolOrder.visibleTools;
         final clampedIndex = selectedIndex.clamp(0, (tools.length - 1).clamp(0, double.maxFinite.toInt()));
 
-        final navTransition = PageTransitionsTheme(
+        const navTransition = PageTransitionsTheme(
           builders: {
-            TargetPlatform.linux: DirectionalSlideBuilder(down: _isMovingDown),
-            TargetPlatform.macOS: DirectionalSlideBuilder(down: _isMovingDown),
-            TargetPlatform.windows: DirectionalSlideBuilder(down: _isMovingDown),
+            TargetPlatform.linux: FadeTransitionsBuilder(),
+            TargetPlatform.macOS: FadeTransitionsBuilder(),
+            TargetPlatform.windows: FadeTransitionsBuilder(),
           },
         );
         return YaruNavigationPageTheme(
-          data: YaruNavigationPageThemeData(pageTransitions: navTransition),
+          data: const YaruNavigationPageThemeData(pageTransitions: navTransition),
           child: YaruNavigationPage(
             trailing: Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
@@ -152,7 +151,6 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
             onSelected: (value) {
               final toolId = widget.toolOrder.visibleTools[value].id;
               setState(() {
-                _isMovingDown = value > selectedIndex;
                 selectedIndex = value;
                 _openedWith = null;
               });

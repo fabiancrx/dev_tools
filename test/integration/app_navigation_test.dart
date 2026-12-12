@@ -1,5 +1,7 @@
+import 'package:dash_tools/app/home.dart';
 import 'package:dash_tools/common/clipboard_recognizer.dart';
 import 'package:dash_tools/common/tool_order.dart';
+import 'package:dash_tools/tools/url_encoder/url_encoder_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -74,6 +76,27 @@ void main() {
 
       UrlEncoderRobot(tester).verifyModeButtonsVisible();
     });
+
+    testWidgets('a new tool fades in quickly without moving', (tester) async {
+      await pump(tester);
+      await tester.pump(const Duration(seconds: 1));
+      final item = find.byKey(AdaptiveNavigationPane.navItemKey('url_encoder'));
+      await tester.ensureVisible(item);
+      await tester.tap(item);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      final screen = find.byType(UrlEncoderScreen);
+      double opacity() => tester
+          .widgetList<FadeTransition>(find.ancestor(of: screen, matching: find.byType(FadeTransition)))
+          .fold(1.0, (o, f) => o * f.opacity.value);
+      final position = tester.getTopLeft(screen);
+      expect(opacity(), allOf(greaterThan(0), lessThan(1)));
+
+      await tester.pump(const Duration(milliseconds: 110));
+      expect(opacity(), 1);
+      expect(tester.getTopLeft(screen), position);
+    }, variant: TargetPlatformVariant.desktop());
 
     testWidgets('navigating between tools updates the active screen', (tester) async {
       await pump(tester);
