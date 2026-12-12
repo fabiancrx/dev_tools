@@ -822,4 +822,199 @@ class AppLocalizationsEs extends AppLocalizations {
   String regexMatchCountCapped(int count) {
     return '$count coincidencias (se muestran las primeras $count)';
   }
+
+  @override
+  String get cronEveryMinute => 'cada minuto';
+
+  @override
+  String cronEveryNMinutes(int n) {
+    return 'cada $n minutos';
+  }
+
+  @override
+  String cronAtMinutes(int count, String list) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'en los minutos $list',
+      one: 'en el minuto $list',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cronOfEveryHour(String minutes) {
+    return '$minutes de cada hora';
+  }
+
+  @override
+  String cronEveryNHours(int n) {
+    return 'cada $n horas';
+  }
+
+  @override
+  String cronDuringHours(int count, String list) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'durante las horas $list',
+      one: 'durante la hora $list',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cronAtTime(int hour, String time) {
+    String _temp0 = intl.Intl.pluralLogic(hour, locale: localeName, other: 'a las $time', one: 'a la $time');
+    return '$_temp0';
+  }
+
+  @override
+  String get cronEveryDay => 'todos los días';
+
+  @override
+  String cronEveryNDays(int n) {
+    return 'cada $n días';
+  }
+
+  @override
+  String cronOnDays(int count, String list) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'los días $list del mes',
+      one: 'el día $list del mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cronOnWeekdays(String list) {
+    return 'cada $list';
+  }
+
+  @override
+  String cronInMonths(String list) {
+    return 'en $list';
+  }
+
+  @override
+  String cronFromTo(String from, String to) {
+    return 'de $from a $to';
+  }
+
+  @override
+  String cronRange(String from, String to) {
+    return '$from a $to';
+  }
+
+  @override
+  String cronErrorFieldCount(int count) {
+    return 'Se esperaban 5 campos y hay $count';
+  }
+
+  @override
+  String cronErrorStep(String field) {
+    return 'Paso no válido en \"$field\"';
+  }
+
+  @override
+  String cronErrorRange(int min, int max, String field) {
+    return 'Valor fuera del rango [$min–$max] en \"$field\"';
+  }
+
+  @override
+  String get cronErrorInvalid => 'Expresión no válida';
+
+  @override
+  String get cronRunDatePattern => 'EEE d MMM \'a las\' HH:mm';
+
+  @override
+  String cronInWeeks(int n) {
+    return 'en $n sem';
+  }
+
+  @override
+  String cronInDays(int n) {
+    return 'en $n d';
+  }
+
+  @override
+  String cronInHours(int n) {
+    return 'en $n h';
+  }
+
+  @override
+  String cronInMinutes(int n) {
+    return 'en $n min';
+  }
+
+  @override
+  String get cronSoon => 'pronto';
+
+  @override
+  String get cronFieldLabels => 'min,hora,día,mes,sem';
+
+  @override
+  String get cronRefFields => 'Campos';
+
+  @override
+  String get cronRefDiagram =>
+      '┌─────────── minuto (0 - 59)\n│ ┌───────── hora (0 - 23)\n│ │ ┌─────── día del mes (1 - 31)\n│ │ │ ┌───── mes (1 - 12)\n│ │ │ │ ┌─── día de la semana (0 - 6, dom=0)\n│ │ │ │ │\n* * * * *';
+
+  @override
+  String get cronRefNames => 'El mes y el día de la semana también aceptan nombres en inglés: jan–dec, sun–sat.';
+
+  @override
+  String get cronRefOperators => 'Operadores';
+
+  @override
+  String get cronRefAny => 'Cualquier valor';
+
+  @override
+  String get cronRefAnyExample => 'p. ej. * * * * *  → cada minuto';
+
+  @override
+  String get cronRefRange => 'Rango de valores';
+
+  @override
+  String get cronRefRangeExample => 'p. ej. 1-5 * * * *  → minutos del 1 al 5';
+
+  @override
+  String get cronRefList => 'Lista de valores';
+
+  @override
+  String get cronRefListExample => 'p. ej. 1,30 * * * *  → en los minutos 1 y 30';
+
+  @override
+  String get cronRefStep => 'Valores con paso';
+
+  @override
+  String get cronRefStepExample => 'p. ej. */10 * * * *  → cada 10 minutos';
+
+  @override
+  String get cronRefAliases => 'Cadenas especiales';
+
+  @override
+  String get cronRefYearly => 'Una vez al año, el 1 de enero a medianoche';
+
+  @override
+  String cronRefSameAs(String alias) {
+    return 'Igual que $alias';
+  }
+
+  @override
+  String get cronRefMonthly => 'Una vez al mes, el día 1 a medianoche';
+
+  @override
+  String get cronRefWeekly => 'Una vez a la semana, el domingo a medianoche';
+
+  @override
+  String get cronRefDaily => 'Una vez al día a medianoche';
+
+  @override
+  String get cronRefHourly => 'Una vez por hora, al comienzo';
+
+  @override
+  String get cronRefReboot => 'Se ejecuta una vez al iniciar el sistema';
 }

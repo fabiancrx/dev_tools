@@ -817,4 +817,193 @@ class AppLocalizationsEn extends AppLocalizations {
   String regexMatchCountCapped(int count) {
     return '$count matches (showing first $count)';
   }
+
+  @override
+  String get cronEveryMinute => 'every minute';
+
+  @override
+  String cronEveryNMinutes(int n) {
+    return 'every $n minutes';
+  }
+
+  @override
+  String cronAtMinutes(int count, String list) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'at minutes $list', one: 'at minute $list');
+    return '$_temp0';
+  }
+
+  @override
+  String cronOfEveryHour(String minutes) {
+    return '$minutes of every hour';
+  }
+
+  @override
+  String cronEveryNHours(int n) {
+    return 'every $n hours';
+  }
+
+  @override
+  String cronDuringHours(int count, String list) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'during hours $list',
+      one: 'during hour $list',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cronAtTime(int hour, String time) {
+    return 'at $time';
+  }
+
+  @override
+  String get cronEveryDay => 'every day';
+
+  @override
+  String cronEveryNDays(int n) {
+    return 'every $n days';
+  }
+
+  @override
+  String cronOnDays(int count, String list) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'on days $list of the month',
+      one: 'on day $list of the month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cronOnWeekdays(String list) {
+    return 'on $list';
+  }
+
+  @override
+  String cronInMonths(String list) {
+    return 'in $list';
+  }
+
+  @override
+  String cronFromTo(String from, String to) {
+    return 'from $from to $to';
+  }
+
+  @override
+  String cronRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String cronErrorFieldCount(int count) {
+    return 'Expected 5 fields, got $count';
+  }
+
+  @override
+  String cronErrorStep(String field) {
+    return 'Invalid step in \"$field\"';
+  }
+
+  @override
+  String cronErrorRange(int min, int max, String field) {
+    return 'Value out of range [$min–$max] in \"$field\"';
+  }
+
+  @override
+  String get cronErrorInvalid => 'Invalid expression';
+
+  @override
+  String get cronRunDatePattern => 'EEE, MMM d \'at\' HH:mm';
+
+  @override
+  String cronInWeeks(int n) {
+    return 'in ${n}w';
+  }
+
+  @override
+  String cronInDays(int n) {
+    return 'in ${n}d';
+  }
+
+  @override
+  String cronInHours(int n) {
+    return 'in ${n}h';
+  }
+
+  @override
+  String cronInMinutes(int n) {
+    return 'in ${n}m';
+  }
+
+  @override
+  String get cronSoon => 'soon';
+
+  @override
+  String get cronFieldLabels => 'min,hour,day,mon,wkd';
+
+  @override
+  String get cronRefFields => 'Fields';
+
+  @override
+  String get cronRefDiagram =>
+      '┌─────────── minute (0 - 59)\n│ ┌───────── hour (0 - 23)\n│ │ ┌─────── day of month (1 - 31)\n│ │ │ ┌───── month (1 - 12)\n│ │ │ │ ┌─── day of week (0 - 6, Sun=0)\n│ │ │ │ │\n* * * * *';
+
+  @override
+  String get cronRefNames => 'Month and weekday also accept names: jan–dec, sun–sat.';
+
+  @override
+  String get cronRefOperators => 'Operators';
+
+  @override
+  String get cronRefAny => 'Any value';
+
+  @override
+  String get cronRefAnyExample => 'e.g. * * * * *  → every minute';
+
+  @override
+  String get cronRefRange => 'Range of values';
+
+  @override
+  String get cronRefRangeExample => 'e.g. 1-5 * * * *  → minutes 1 through 5';
+
+  @override
+  String get cronRefList => 'List of values';
+
+  @override
+  String get cronRefListExample => 'e.g. 1,30 * * * *  → at minutes 1 and 30';
+
+  @override
+  String get cronRefStep => 'Step values';
+
+  @override
+  String get cronRefStepExample => 'e.g. */10 * * * *  → every 10 minutes';
+
+  @override
+  String get cronRefAliases => 'Special strings';
+
+  @override
+  String get cronRefYearly => 'Once a year, Jan 1 at midnight';
+
+  @override
+  String cronRefSameAs(String alias) {
+    return 'Same as $alias';
+  }
+
+  @override
+  String get cronRefMonthly => 'Once a month, 1st at midnight';
+
+  @override
+  String get cronRefWeekly => 'Once a week, Sunday at midnight';
+
+  @override
+  String get cronRefDaily => 'Once a day at midnight';
+
+  @override
+  String get cronRefHourly => 'Once an hour, at the start';
+
+  @override
+  String get cronRefReboot => 'Run once at system startup';
 }

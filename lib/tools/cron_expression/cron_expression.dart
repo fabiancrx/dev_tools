@@ -1,8 +1,27 @@
-class CronParseException implements Exception {
-  final String message;
-  const CronParseException(this.message);
-  @override
-  String toString() => message;
+sealed class CronParseException implements Exception {
+  const CronParseException();
+}
+
+class CronFieldCountException extends CronParseException {
+  const CronFieldCountException(this.count);
+  final int count;
+}
+
+class CronStepException extends CronParseException {
+  const CronStepException(this.field);
+  final String field;
+}
+
+class CronRangeException extends CronParseException {
+  const CronRangeException(this.field, this.min, this.max);
+  final String field;
+  final int min;
+  final int max;
+}
+
+/// Anything else that isn't a cron expression.
+class CronInvalidException extends CronParseException {
+  const CronInvalidException();
 }
 
 Set<int> _parseField(String field, int min, int max) {
@@ -12,7 +31,7 @@ Set<int> _parseField(String field, int min, int max) {
     if (part.contains('/')) {
       final stepParts = part.split('/');
       final step = int.tryParse(stepParts[1]);
-      if (step == null || step < 1) throw CronParseException('Invalid step in "$part"');
+      if (step == null || step < 1) throw CronStepException(part);
       final range = stepParts[0];
       int start, end;
       if (range == '*') {
@@ -41,7 +60,7 @@ Set<int> _parseField(String field, int min, int max) {
     }
   }
   if (result.any((v) => v < min || v > max)) {
-    throw CronParseException('Value out of range [$min–$max] in "$field"');
+    throw CronRangeException(field, min, max);
   }
   return result;
 }
@@ -49,7 +68,7 @@ Set<int> _parseField(String field, int min, int max) {
 List<DateTime> nextRuns(String expression, {int count = 10}) {
   final parts = expression.trim().split(RegExp(r'\s+'));
   if (parts.length != 5) {
-    throw CronParseException('Expected 5 fields, got ${parts.length}');
+    throw CronFieldCountException(parts.length);
   }
   final minutes = _parseField(parts[0], 0, 59);
   final hours = _parseField(parts[1], 0, 23);
@@ -81,58 +100,53 @@ List<DateTime> nextRuns(String expression, {int count = 10}) {
   return results;
 }
 
-String describeExpression(String expression) {
+/// What one field of an expression matches, in a form that can be put in words.
+class CronField {
+  const CronField({required this.ranges, this.isEvery = false, this.step});
+
+  factory CronField._parse(String field, int min, int max) {
+    final values = _parseField(field, min, max).toList()..sort();
+    final ranges = <(int, int)>[];
+    for (final v in values) {
+      if (ranges.isNotEmpty && ranges.last.$2 == v - 1) {
+        ranges.last = (ranges.last.$1, v);
+      } else {
+        ranges.add((v, v));
+      }
+    }
+    final step = values.length > 1 && field.startsWith('*/') ? int.tryParse(field.substring(2)) : null;
+    return CronField(ranges: ranges, isEvery: values.length == max - min + 1, step: step);
+  }
+
+  /// The matched values in order, with consecutive ones joined.
+  final List<(int, int)> ranges;
+
+  final bool isEvery;
+
+  /// n if the field is written as `*/n`.
+  final int? step;
+
+  /// The value if there is only one.
+  int? get single => switch (ranges) {
+    [(final a, final b)] when a == b => a,
+    _ => null,
+  };
+}
+
+typedef CronSchedule = ({CronField minute, CronField hour, CronField day, CronField month, CronField weekday});
+
+/// Splits [expression] into what each field matches. Weekdays are 1 (Monday)
+/// to 7 (Sunday). Throws [CronParseException] if it isn't valid.
+CronSchedule parseSchedule(String expression) {
   final parts = expression.trim().split(RegExp(r'\s+'));
-  if (parts.length != 5) return '';
-  final min = parts[0];
-  final hr = parts[1];
-  final dom = parts[2];
-  final mon = parts[3];
-  final dow = parts[4];
-
-  final timePart = (hr == '*' && min == '*')
-      ? 'every minute'
-      : hr == '*'
-      ? 'at minute $min of every hour'
-      : min == '*'
-      ? 'every minute of hour $hr'
-      : 'at $hr:${min.padLeft(2, '0')}';
-
-  final dayPart = dom == '*' && dow == '*'
-      ? 'every day'
-      : dom != '*'
-      ? 'on day $dom of the month'
-      : 'on ${_dowName(dow)}';
-
-  final monthPart = mon == '*' ? '' : 'in ${_monthName(mon)}';
-
-  return [timePart, dayPart, monthPart].where((s) => s.isNotEmpty).join(', ');
-}
-
-String _dowName(String field) {
-  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  final idx = int.tryParse(field);
-  if (idx != null && idx >= 0 && idx <= 6) return names[idx];
-  return field;
-}
-
-String _monthName(String field) {
-  const names = [
-    '',
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-  final idx = int.tryParse(field);
-  if (idx != null && idx >= 1 && idx <= 12) return names[idx];
-  return field;
+  if (parts.length != 5) throw CronFieldCountException(parts.length);
+  // Cron writes Sunday as 0 or 7. Use 7 only, so that a weekend is a range.
+  final weekdays = _parseField(parts[4], 0, 7).map((d) => d == 0 ? 7 : d).toSet();
+  return (
+    minute: CronField._parse(parts[0], 0, 59),
+    hour: CronField._parse(parts[1], 0, 23),
+    day: CronField._parse(parts[2], 1, 31),
+    month: CronField._parse(parts[3], 1, 12),
+    weekday: CronField._parse(weekdays.join(','), 1, 7),
+  );
 }

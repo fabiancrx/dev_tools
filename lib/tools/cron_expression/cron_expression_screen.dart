@@ -3,6 +3,7 @@ import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/cron_expression/cron_expression_controller.dart';
+import 'package:dash_tools/tools/cron_expression/cron_l10n.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -18,7 +19,6 @@ const _kFieldColors = [
   Color(0xFFAB47BC), // month       — purple
   Color(0xFF26A69A), // day-of-week — teal
 ];
-const _kFieldLabels = ['min', 'hour', 'day', 'mon', 'wkd'];
 
 class CronExpressionScreen extends StatefulWidget {
   const CronExpressionScreen({super.key, this.initialInput});
@@ -117,18 +117,23 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                   ListenableBuilder(
                     listenable: _controller,
                     builder: (_, _) {
-                      if (_controller.error.isNotEmpty) {
+                      if (_controller.error case final error?) {
                         return Padding(
                           padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
-                          child: Text(_controller.error, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                          child: Text(
+                            context.l10n.cronError(error),
+                            style: TextStyle(color: Theme.of(context).colorScheme.error),
+                          ),
                         );
                       }
-                      if (_controller.description.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
+                      final schedule = _controller.schedule;
+                      if (schedule == null) return const SizedBox.shrink();
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
-                        child: Text(_controller.description, style: Theme.of(context).textTheme.titleMedium),
+                        child: Text(
+                          context.l10n.cronDescription(schedule),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                       );
                     },
                   ),
@@ -158,13 +163,13 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                                   ),
                                   AppSpacing.gapBox,
                                   Text(
-                                    DateFormat("EEE, MMM d 'at' HH:mm").format(run),
+                                    DateFormat(context.l10n.cronRunDatePattern, context.l10n.localeName).format(run),
                                     style: AppTheme.of(context).monoStyle,
                                   ),
                                   const SizedBox(width: 12),
                                   // C — relative time
                                   Text(
-                                    _relativeStr(run),
+                                    _relativeStr(context.l10n, run),
                                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                                     ),
@@ -239,13 +244,14 @@ class _FieldBreakdown extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = expression.trim().split(RegExp(r'\s+'));
     if (tokens.length != 5) return const SizedBox.shrink();
+    final labels = context.l10n.cronFieldLabels.split(',');
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
         children: [
           for (int i = 0; i < 5; i++) ...[
             if (i > 0) const SizedBox(width: 6),
-            _FieldChip(value: tokens[i], label: _kFieldLabels[i], color: _kFieldColors[i]),
+            _FieldChip(value: tokens[i], label: labels[i], color: _kFieldColors[i]),
           ],
         ],
       ),
@@ -290,13 +296,13 @@ class _FieldChip extends StatelessWidget {
 
 // ── C: Relative time helper ───────────────────────────────────────────────────
 
-String _relativeStr(DateTime run) {
+String _relativeStr(AppLocalizations l10n, DateTime run) {
   final diff = run.difference(DateTime.now());
-  if (diff.inDays >= 14) return 'in ${diff.inDays ~/ 7}w';
-  if (diff.inDays >= 1) return 'in ${diff.inDays}d';
-  if (diff.inHours >= 1) return 'in ${diff.inHours}h';
-  if (diff.inMinutes >= 1) return 'in ${diff.inMinutes}m';
-  return 'soon';
+  if (diff.inDays >= 14) return l10n.cronInWeeks(diff.inDays ~/ 7);
+  if (diff.inDays >= 1) return l10n.cronInDays(diff.inDays);
+  if (diff.inHours >= 1) return l10n.cronInHours(diff.inHours);
+  if (diff.inMinutes >= 1) return l10n.cronInMinutes(diff.inMinutes);
+  return l10n.cronSoon;
 }
 
 // ── Reference panel ───────────────────────────────────────────────────────────
@@ -332,29 +338,23 @@ class _FieldDiagram extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
-          child: Text('Fields', style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary)),
+          child: Text(
+            context.l10n.cronRefFields,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary),
+          ),
         ),
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(6)),
           child: Text(
-            '┌─────────── minute (0 - 59)\n'
-            '│ ┌───────── hour (0 - 23)\n'
-            '│ │ ┌─────── day of month (1 - 31)\n'
-            '│ │ │ ┌───── month (1 - 12)\n'
-            '│ │ │ │ ┌─── day of week (0 - 6, Sun=0)\n'
-            '│ │ │ │ │\n'
-            '* * * * *',
+            context.l10n.cronRefDiagram,
             style: TextStyle(fontFamily: 'monospace', fontSize: 11.5, color: scheme.onSurface),
           ),
         ),
         const SizedBox(height: 6),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Text(
-            'Month and weekday also accept names: jan–dec, sun–sat.',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          child: Text(context.l10n.cronRefNames, style: Theme.of(context).textTheme.bodySmall),
         ),
       ],
     );
@@ -375,9 +375,12 @@ class _OperatorsSection extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
-          child: Text('Operators', style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary)),
+          child: Text(
+            context.l10n.cronRefOperators,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary),
+          ),
         ),
-        for (final op in _operators)
+        for (final op in _operators(context.l10n))
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Row(
@@ -402,11 +405,11 @@ class _OperatorsSection extends StatelessWidget {
   }
 }
 
-const _operators = [
-  ('*', 'Any value', 'e.g. * * * * *  → every minute'),
-  ('-', 'Range of values', 'e.g. 1-5 * * * *  → minutes 1 through 5'),
-  (',', 'List of values', 'e.g. 1,30 * * * *  → at minutes 1 and 30'),
-  ('/', 'Step values', 'e.g. */10 * * * *  → every 10 minutes'),
+List<(String, String, String)> _operators(AppLocalizations l10n) => [
+  ('*', l10n.cronRefAny, l10n.cronRefAnyExample),
+  ('-', l10n.cronRefRange, l10n.cronRefRangeExample),
+  (',', l10n.cronRefList, l10n.cronRefListExample),
+  ('/', l10n.cronRefStep, l10n.cronRefStepExample),
 ];
 
 // ── Aliases ───────────────────────────────────────────────────────────────────
@@ -424,11 +427,11 @@ class _AliasesSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
           child: Text(
-            'Special strings',
+            context.l10n.cronRefAliases,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary),
           ),
         ),
-        for (final alias in _aliases)
+        for (final alias in _aliases(context.l10n))
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Row(
@@ -458,15 +461,15 @@ class _AliasesSection extends StatelessWidget {
 }
 
 // (alias, equivalent, description)
-const _aliases = [
-  ('@yearly', '0 0 1 1 *', 'Once a year, Jan 1 at midnight'),
-  ('@annually', '0 0 1 1 *', 'Same as @yearly'),
-  ('@monthly', '0 0 1 * *', 'Once a month, 1st at midnight'),
-  ('@weekly', '0 0 * * 0', 'Once a week, Sunday at midnight'),
-  ('@daily', '0 0 * * *', 'Once a day at midnight'),
-  ('@midnight', '0 0 * * *', 'Same as @daily'),
-  ('@hourly', '0 * * * *', 'Once an hour, at the start'),
-  ('@reboot', '', 'Run once at system startup'),
+List<(String, String, String)> _aliases(AppLocalizations l10n) => [
+  ('@yearly', '0 0 1 1 *', l10n.cronRefYearly),
+  ('@annually', '0 0 1 1 *', l10n.cronRefSameAs('@yearly')),
+  ('@monthly', '0 0 1 * *', l10n.cronRefMonthly),
+  ('@weekly', '0 0 * * 0', l10n.cronRefWeekly),
+  ('@daily', '0 0 * * *', l10n.cronRefDaily),
+  ('@midnight', '0 0 * * *', l10n.cronRefSameAs('@daily')),
+  ('@hourly', '0 * * * *', l10n.cronRefHourly),
+  ('@reboot', '', l10n.cronRefReboot),
 ];
 
 // ── Shared helpers ────────────────────────────────────────────────────────────

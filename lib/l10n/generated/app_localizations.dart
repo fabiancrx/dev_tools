@@ -1657,6 +1657,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} matches (showing first {count})'**
   String regexMatchCountCapped(int count);
+
+  /// No description provided for @cronEveryMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'every minute'**
+  String get cronEveryMinute;
+
+  /// No description provided for @cronEveryNMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'every {n} minutes'**
+  String cronEveryNMinutes(int n);
+
+  /// No description provided for @cronAtMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{at minute {list}} other{at minutes {list}}}'**
+  String cronAtMinutes(int count, String list);
+
+  /// No description provided for @cronOfEveryHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} of every hour'**
+  String cronOfEveryHour(String minutes);
+
+  /// No description provided for @cronEveryNHours.
+  ///
+  /// In en, this message translates to:
+  /// **'every {n} hours'**
+  String cronEveryNHours(int n);
+
+  /// No description provided for @cronDuringHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{during hour {list}} other{during hours {list}}}'**
+  String cronDuringHours(int count, String list);
+
+  /// No description provided for @cronAtTime.
+  ///
+  /// In en, this message translates to:
+  /// **'at {time}'**
+  String cronAtTime(int hour, String time);
+
+  /// No description provided for @cronEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get cronEveryDay;
+
+  /// No description provided for @cronEveryNDays.
+  ///
+  /// In en, this message translates to:
+  /// **'every {n} days'**
+  String cronEveryNDays(int n);
+
+  /// No description provided for @cronOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{on day {list} of the month} other{on days {list} of the month}}'**
+  String cronOnDays(int count, String list);
+
+  /// No description provided for @cronOnWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'on {list}'**
+  String cronOnWeekdays(String list);
+
+  /// No description provided for @cronInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'in {list}'**
+  String cronInMonths(String list);
+
+  /// No description provided for @cronFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {to}'**
+  String cronFromTo(String from, String to);
+
+  /// No description provided for @cronRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String cronRange(String from, String to);
+
+  /// No description provided for @cronErrorFieldCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected 5 fields, got {count}'**
+  String cronErrorFieldCount(int count);
+
+  /// No description provided for @cronErrorStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid step in \"{field}\"'**
+  String cronErrorStep(String field);
+
+  /// No description provided for @cronErrorRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Value out of range [{min}–{max}] in \"{field}\"'**
+  String cronErrorRange(int min, int max, String field);
+
+  /// No description provided for @cronErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid expression'**
+  String get cronErrorInvalid;
+
+  /// No description provided for @cronRunDatePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'EEE, MMM d \'at\' HH:mm'**
+  String get cronRunDatePattern;
+
+  /// No description provided for @cronInWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n}w'**
+  String cronInWeeks(int n);
+
+  /// No description provided for @cronInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n}d'**
+  String cronInDays(int n);
+
+  /// No description provided for @cronInHours.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n}h'**
+  String cronInHours(int n);
+
+  /// No description provided for @cronInMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n}m'**
+  String cronInMinutes(int n);
+
+  /// No description provided for @cronSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'soon'**
+  String get cronSoon;
+
+  /// No description provided for @cronFieldLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'min,hour,day,mon,wkd'**
+  String get cronFieldLabels;
+
+  /// No description provided for @cronRefFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields'**
+  String get cronRefFields;
+
+  /// No description provided for @cronRefDiagram.
+  ///
+  /// In en, this message translates to:
+  /// **'┌─────────── minute (0 - 59)\n│ ┌───────── hour (0 - 23)\n│ │ ┌─────── day of month (1 - 31)\n│ │ │ ┌───── month (1 - 12)\n│ │ │ │ ┌─── day of week (0 - 6, Sun=0)\n│ │ │ │ │\n* * * * *'**
+  String get cronRefDiagram;
+
+  /// No description provided for @cronRefNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Month and weekday also accept names: jan–dec, sun–sat.'**
+  String get cronRefNames;
+
+  /// No description provided for @cronRefOperators.
+  ///
+  /// In en, this message translates to:
+  /// **'Operators'**
+  String get cronRefOperators;
+
+  /// No description provided for @cronRefAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any value'**
+  String get cronRefAny;
+
+  /// No description provided for @cronRefAnyExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. * * * * *  → every minute'**
+  String get cronRefAnyExample;
+
+  /// No description provided for @cronRefRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range of values'**
+  String get cronRefRange;
+
+  /// No description provided for @cronRefRangeExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1-5 * * * *  → minutes 1 through 5'**
+  String get cronRefRangeExample;
+
+  /// No description provided for @cronRefList.
+  ///
+  /// In en, this message translates to:
+  /// **'List of values'**
+  String get cronRefList;
+
+  /// No description provided for @cronRefListExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1,30 * * * *  → at minutes 1 and 30'**
+  String get cronRefListExample;
+
+  /// No description provided for @cronRefStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step values'**
+  String get cronRefStep;
+
+  /// No description provided for @cronRefStepExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. */10 * * * *  → every 10 minutes'**
+  String get cronRefStepExample;
+
+  /// No description provided for @cronRefAliases.
+  ///
+  /// In en, this message translates to:
+  /// **'Special strings'**
+  String get cronRefAliases;
+
+  /// No description provided for @cronRefYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a year, Jan 1 at midnight'**
+  String get cronRefYearly;
+
+  /// No description provided for @cronRefSameAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as {alias}'**
+  String cronRefSameAs(String alias);
+
+  /// No description provided for @cronRefMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a month, 1st at midnight'**
+  String get cronRefMonthly;
+
+  /// No description provided for @cronRefWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week, Sunday at midnight'**
+  String get cronRefWeekly;
+
+  /// No description provided for @cronRefDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day at midnight'**
+  String get cronRefDaily;
+
+  /// No description provided for @cronRefHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Once an hour, at the start'**
+  String get cronRefHourly;
+
+  /// No description provided for @cronRefReboot.
+  ///
+  /// In en, this message translates to:
+  /// **'Run once at system startup'**
+  String get cronRefReboot;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

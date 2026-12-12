@@ -9,13 +9,13 @@ class CronExpressionController extends ChangeNotifier {
 
   String _input = '';
   List<DateTime> _nextRuns = [];
-  String _description = '';
-  String _error = '';
+  cron.CronSchedule? _schedule;
+  cron.CronParseException? _error;
 
   String get input => _input;
   List<DateTime> get nextRuns => _nextRuns;
-  String get description => _description;
-  String get error => _error;
+  cron.CronSchedule? get schedule => _schedule;
+  cron.CronParseException? get error => _error;
 
   CronExpressionController() {
     _compute();
@@ -36,24 +36,24 @@ class CronExpressionController extends ChangeNotifier {
   void _compute() {
     if (_input.trim().isEmpty) {
       _nextRuns = [];
-      _description = '';
-      _error = '';
+      _schedule = null;
+      _error = null;
       return;
     }
     try {
       _nextRuns = cron.nextRuns(_input, count: 10);
-      _description = cron.describeExpression(_input);
-      _error = '';
+      _schedule = cron.parseSchedule(_input);
+      _error = null;
     } on cron.CronParseException catch (e) {
       log.w('Invalid cron expression', error: e);
       _nextRuns = [];
-      _description = '';
-      _error = e.message;
+      _schedule = null;
+      _error = e;
     } catch (e, st) {
       log.e('Unexpected cron parse error', error: e, stackTrace: st);
       _nextRuns = [];
-      _description = '';
-      _error = 'Invalid expression';
+      _schedule = null;
+      _error = const cron.CronInvalidException();
     }
   }
 }
