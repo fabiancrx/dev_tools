@@ -97,7 +97,12 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
             Expanded(
               child: CodeEditorField(controller: _inputController, language: langBash, editorTheme: _theme),
             ),
-            ErrorText(_controller.error),
+            if (_controller.error case final error?)
+              ErrorText(switch (error) {
+                DockerParseError.noImage => context.l10n.dockerErrorNoImage,
+                DockerParseError.unterminatedQuote => context.l10n.dockerErrorQuote,
+                DockerParseError.other => context.l10n.dockerErrorOther,
+              }),
           ],
         ),
       ),

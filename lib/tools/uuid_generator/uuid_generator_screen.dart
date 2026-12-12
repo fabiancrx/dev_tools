@@ -41,7 +41,13 @@ class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
                       value: v,
                       groupValue: _controller.version,
                       onChanged: (_) => _controller.setVersion(v),
-                      title: Text(v.label),
+                      title: Text(
+                        '${v.label} (${switch (v) {
+                          UuidVersion.v1 => context.l10n.uuidTime,
+                          UuidVersion.v4 => context.l10n.uuidRandom,
+                          UuidVersion.v7 => context.l10n.uuidTimeOrdered,
+                        }})',
+                      ),
                     ),
                   ),
                   const Spacer(),

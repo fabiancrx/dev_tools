@@ -3,6 +3,7 @@ import 'dart:io' show Platform, exit;
 
 import 'package:dash_tools/common/clipboard_recognizer.dart';
 import 'package:dash_tools/common/platform_keys.dart';
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -61,16 +62,17 @@ class TrayService with TrayListener {
   }
 
   Future<void> _refreshMenu() async {
+    final l10n = systemL10n;
     await trayManager.setContextMenu(
       Menu(
         items: [
           MenuItem(
             key: 'show',
-            label: isGlobalHotkeySupported ? 'Show Dash Tools  (${PlatformKeys.toggleWindow})' : 'Show Dash Tools',
+            label: isGlobalHotkeySupported ? '${l10n.trayShow}  (${PlatformKeys.toggleWindow})' : l10n.trayShow,
           ),
-          MenuItem(key: 'transform', label: 'Transform clipboard with best-match tool'),
+          MenuItem(key: 'transform', label: l10n.trayTransform),
           MenuItem.separator(),
-          MenuItem(key: 'quit', label: 'Quit'),
+          MenuItem(key: 'quit', label: l10n.trayQuit),
         ],
       ),
     );
@@ -93,32 +95,33 @@ class TrayService with TrayListener {
   /// Reads the clipboard, picks the best tool, runs its [quickTransform],
   /// and writes the result back. Reports the outcome via [lastActionStatus].
   Future<void> transformClipboard() async {
+    final l10n = systemL10n;
     try {
       final text = await getClipboardContent();
       if (text == null || text.trim().isEmpty) {
-        lastActionStatus.value = 'Clipboard is empty';
+        lastActionStatus.value = l10n.trayClipboardEmpty;
         return;
       }
       final best = ClipboardRecognizer.detectBest(text);
       if (best == null) {
-        lastActionStatus.value = 'No tool matches the clipboard content';
+        lastActionStatus.value = l10n.trayNoMatch;
         return;
       }
       final transform = best.quickTransform;
       if (transform == null) {
-        lastActionStatus.value = '${best.id} has no one-shot transform — open it manually';
+        lastActionStatus.value = l10n.trayNoTransform(l10n.toolName(best.id));
         return;
       }
       final result = transform(text);
       if (result == null) {
-        lastActionStatus.value = '${best.id} could not process the input';
+        lastActionStatus.value = l10n.trayCouldNotProcess(l10n.toolName(best.id));
         return;
       }
       await pasteContentToClipboard(result);
-      lastActionStatus.value = 'Clipboard transformed via ${best.id}';
+      lastActionStatus.value = l10n.trayTransformed(l10n.toolName(best.id));
     } catch (e) {
       debugPrint('TrayService: transformClipboard failed: $e');
-      lastActionStatus.value = 'Clipboard transform failed';
+      lastActionStatus.value = l10n.trayFailed;
     }
   }
 

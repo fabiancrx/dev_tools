@@ -5,11 +5,7 @@ const _uuid = Uuid();
 enum UuidVersion { v1, v4, v7 }
 
 extension UuidVersionX on UuidVersion {
-  String get label => switch (this) {
-    UuidVersion.v1 => 'v1 (time)',
-    UuidVersion.v4 => 'v4 (random)',
-    UuidVersion.v7 => 'v7 (time-ordered)',
-  };
+  String get label => name;
 
   String generate() => switch (this) {
     UuidVersion.v1 => _uuid.v1(),

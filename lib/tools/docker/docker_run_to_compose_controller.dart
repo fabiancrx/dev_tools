@@ -7,11 +7,11 @@ import 'docker_run_to_compose.dart';
 class DockerRunToComposeController extends ChangeNotifier {
   String _input = '';
   String _output = '';
-  String _error = '';
+  DockerParseError? _error;
 
   String get input => _input;
   String get output => _output;
-  String get error => _error;
+  DockerParseError? get error => _error;
 
   void setInput(String value) {
     _input = value;
@@ -23,7 +23,7 @@ class DockerRunToComposeController extends ChangeNotifier {
   void _update() {
     if (_input.trim().isEmpty) {
       _output = '';
-      _error = '';
+      _error = null;
       notifyListeners();
       return;
     }
@@ -32,18 +32,18 @@ class DockerRunToComposeController extends ChangeNotifier {
       if (result.error != null) {
         log.w('docker run parse error', error: result.error);
         _output = '';
-        _error = result.error!;
+        _error = result.error;
       } else if (result.service == null) {
         _output = '';
-        _error = '';
+        _error = null;
       } else {
         _output = convertToCompose(result.service!);
-        _error = '';
+        _error = null;
       }
     } catch (e) {
       log.w('docker run conversion failed', error: e);
       _output = '';
-      _error = e.toString();
+      _error = DockerParseError.other;
     }
     notifyListeners();
   }

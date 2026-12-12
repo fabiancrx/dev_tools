@@ -1017,4 +1017,515 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cronRefReboot => 'Se ejecuta una vez al iniciar el sistema';
+
+  @override
+  String get jwtFieldAlg => 'Algoritmo';
+
+  @override
+  String get jwtFieldAlgHint =>
+      'RFC 7515 §4.1.1 — Algoritmo criptográfico que protege el JWS. Debe estar presente y el destinatario debe reconocerlo.';
+
+  @override
+  String get jwtFieldTyp => 'Tipo de token';
+
+  @override
+  String get jwtFieldTypHint =>
+      'RFC 7515 §4.1.9 — Tipo de medio del JWS completo; las aplicaciones lo usan para distinguir entre distintos tipos de objetos.';
+
+  @override
+  String get jwtFieldKid => 'ID de clave';
+
+  @override
+  String get jwtFieldKidHint =>
+      'RFC 7515 §4.1.4 — Indica qué clave protege el JWS; permite avisar a los destinatarios de un cambio de clave.';
+
+  @override
+  String get jwtFieldCty => 'Tipo de contenido';
+
+  @override
+  String get jwtFieldCtyHint =>
+      'RFC 7515 §4.1.10 — Tipo de medio del contenido protegido; vale \"JWT\" cuando se anidan tokens firmados o cifrados.';
+
+  @override
+  String get jwtFieldX5t => 'Huella SHA-1 X.509';
+
+  @override
+  String get jwtFieldX5tHint =>
+      'RFC 7515 §4.1.7 — Huella SHA-1 en Base64url de la codificación DER del certificado de firma X.509.';
+
+  @override
+  String get jwtFieldX5tS256 => 'Huella SHA-256 X.509';
+
+  @override
+  String get jwtFieldX5tS256Hint =>
+      'RFC 7515 §4.1.8 — Huella SHA-256 en Base64url de la codificación DER del certificado de firma X.509.';
+
+  @override
+  String get jwtFieldScope => 'Ámbito de OAuth 2.0';
+
+  @override
+  String get jwtFieldScopeHint =>
+      'RFC 6749 §3.3 — Cadenas separadas por espacios, sensibles a mayúsculas, que definen el acceso solicitado o concedido.';
+
+  @override
+  String get jwtFieldAzp => 'Parte autorizada';
+
+  @override
+  String get jwtFieldAzpHint =>
+      'OIDC Core §2 — ID de cliente de la parte a la que se emitió el ID Token. Obligatorio cuando la audiencia es distinta de la parte autorizada.';
+
+  @override
+  String get jwtFieldNonce => 'Nonce';
+
+  @override
+  String get jwtFieldNonceHint =>
+      'OIDC Core §2 — Asocia una sesión de cliente con un ID Token para mitigar ataques de repetición; se copia sin cambios de la solicitud de autenticación.';
+
+  @override
+  String get jwtFieldAtHash => 'Hash del token de acceso';
+
+  @override
+  String get jwtFieldAtHashHint =>
+      'OIDC Core §3.1.3.6 — Mitad izquierda del hash del token de acceso, en Base64url. El algoritmo de hash corresponde al parámetro alg del encabezado.';
+
+  @override
+  String get jwtFieldCHash => 'Hash del código';
+
+  @override
+  String get jwtFieldCHashHint =>
+      'OIDC Core §3.3.2.11 — Mitad izquierda del hash del código de autorización, en Base64url. El algoritmo de hash corresponde al parámetro alg del encabezado.';
+
+  @override
+  String get jwtFieldFullName => 'Nombre';
+
+  @override
+  String get jwtFieldFullNameHint =>
+      'Claim habitual de OIDC o personalizado — nombre completo del sujeto según el emisor.';
+
+  @override
+  String get jwtFieldEmail => 'Correo electrónico';
+
+  @override
+  String get jwtFieldEmailHint =>
+      'Claim habitual de OIDC o personalizado — correo electrónico del sujeto según el emisor.';
+
+  @override
+  String get jwtFieldRoles => 'Roles';
+
+  @override
+  String get jwtFieldRolesHint =>
+      'Claim personalizado — roles definidos por la aplicación. Ningún RFC lo define; su significado depende del emisor.';
+
+  @override
+  String get jwtClaimIssName => 'Emisor';
+
+  @override
+  String get jwtClaimSubName => 'Sujeto';
+
+  @override
+  String get jwtClaimAudName => 'Audiencia';
+
+  @override
+  String get jwtClaimExpName => 'Caducidad';
+
+  @override
+  String get jwtClaimNbfName => 'No antes de';
+
+  @override
+  String get jwtClaimIatName => 'Emitido el';
+
+  @override
+  String get jwtClaimJtiName => 'ID del JWT';
+
+  @override
+  String get jwtCustomClaim => 'Claim personalizado';
+
+  @override
+  String get jwtHeaderHint => 'Encabezado en Base64URL — algoritmo y tipo de token';
+
+  @override
+  String get jwtPayloadHint => 'Carga útil en Base64URL — tus claims';
+
+  @override
+  String get jwtSignatureHint => 'Firma criptográfica de encabezado.carga útil';
+
+  @override
+  String jwtAlgHmac(String hash) {
+    return 'HMAC con $hash — clave simétrica';
+  }
+
+  @override
+  String jwtAlgRsa(String hash) {
+    return 'RSA PKCS#1 con $hash — clave asimétrica';
+  }
+
+  @override
+  String jwtAlgEcdsa(String curve, String hash) {
+    return 'ECDSA con $curve y $hash — clave asimétrica';
+  }
+
+  @override
+  String jwtAlgPss(String hash) {
+    return 'RSA-PSS con $hash — clave asimétrica';
+  }
+
+  @override
+  String get jwtAlgNone => '⚠ Sin firma digital — inseguro, no lo uses nunca en producción';
+
+  @override
+  String jwtAlgOther(String alg) {
+    return 'Algoritmo: $alg';
+  }
+
+  @override
+  String get jwtSecretExample => 'tu-secreto-de-256-bits';
+
+  @override
+  String get regexRefCharacters => 'Caracteres';
+
+  @override
+  String get regexRefAnyCharacterExceptNewline => 'Cualquier carácter excepto salto de línea';
+
+  @override
+  String get regexRefCharacterRange => 'Rango de caracteres (de la A a la Z)';
+
+  @override
+  String get regexRefCharacterSet => 'Conjunto de caracteres (a, b o c)';
+
+  @override
+  String get regexRefNegatedSet => 'Conjunto negado (ni a, ni b, ni c)';
+
+  @override
+  String get regexRefDigit => 'Dígito  [0-9]';
+
+  @override
+  String get regexRefNonDigit => 'No es un dígito';
+
+  @override
+  String get regexRefWordCharacter => 'Carácter de palabra  [A-Za-z0-9_]';
+
+  @override
+  String get regexRefNonWordCharacter => 'No es un carácter de palabra';
+
+  @override
+  String get regexRefWhitespace => 'Espacios en blanco';
+
+  @override
+  String get regexRefNonWhitespace => 'No es un espacio en blanco';
+
+  @override
+  String get regexRefQuantifiers => 'Cuantificadores';
+
+  @override
+  String get regexRefZeroOrMoreGreedy => 'Cero o más (codicioso)';
+
+  @override
+  String get regexRefOneOrMoreGreedy => 'Uno o más (codicioso)';
+
+  @override
+  String get regexRefZeroOrOneGreedy => 'Cero o uno (codicioso)';
+
+  @override
+  String get regexRefExactly2 => 'Exactamente 2';
+
+  @override
+  String get regexRefAtLeast2 => 'Al menos 2';
+
+  @override
+  String get regexRefBetween2And5 => 'Entre 2 y 5';
+
+  @override
+  String get regexRefZeroOrMoreLazy => 'Cero o más (perezoso)';
+
+  @override
+  String get regexRefOneOrMoreLazy => 'Uno o más (perezoso)';
+
+  @override
+  String get regexRefZeroOrOneLazy => 'Cero o uno (perezoso)';
+
+  @override
+  String get regexRefAnchors => 'Anclas';
+
+  @override
+  String get regexRefStartOfString => 'Inicio del texto (o de línea en modo multilínea)';
+
+  @override
+  String get regexRefEndOfString => 'Fin del texto (o de línea en modo multilínea)';
+
+  @override
+  String get regexRefWordBoundary => 'Límite de palabra';
+
+  @override
+  String get regexRefNonWordBoundary => 'No es un límite de palabra';
+
+  @override
+  String get regexRefGroups => 'Grupos';
+
+  @override
+  String get regexRefCapturingGroup => 'Grupo de captura';
+
+  @override
+  String get regexRefNonCapturingGroup => 'Grupo sin captura';
+
+  @override
+  String get regexRefNamedCapturingGroup => 'Grupo de captura con nombre';
+
+  @override
+  String get regexRefBackreferenceToGroup1 => 'Referencia al grupo 1';
+
+  @override
+  String get regexRefNamedBackreference => 'Referencia por nombre';
+
+  @override
+  String get regexRefAlternation => 'Alternancia (a o b)';
+
+  @override
+  String get regexRefLookaround => 'Aserciones de contexto';
+
+  @override
+  String get regexRefPositiveLookahead => 'Va seguido de';
+
+  @override
+  String get regexRefNegativeLookahead => 'No va seguido de';
+
+  @override
+  String get regexRefPositiveLookbehind => 'Va precedido de';
+
+  @override
+  String get regexRefNegativeLookbehind => 'No va precedido de';
+
+  @override
+  String get regexRefTab => 'Tabulación';
+
+  @override
+  String get regexRefNewline => 'Salto de línea (LF)';
+
+  @override
+  String get regexRefCarriageReturn => 'Retorno de carro (CR)';
+
+  @override
+  String get regexRefFormFeed => 'Salto de página';
+
+  @override
+  String get regexRefNullCharacter => 'Carácter nulo';
+
+  @override
+  String get regexRefEscaping => 'Escape';
+
+  @override
+  String get regexRefLiteralDot => 'Punto literal';
+
+  @override
+  String get regexRefLiteralAsterisk => 'Asterisco literal';
+
+  @override
+  String get regexRefLiteralPlus => 'Signo más literal';
+
+  @override
+  String get regexRefLiteralQuestionMark => 'Signo de interrogación literal';
+
+  @override
+  String get regexRefLiteralParenthesis => 'Paréntesis literal';
+
+  @override
+  String get regexRefLiteralBracket => 'Corchete literal';
+
+  @override
+  String get regexRefLiteralBrace => 'Llave literal';
+
+  @override
+  String get regexRefLiteralBackslash => 'Barra invertida literal';
+
+  @override
+  String get regexRefLiteralCaret => 'Acento circunflejo literal';
+
+  @override
+  String get regexRefLiteralDollarSign => 'Signo de dólar literal';
+
+  @override
+  String get regexRefLiteralPipe => 'Barra vertical literal';
+
+  @override
+  String regexGroup(int n) {
+    return 'Grupo $n';
+  }
+
+  @override
+  String regexHint(String example) {
+    return 'p. ej. $example';
+  }
+
+  @override
+  String get timestampErrorInteger => 'No es un número entero válido';
+
+  @override
+  String get timestampErrorIso => 'No es una fecha ISO 8601 válida';
+
+  @override
+  String timestampAgo(String span) {
+    return 'hace $span';
+  }
+
+  @override
+  String timestampFromNow(String span) {
+    return 'dentro de $span';
+  }
+
+  @override
+  String timestampSeconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String timestampMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String timestampHours(int n) {
+    return '$n h';
+  }
+
+  @override
+  String timestampDays(int n) {
+    return '$n d';
+  }
+
+  @override
+  String timestampMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n meses', one: '1 mes');
+    return '$_temp0';
+  }
+
+  @override
+  String timestampYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n años', one: '1 año');
+    return '$_temp0';
+  }
+
+  @override
+  String get cityLosAngeles => 'Los Ángeles';
+
+  @override
+  String get cityNewYork => 'Nueva York';
+
+  @override
+  String get cityLondon => 'Londres';
+
+  @override
+  String get cityParis => 'París';
+
+  @override
+  String get cityMoscow => 'Moscú';
+
+  @override
+  String get cityIndia => 'India';
+
+  @override
+  String get citySingapore => 'Singapur';
+
+  @override
+  String get cityTokyo => 'Tokio';
+
+  @override
+  String get citySydney => 'Sídney';
+
+  @override
+  String get macErrorDatabase => 'No se pudo cargar la base de datos OUI';
+
+  @override
+  String get macErrorTooShort => 'Escribe al menos 6 dígitos hexadecimales (p. ej. 00:1A:2B o 001A2B)';
+
+  @override
+  String macErrorNotFound(String prefix) {
+    return 'El OUI $prefix no está en el registro MA-L';
+  }
+
+  @override
+  String get macInputHint => '00:1A:2B:3C:4D:5E o 001A2B';
+
+  @override
+  String get wifiOpen => 'Abierta';
+
+  @override
+  String get uuidTime => 'tiempo';
+
+  @override
+  String get uuidRandom => 'aleatorio';
+
+  @override
+  String get uuidTimeOrdered => 'cronológico';
+
+  @override
+  String get findNone => 'ninguno';
+
+  @override
+  String get findPrevious => 'Anterior';
+
+  @override
+  String get findNext => 'Siguiente';
+
+  @override
+  String get findClose => 'Cerrar';
+
+  @override
+  String get findReplace => 'Reemplazar';
+
+  @override
+  String get findReplaceAll => 'Reemplazar todo';
+
+  @override
+  String xmlParseErrorAt(int line, int col, String message) {
+    return 'Error de sintaxis en la línea $line, columna $col: $message';
+  }
+
+  @override
+  String xmlParseError(String message) {
+    return 'Error de sintaxis: $message';
+  }
+
+  @override
+  String get dockerErrorNoImage => 'No se encontró el nombre de la imagen en el comando';
+
+  @override
+  String get dockerErrorQuote => 'Hay una comilla sin cerrar en el comando';
+
+  @override
+  String get trayShow => 'Mostrar Dash Tools';
+
+  @override
+  String get trayTransform => 'Transformar el portapapeles con la mejor herramienta';
+
+  @override
+  String get trayQuit => 'Salir';
+
+  @override
+  String get trayClipboardEmpty => 'El portapapeles está vacío';
+
+  @override
+  String get trayNoMatch => 'Ninguna herramienta coincide con el contenido del portapapeles';
+
+  @override
+  String trayNoTransform(String tool) {
+    return '$tool no tiene transformación directa: ábrela manualmente';
+  }
+
+  @override
+  String trayCouldNotProcess(String tool) {
+    return '$tool no pudo procesar la entrada';
+  }
+
+  @override
+  String trayTransformed(String tool) {
+    return 'Portapapeles transformado con $tool';
+  }
+
+  @override
+  String get trayFailed => 'No se pudo transformar el portapapeles';
+
+  @override
+  String get dockerErrorOther => 'No se pudo convertir este comando';
+
+  @override
+  String get regexRefAnyWhitespace => 'Espacio en blanco (espacio, tabulación, salto de línea)';
 }

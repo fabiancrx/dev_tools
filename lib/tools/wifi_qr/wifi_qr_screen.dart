@@ -156,7 +156,11 @@ class _FormPanel extends StatelessWidget {
               const SizedBox(height: 8),
               SegmentedButton<WifiAuth>(
                 showSelectedIcon: false,
-                segments: WifiAuth.values.map((a) => ButtonSegment(value: a, label: Text(a.label))).toList(),
+                segments: [
+                  const ButtonSegment(value: WifiAuth.wpa, label: Text('WPA/WPA2')),
+                  const ButtonSegment(value: WifiAuth.wep, label: Text('WEP')),
+                  ButtonSegment(value: WifiAuth.nopass, label: Text(context.l10n.wifiOpen)),
+                ],
                 selected: {controller.auth},
                 onSelectionChanged: (s) => controller.setAuth(s.first),
               ),

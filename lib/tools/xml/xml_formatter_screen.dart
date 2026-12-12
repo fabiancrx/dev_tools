@@ -171,7 +171,7 @@ class _ParseErrorBanner extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              line > 0 ? 'Parse error at line $line, column $col: $message' : 'Parse error: $message',
+              line > 0 ? context.l10n.xmlParseErrorAt(line, col, message) : context.l10n.xmlParseError(message),
               style: TextStyle(fontSize: 12, color: scheme.onErrorContainer, fontFamily: 'monospace'),
             ),
           ),

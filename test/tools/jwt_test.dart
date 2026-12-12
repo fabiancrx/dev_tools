@@ -298,10 +298,10 @@ void main() {
       expect(JwtKnownField.fromKey(''), isNull);
     });
 
-    test('short and tooltip are non-empty for known fields', () {
-      final field = JwtKnownField.fromKey('alg')!;
-      expect(field.short, isNotEmpty);
-      expect(field.tooltip, isNotEmpty);
+    test('keys with characters an enum name cannot have are found', () {
+      expect(JwtKnownField.fromKey('x5t#S256'), JwtKnownField.x5tS256);
+      expect(JwtKnownField.fromKey('at_hash'), JwtKnownField.atHash);
+      expect(JwtKnownField.fromKey('name'), JwtKnownField.fullName);
     });
   });
 }

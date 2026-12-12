@@ -7,6 +7,10 @@ class TimezoneRow {
   const TimezoneRow({required this.label, required this.formatted});
 }
 
+enum RelativeUnit { seconds, minutes, hours, days, months, years }
+
+typedef RelativeTime = ({int amount, RelativeUnit unit, bool isFuture});
+
 class TimestampConversion {
   final int seconds;
   final int milliseconds;
@@ -15,7 +19,7 @@ class TimestampConversion {
   final String iso9075;
   final String rfc3339;
   final String rfc7231;
-  final String relativeDisplay;
+  final RelativeTime relative;
   final List<TimezoneRow> zones;
 
   const TimestampConversion({
@@ -26,7 +30,7 @@ class TimestampConversion {
     required this.iso9075,
     required this.rfc3339,
     required this.rfc7231,
-    required this.relativeDisplay,
+    required this.relative,
     required this.zones,
   });
 }
@@ -77,7 +81,7 @@ TimestampConversion _build(DateTime dt, int ms) => TimestampConversion(
   iso9075: _formatIso9075(dt),
   rfc3339: _formatRfc3339(dt),
   rfc7231: _formatRfc7231(dt),
-  relativeDisplay: _relativeTime(dt),
+  relative: _relativeTime(dt),
   zones: _displayZones.map(((String, String) z) {
     final tzdt = tz.TZDateTime.from(dt, tz.getLocation(z.$2));
     return TimezoneRow(label: z.$1, formatted: _formatZoneDateTime(tzdt));
@@ -138,14 +142,16 @@ String _formatRfc7231(DateTime dt) {
       '${d.second.toString().padLeft(2, '0')} GMT';
 }
 
-String _relativeTime(DateTime dt) {
+RelativeTime _relativeTime(DateTime dt) {
   final diff = DateTime.now().toUtc().difference(dt);
   final abs = diff.abs();
-  final suffix = diff.isNegative ? 'from now' : 'ago';
-  if (abs.inSeconds < 60) return '${abs.inSeconds}s $suffix';
-  if (abs.inMinutes < 60) return '${abs.inMinutes}m $suffix';
-  if (abs.inHours < 24) return '${abs.inHours}h $suffix';
-  if (abs.inDays < 30) return '${abs.inDays}d $suffix';
-  if (abs.inDays < 365) return '${abs.inDays ~/ 30}mo $suffix';
-  return '${abs.inDays ~/ 365}y $suffix';
+  final (amount, unit) = switch (abs) {
+    _ when abs.inSeconds < 60 => (abs.inSeconds, RelativeUnit.seconds),
+    _ when abs.inMinutes < 60 => (abs.inMinutes, RelativeUnit.minutes),
+    _ when abs.inHours < 24 => (abs.inHours, RelativeUnit.hours),
+    _ when abs.inDays < 30 => (abs.inDays, RelativeUnit.days),
+    _ when abs.inDays < 365 => (abs.inDays ~/ 30, RelativeUnit.months),
+    _ => (abs.inDays ~/ 365, RelativeUnit.years),
+  };
+  return (amount: amount, unit: unit, isFuture: diff.isNegative);
 }

@@ -81,7 +81,7 @@ class _LookupTab extends StatelessWidget {
                 focusNode: focus,
                 decoration: InputDecoration(
                   labelText: context.l10n.macInput,
-                  hintText: '00:1A:2B:3C:4D:5E or 001A2B',
+                  hintText: context.l10n.macInputHint,
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: ClearTextIcon(controller: tec, focusNode: focus),
                 ),
@@ -89,11 +89,15 @@ class _LookupTab extends StatelessWidget {
               const SizedBox(height: 16),
               if (controller.ouiState == OuiLoadState.loading)
                 const Center(child: CircularProgressIndicator())
-              else if (controller.lookupError.isNotEmpty)
+              else if (controller.lookupError case final error?)
                 _InfoCard(
                   icon: Icons.warning_amber_rounded,
                   color: Theme.of(context).colorScheme.error,
-                  title: controller.lookupError,
+                  title: switch (error) {
+                    OuiLookupError.databaseFailed => context.l10n.macErrorDatabase,
+                    OuiLookupError.tooShort => context.l10n.macErrorTooShort,
+                    OuiLookupError.notFound => context.l10n.macErrorNotFound(controller.lookupMatchedPrefix),
+                  },
                 )
               else if (controller.lookupVendor.isNotEmpty)
                 _ResultCard(prefix: controller.lookupMatchedPrefix, vendor: controller.lookupVendor),

@@ -1006,4 +1006,512 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cronRefReboot => 'Run once at system startup';
+
+  @override
+  String get jwtFieldAlg => 'Algorithm';
+
+  @override
+  String get jwtFieldAlgHint =>
+      'RFC 7515 §4.1.1 — Cryptographic algorithm used to secure the JWS. Must be present and understood by the recipient.';
+
+  @override
+  String get jwtFieldTyp => 'Token type';
+
+  @override
+  String get jwtFieldTypHint =>
+      'RFC 7515 §4.1.9 — Media type of the complete JWS; used by applications to disambiguate among different kinds of objects.';
+
+  @override
+  String get jwtFieldKid => 'Key ID';
+
+  @override
+  String get jwtFieldKidHint =>
+      'RFC 7515 §4.1.4 — Hints which key was used to secure the JWS; allows originators to signal key rotation to recipients.';
+
+  @override
+  String get jwtFieldCty => 'Content type';
+
+  @override
+  String get jwtFieldCtyHint =>
+      'RFC 7515 §4.1.10 — Media type of the secured payload content; set to \"JWT\" when nesting signed or encrypted tokens.';
+
+  @override
+  String get jwtFieldX5t => 'X.509 SHA-1 thumbprint';
+
+  @override
+  String get jwtFieldX5tHint =>
+      'RFC 7515 §4.1.7 — Base64url-encoded SHA-1 thumbprint of the DER encoding of the X.509 signing certificate.';
+
+  @override
+  String get jwtFieldX5tS256 => 'X.509 SHA-256 thumbprint';
+
+  @override
+  String get jwtFieldX5tS256Hint =>
+      'RFC 7515 §4.1.8 — Base64url-encoded SHA-256 thumbprint of the DER encoding of the X.509 signing certificate.';
+
+  @override
+  String get jwtFieldScope => 'OAuth 2.0 scope';
+
+  @override
+  String get jwtFieldScopeHint =>
+      'RFC 6749 §3.3 — Space-delimited, case-sensitive strings defining the range of access requested or granted.';
+
+  @override
+  String get jwtFieldAzp => 'Authorized party';
+
+  @override
+  String get jwtFieldAzpHint =>
+      'OIDC Core §2 — Client ID of the party the ID Token was issued to. Required when the audience differs from the authorized party.';
+
+  @override
+  String get jwtFieldNonce => 'Nonce';
+
+  @override
+  String get jwtFieldNonceHint =>
+      'OIDC Core §2 — Associates a client session with an ID Token to mitigate replay attacks; passed unmodified from the authentication request.';
+
+  @override
+  String get jwtFieldAtHash => 'Access token hash';
+
+  @override
+  String get jwtFieldAtHashHint =>
+      'OIDC Core §3.1.3.6 — Base64url encoding of the left-most half of the access token hash. Hash algorithm matches the alg header parameter.';
+
+  @override
+  String get jwtFieldCHash => 'Code hash';
+
+  @override
+  String get jwtFieldCHashHint =>
+      'OIDC Core §3.3.2.11 — Base64url encoding of the left-most half of the authorization code hash. Hash algorithm matches the alg header parameter.';
+
+  @override
+  String get jwtFieldFullName => 'Name';
+
+  @override
+  String get jwtFieldFullNameHint =>
+      'Common OIDC/custom claim — the subject\'s full display name as provided by the issuer.';
+
+  @override
+  String get jwtFieldEmail => 'Email';
+
+  @override
+  String get jwtFieldEmailHint => 'Common OIDC/custom claim — the subject\'s email address as provided by the issuer.';
+
+  @override
+  String get jwtFieldRoles => 'Roles';
+
+  @override
+  String get jwtFieldRolesHint =>
+      'Custom claim — application-defined role assignments. Not defined by any RFC; semantics are issuer-specific.';
+
+  @override
+  String get jwtClaimIssName => 'Issuer';
+
+  @override
+  String get jwtClaimSubName => 'Subject';
+
+  @override
+  String get jwtClaimAudName => 'Audience';
+
+  @override
+  String get jwtClaimExpName => 'Expiration';
+
+  @override
+  String get jwtClaimNbfName => 'Not before';
+
+  @override
+  String get jwtClaimIatName => 'Issued at';
+
+  @override
+  String get jwtClaimJtiName => 'JWT ID';
+
+  @override
+  String get jwtCustomClaim => 'Custom claim';
+
+  @override
+  String get jwtHeaderHint => 'Base64URL encoded header — algorithm & token type';
+
+  @override
+  String get jwtPayloadHint => 'Base64URL encoded payload — your claims';
+
+  @override
+  String get jwtSignatureHint => 'Cryptographic signature of header.payload';
+
+  @override
+  String jwtAlgHmac(String hash) {
+    return 'HMAC with $hash — symmetric key';
+  }
+
+  @override
+  String jwtAlgRsa(String hash) {
+    return 'RSA PKCS#1 with $hash — asymmetric key';
+  }
+
+  @override
+  String jwtAlgEcdsa(String curve, String hash) {
+    return 'ECDSA with $curve and $hash — asymmetric key';
+  }
+
+  @override
+  String jwtAlgPss(String hash) {
+    return 'RSA-PSS with $hash — asymmetric key';
+  }
+
+  @override
+  String get jwtAlgNone => '⚠ No digital signature — insecure, never use in production';
+
+  @override
+  String jwtAlgOther(String alg) {
+    return 'Algorithm: $alg';
+  }
+
+  @override
+  String get jwtSecretExample => 'your-256-bit-secret';
+
+  @override
+  String get regexRefCharacters => 'Characters';
+
+  @override
+  String get regexRefAnyCharacterExceptNewline => 'Any character except newline';
+
+  @override
+  String get regexRefCharacterRange => 'Character range (A to Z)';
+
+  @override
+  String get regexRefCharacterSet => 'Character set (a, b, or c)';
+
+  @override
+  String get regexRefNegatedSet => 'Negated set (not a, b, or c)';
+
+  @override
+  String get regexRefDigit => 'Digit  [0-9]';
+
+  @override
+  String get regexRefNonDigit => 'Non-digit';
+
+  @override
+  String get regexRefWordCharacter => 'Word character  [A-Za-z0-9_]';
+
+  @override
+  String get regexRefNonWordCharacter => 'Non-word character';
+
+  @override
+  String get regexRefWhitespace => 'Whitespace';
+
+  @override
+  String get regexRefNonWhitespace => 'Non-whitespace';
+
+  @override
+  String get regexRefQuantifiers => 'Quantifiers';
+
+  @override
+  String get regexRefZeroOrMoreGreedy => 'Zero or more (greedy)';
+
+  @override
+  String get regexRefOneOrMoreGreedy => 'One or more (greedy)';
+
+  @override
+  String get regexRefZeroOrOneGreedy => 'Zero or one (greedy)';
+
+  @override
+  String get regexRefExactly2 => 'Exactly 2';
+
+  @override
+  String get regexRefAtLeast2 => 'At least 2';
+
+  @override
+  String get regexRefBetween2And5 => 'Between 2 and 5';
+
+  @override
+  String get regexRefZeroOrMoreLazy => 'Zero or more (lazy)';
+
+  @override
+  String get regexRefOneOrMoreLazy => 'One or more (lazy)';
+
+  @override
+  String get regexRefZeroOrOneLazy => 'Zero or one (lazy)';
+
+  @override
+  String get regexRefAnchors => 'Anchors';
+
+  @override
+  String get regexRefStartOfString => 'Start of string (or line in multiline mode)';
+
+  @override
+  String get regexRefEndOfString => 'End of string (or line in multiline mode)';
+
+  @override
+  String get regexRefWordBoundary => 'Word boundary';
+
+  @override
+  String get regexRefNonWordBoundary => 'Non-word boundary';
+
+  @override
+  String get regexRefGroups => 'Groups';
+
+  @override
+  String get regexRefCapturingGroup => 'Capturing group';
+
+  @override
+  String get regexRefNonCapturingGroup => 'Non-capturing group';
+
+  @override
+  String get regexRefNamedCapturingGroup => 'Named capturing group';
+
+  @override
+  String get regexRefBackreferenceToGroup1 => 'Backreference to group 1';
+
+  @override
+  String get regexRefNamedBackreference => 'Named backreference';
+
+  @override
+  String get regexRefAlternation => 'Alternation (a or b)';
+
+  @override
+  String get regexRefLookaround => 'Lookaround';
+
+  @override
+  String get regexRefPositiveLookahead => 'Positive lookahead';
+
+  @override
+  String get regexRefNegativeLookahead => 'Negative lookahead';
+
+  @override
+  String get regexRefPositiveLookbehind => 'Positive lookbehind';
+
+  @override
+  String get regexRefNegativeLookbehind => 'Negative lookbehind';
+
+  @override
+  String get regexRefTab => 'Tab';
+
+  @override
+  String get regexRefNewline => 'Newline (LF)';
+
+  @override
+  String get regexRefCarriageReturn => 'Carriage return (CR)';
+
+  @override
+  String get regexRefFormFeed => 'Form feed';
+
+  @override
+  String get regexRefNullCharacter => 'Null character';
+
+  @override
+  String get regexRefEscaping => 'Escaping';
+
+  @override
+  String get regexRefLiteralDot => 'Literal dot';
+
+  @override
+  String get regexRefLiteralAsterisk => 'Literal asterisk';
+
+  @override
+  String get regexRefLiteralPlus => 'Literal plus';
+
+  @override
+  String get regexRefLiteralQuestionMark => 'Literal question mark';
+
+  @override
+  String get regexRefLiteralParenthesis => 'Literal parenthesis';
+
+  @override
+  String get regexRefLiteralBracket => 'Literal bracket';
+
+  @override
+  String get regexRefLiteralBrace => 'Literal brace';
+
+  @override
+  String get regexRefLiteralBackslash => 'Literal backslash';
+
+  @override
+  String get regexRefLiteralCaret => 'Literal caret';
+
+  @override
+  String get regexRefLiteralDollarSign => 'Literal dollar sign';
+
+  @override
+  String get regexRefLiteralPipe => 'Literal pipe';
+
+  @override
+  String regexGroup(int n) {
+    return 'Group $n';
+  }
+
+  @override
+  String regexHint(String example) {
+    return 'e.g. $example';
+  }
+
+  @override
+  String get timestampErrorInteger => 'Not a valid integer';
+
+  @override
+  String get timestampErrorIso => 'Not a valid ISO 8601 date';
+
+  @override
+  String timestampAgo(String span) {
+    return '$span ago';
+  }
+
+  @override
+  String timestampFromNow(String span) {
+    return '$span from now';
+  }
+
+  @override
+  String timestampSeconds(int n) {
+    return '${n}s';
+  }
+
+  @override
+  String timestampMinutes(int n) {
+    return '${n}m';
+  }
+
+  @override
+  String timestampHours(int n) {
+    return '${n}h';
+  }
+
+  @override
+  String timestampDays(int n) {
+    return '${n}d';
+  }
+
+  @override
+  String timestampMonths(int n) {
+    return '${n}mo';
+  }
+
+  @override
+  String timestampYears(int n) {
+    return '${n}y';
+  }
+
+  @override
+  String get cityLosAngeles => 'Los Angeles';
+
+  @override
+  String get cityNewYork => 'New York';
+
+  @override
+  String get cityLondon => 'London';
+
+  @override
+  String get cityParis => 'Paris';
+
+  @override
+  String get cityMoscow => 'Moscow';
+
+  @override
+  String get cityIndia => 'India';
+
+  @override
+  String get citySingapore => 'Singapore';
+
+  @override
+  String get cityTokyo => 'Tokyo';
+
+  @override
+  String get citySydney => 'Sydney';
+
+  @override
+  String get macErrorDatabase => 'OUI database failed to load';
+
+  @override
+  String get macErrorTooShort => 'Enter at least 6 hex digits (e.g. 00:1A:2B or 001A2B)';
+
+  @override
+  String macErrorNotFound(String prefix) {
+    return 'OUI $prefix not found in MA-L registry';
+  }
+
+  @override
+  String get macInputHint => '00:1A:2B:3C:4D:5E or 001A2B';
+
+  @override
+  String get wifiOpen => 'Open';
+
+  @override
+  String get uuidTime => 'time';
+
+  @override
+  String get uuidRandom => 'random';
+
+  @override
+  String get uuidTimeOrdered => 'time-ordered';
+
+  @override
+  String get findNone => 'none';
+
+  @override
+  String get findPrevious => 'Previous';
+
+  @override
+  String get findNext => 'Next';
+
+  @override
+  String get findClose => 'Close';
+
+  @override
+  String get findReplace => 'Replace';
+
+  @override
+  String get findReplaceAll => 'Replace All';
+
+  @override
+  String xmlParseErrorAt(int line, int col, String message) {
+    return 'Parse error at line $line, column $col: $message';
+  }
+
+  @override
+  String xmlParseError(String message) {
+    return 'Parse error: $message';
+  }
+
+  @override
+  String get dockerErrorNoImage => 'No image name found in the command';
+
+  @override
+  String get dockerErrorQuote => 'Unterminated quote in command';
+
+  @override
+  String get trayShow => 'Show Dash Tools';
+
+  @override
+  String get trayTransform => 'Transform clipboard with best-match tool';
+
+  @override
+  String get trayQuit => 'Quit';
+
+  @override
+  String get trayClipboardEmpty => 'Clipboard is empty';
+
+  @override
+  String get trayNoMatch => 'No tool matches the clipboard content';
+
+  @override
+  String trayNoTransform(String tool) {
+    return '$tool has no one-shot transform — open it manually';
+  }
+
+  @override
+  String trayCouldNotProcess(String tool) {
+    return '$tool could not process the input';
+  }
+
+  @override
+  String trayTransformed(String tool) {
+    return 'Clipboard transformed via $tool';
+  }
+
+  @override
+  String get trayFailed => 'Clipboard transform failed';
+
+  @override
+  String get dockerErrorOther => 'This command could not be converted';
+
+  @override
+  String get regexRefAnyWhitespace => 'Whitespace (space, tab, newline)';
 }

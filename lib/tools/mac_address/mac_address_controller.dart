@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 
 import 'mac_address.dart';
 
+enum OuiLookupError { databaseFailed, tooShort, notFound }
+
 enum OuiLoadState { idle, loading, ready, error }
 
 class MacAddressController extends ChangeNotifier {
@@ -15,7 +17,7 @@ class MacAddressController extends ChangeNotifier {
   String lookupInput = '';
   String lookupVendor = '';
   String lookupMatchedPrefix = '';
-  String lookupError = '';
+  OuiLookupError? lookupError;
 
   // --- OUI database ---
   OuiLoadState _ouiState = OuiLoadState.idle;
@@ -48,14 +50,14 @@ class MacAddressController extends ChangeNotifier {
     if (lookupInput.trim().isEmpty) {
       lookupVendor = '';
       lookupMatchedPrefix = '';
-      lookupError = '';
+      lookupError = null;
       notifyListeners();
       return;
     }
 
     if (_ouiState == OuiLoadState.idle) await _loadOui();
     if (_ouiState == OuiLoadState.error) {
-      lookupError = 'OUI database failed to load';
+      lookupError = OuiLookupError.databaseFailed;
       notifyListeners();
       return;
     }
@@ -65,7 +67,7 @@ class MacAddressController extends ChangeNotifier {
     if (prefix == null) {
       lookupVendor = '';
       lookupMatchedPrefix = '';
-      lookupError = 'Enter at least 6 hex digits (e.g. 00:1A:2B or 001A2B)';
+      lookupError = OuiLookupError.tooShort;
       notifyListeners();
       return;
     }
@@ -74,11 +76,11 @@ class MacAddressController extends ChangeNotifier {
     if (vendor == null) {
       lookupVendor = '';
       lookupMatchedPrefix = prefix;
-      lookupError = 'OUI $prefix not found in MA-L registry';
+      lookupError = OuiLookupError.notFound;
     } else {
       lookupVendor = vendor;
       lookupMatchedPrefix = prefix;
-      lookupError = '';
+      lookupError = null;
     }
     notifyListeners();
   }

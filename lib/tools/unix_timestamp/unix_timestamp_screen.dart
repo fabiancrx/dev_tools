@@ -2,6 +2,7 @@ import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/unix_timestamp/unix_timestamp.dart';
 import 'package:dash_tools/tools/unix_timestamp/unix_timestamp_controller.dart';
+import 'package:dash_tools/tools/unix_timestamp/unix_timestamp_l10n.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:dash_tools/widgets/copyable_value.dart';
@@ -117,7 +118,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
             ListenableBuilder(
               listenable: _controller,
               builder: (_, _) {
-                if (_controller.error.isNotEmpty) return ErrorText(_controller.error);
+                if (_controller.error case final error?) return ErrorText(context.l10n.timestampError(error));
                 final c = _controller.conversion;
                 if (c == null) return const SizedBox.shrink();
                 return Column(
@@ -141,7 +142,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                             const Divider(height: 16),
                             CopyableValue(label: context.l10n.timestampMilliseconds, value: c.milliseconds.toString()),
                             const Divider(height: 16),
-                            CopyableValue(label: context.l10n.timestampRelative, value: c.relativeDisplay),
+                            CopyableValue(label: context.l10n.timestampRelative, value: context.l10n.relativeTime(c.relative)),
                           ],
                         ),
                       ),
@@ -162,7 +163,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                             const Divider(height: 16),
                             for (final (i, zone) in c.zones.indexed) ...[
                               if (i > 0) const Divider(height: 16),
-                              CopyableValue(label: zone.label, value: zone.formatted),
+                              CopyableValue(label: context.l10n.zoneName(zone.label), value: zone.formatted),
                             ],
                           ],
                         ),

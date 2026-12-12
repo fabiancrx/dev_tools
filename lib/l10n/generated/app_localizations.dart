@@ -1927,6 +1927,912 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run once at system startup'**
   String get cronRefReboot;
+
+  /// No description provided for @jwtFieldAlg.
+  ///
+  /// In en, this message translates to:
+  /// **'Algorithm'**
+  String get jwtFieldAlg;
+
+  /// No description provided for @jwtFieldAlgHint.
+  ///
+  /// In en, this message translates to:
+  /// **'RFC 7515 §4.1.1 — Cryptographic algorithm used to secure the JWS. Must be present and understood by the recipient.'**
+  String get jwtFieldAlgHint;
+
+  /// No description provided for @jwtFieldTyp.
+  ///
+  /// In en, this message translates to:
+  /// **'Token type'**
+  String get jwtFieldTyp;
+
+  /// No description provided for @jwtFieldTypHint.
+  ///
+  /// In en, this message translates to:
+  /// **'RFC 7515 §4.1.9 — Media type of the complete JWS; used by applications to disambiguate among different kinds of objects.'**
+  String get jwtFieldTypHint;
+
+  /// No description provided for @jwtFieldKid.
+  ///
+  /// In en, this message translates to:
+  /// **'Key ID'**
+  String get jwtFieldKid;
+
+  /// No description provided for @jwtFieldKidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'RFC 7515 §4.1.4 — Hints which key was used to secure the JWS; allows originators to signal key rotation to recipients.'**
+  String get jwtFieldKidHint;
+
+  /// No description provided for @jwtFieldCty.
+  ///
+  /// In en, this message translates to:
+  /// **'Content type'**
+  String get jwtFieldCty;
+
+  /// No description provided for @jwtFieldCtyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'RFC 7515 §4.1.10 — Media type of the secured payload content; set to \"JWT\" when nesting signed or encrypted tokens.'**
+  String get jwtFieldCtyHint;
+
+  /// No description provided for @jwtFieldX5t.
+  ///
+  /// In en, this message translates to:
+  /// **'X.509 SHA-1 thumbprint'**
+  String get jwtFieldX5t;
+
+  /// No description provided for @jwtFieldX5tHint.
+  ///
+  /// In en, this message translates to:
+  /// **'RFC 7515 §4.1.7 — Base64url-encoded SHA-1 thumbprint of the DER encoding of the X.509 signing certificate.'**
+  String get jwtFieldX5tHint;
+
+  /// No description provided for @jwtFieldX5tS256.
+  ///
+  /// In en, this message translates to:
+  /// **'X.509 SHA-256 thumbprint'**
+  String get jwtFieldX5tS256;
+
+  /// No description provided for @jwtFieldX5tS256Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'RFC 7515 §4.1.8 — Base64url-encoded SHA-256 thumbprint of the DER encoding of the X.509 signing certificate.'**
+  String get jwtFieldX5tS256Hint;
+
+  /// No description provided for @jwtFieldScope.
+  ///
+  /// In en, this message translates to:
+  /// **'OAuth 2.0 scope'**
+  String get jwtFieldScope;
+
+  /// No description provided for @jwtFieldScopeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'RFC 6749 §3.3 — Space-delimited, case-sensitive strings defining the range of access requested or granted.'**
+  String get jwtFieldScopeHint;
+
+  /// No description provided for @jwtFieldAzp.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorized party'**
+  String get jwtFieldAzp;
+
+  /// No description provided for @jwtFieldAzpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'OIDC Core §2 — Client ID of the party the ID Token was issued to. Required when the audience differs from the authorized party.'**
+  String get jwtFieldAzpHint;
+
+  /// No description provided for @jwtFieldNonce.
+  ///
+  /// In en, this message translates to:
+  /// **'Nonce'**
+  String get jwtFieldNonce;
+
+  /// No description provided for @jwtFieldNonceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'OIDC Core §2 — Associates a client session with an ID Token to mitigate replay attacks; passed unmodified from the authentication request.'**
+  String get jwtFieldNonceHint;
+
+  /// No description provided for @jwtFieldAtHash.
+  ///
+  /// In en, this message translates to:
+  /// **'Access token hash'**
+  String get jwtFieldAtHash;
+
+  /// No description provided for @jwtFieldAtHashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'OIDC Core §3.1.3.6 — Base64url encoding of the left-most half of the access token hash. Hash algorithm matches the alg header parameter.'**
+  String get jwtFieldAtHashHint;
+
+  /// No description provided for @jwtFieldCHash.
+  ///
+  /// In en, this message translates to:
+  /// **'Code hash'**
+  String get jwtFieldCHash;
+
+  /// No description provided for @jwtFieldCHashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'OIDC Core §3.3.2.11 — Base64url encoding of the left-most half of the authorization code hash. Hash algorithm matches the alg header parameter.'**
+  String get jwtFieldCHashHint;
+
+  /// No description provided for @jwtFieldFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get jwtFieldFullName;
+
+  /// No description provided for @jwtFieldFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Common OIDC/custom claim — the subject\'s full display name as provided by the issuer.'**
+  String get jwtFieldFullNameHint;
+
+  /// No description provided for @jwtFieldEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get jwtFieldEmail;
+
+  /// No description provided for @jwtFieldEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Common OIDC/custom claim — the subject\'s email address as provided by the issuer.'**
+  String get jwtFieldEmailHint;
+
+  /// No description provided for @jwtFieldRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get jwtFieldRoles;
+
+  /// No description provided for @jwtFieldRolesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom claim — application-defined role assignments. Not defined by any RFC; semantics are issuer-specific.'**
+  String get jwtFieldRolesHint;
+
+  /// No description provided for @jwtClaimIssName.
+  ///
+  /// In en, this message translates to:
+  /// **'Issuer'**
+  String get jwtClaimIssName;
+
+  /// No description provided for @jwtClaimSubName.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get jwtClaimSubName;
+
+  /// No description provided for @jwtClaimAudName.
+  ///
+  /// In en, this message translates to:
+  /// **'Audience'**
+  String get jwtClaimAudName;
+
+  /// No description provided for @jwtClaimExpName.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiration'**
+  String get jwtClaimExpName;
+
+  /// No description provided for @jwtClaimNbfName.
+  ///
+  /// In en, this message translates to:
+  /// **'Not before'**
+  String get jwtClaimNbfName;
+
+  /// No description provided for @jwtClaimIatName.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued at'**
+  String get jwtClaimIatName;
+
+  /// No description provided for @jwtClaimJtiName.
+  ///
+  /// In en, this message translates to:
+  /// **'JWT ID'**
+  String get jwtClaimJtiName;
+
+  /// No description provided for @jwtCustomClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom claim'**
+  String get jwtCustomClaim;
+
+  /// No description provided for @jwtHeaderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64URL encoded header — algorithm & token type'**
+  String get jwtHeaderHint;
+
+  /// No description provided for @jwtPayloadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64URL encoded payload — your claims'**
+  String get jwtPayloadHint;
+
+  /// No description provided for @jwtSignatureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cryptographic signature of header.payload'**
+  String get jwtSignatureHint;
+
+  /// No description provided for @jwtAlgHmac.
+  ///
+  /// In en, this message translates to:
+  /// **'HMAC with {hash} — symmetric key'**
+  String jwtAlgHmac(String hash);
+
+  /// No description provided for @jwtAlgRsa.
+  ///
+  /// In en, this message translates to:
+  /// **'RSA PKCS#1 with {hash} — asymmetric key'**
+  String jwtAlgRsa(String hash);
+
+  /// No description provided for @jwtAlgEcdsa.
+  ///
+  /// In en, this message translates to:
+  /// **'ECDSA with {curve} and {hash} — asymmetric key'**
+  String jwtAlgEcdsa(String curve, String hash);
+
+  /// No description provided for @jwtAlgPss.
+  ///
+  /// In en, this message translates to:
+  /// **'RSA-PSS with {hash} — asymmetric key'**
+  String jwtAlgPss(String hash);
+
+  /// No description provided for @jwtAlgNone.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠ No digital signature — insecure, never use in production'**
+  String get jwtAlgNone;
+
+  /// No description provided for @jwtAlgOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Algorithm: {alg}'**
+  String jwtAlgOther(String alg);
+
+  /// No description provided for @jwtSecretExample.
+  ///
+  /// In en, this message translates to:
+  /// **'your-256-bit-secret'**
+  String get jwtSecretExample;
+
+  /// No description provided for @regexRefCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get regexRefCharacters;
+
+  /// No description provided for @regexRefAnyCharacterExceptNewline.
+  ///
+  /// In en, this message translates to:
+  /// **'Any character except newline'**
+  String get regexRefAnyCharacterExceptNewline;
+
+  /// No description provided for @regexRefCharacterRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Character range (A to Z)'**
+  String get regexRefCharacterRange;
+
+  /// No description provided for @regexRefCharacterSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Character set (a, b, or c)'**
+  String get regexRefCharacterSet;
+
+  /// No description provided for @regexRefNegatedSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Negated set (not a, b, or c)'**
+  String get regexRefNegatedSet;
+
+  /// No description provided for @regexRefDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit  [0-9]'**
+  String get regexRefDigit;
+
+  /// No description provided for @regexRefNonDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-digit'**
+  String get regexRefNonDigit;
+
+  /// No description provided for @regexRefWordCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Word character  [A-Za-z0-9_]'**
+  String get regexRefWordCharacter;
+
+  /// No description provided for @regexRefNonWordCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-word character'**
+  String get regexRefNonWordCharacter;
+
+  /// No description provided for @regexRefWhitespace.
+  ///
+  /// In en, this message translates to:
+  /// **'Whitespace'**
+  String get regexRefWhitespace;
+
+  /// No description provided for @regexRefNonWhitespace.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-whitespace'**
+  String get regexRefNonWhitespace;
+
+  /// No description provided for @regexRefQuantifiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantifiers'**
+  String get regexRefQuantifiers;
+
+  /// No description provided for @regexRefZeroOrMoreGreedy.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero or more (greedy)'**
+  String get regexRefZeroOrMoreGreedy;
+
+  /// No description provided for @regexRefOneOrMoreGreedy.
+  ///
+  /// In en, this message translates to:
+  /// **'One or more (greedy)'**
+  String get regexRefOneOrMoreGreedy;
+
+  /// No description provided for @regexRefZeroOrOneGreedy.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero or one (greedy)'**
+  String get regexRefZeroOrOneGreedy;
+
+  /// No description provided for @regexRefExactly2.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly 2'**
+  String get regexRefExactly2;
+
+  /// No description provided for @regexRefAtLeast2.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 2'**
+  String get regexRefAtLeast2;
+
+  /// No description provided for @regexRefBetween2And5.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 2 and 5'**
+  String get regexRefBetween2And5;
+
+  /// No description provided for @regexRefZeroOrMoreLazy.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero or more (lazy)'**
+  String get regexRefZeroOrMoreLazy;
+
+  /// No description provided for @regexRefOneOrMoreLazy.
+  ///
+  /// In en, this message translates to:
+  /// **'One or more (lazy)'**
+  String get regexRefOneOrMoreLazy;
+
+  /// No description provided for @regexRefZeroOrOneLazy.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero or one (lazy)'**
+  String get regexRefZeroOrOneLazy;
+
+  /// No description provided for @regexRefAnchors.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchors'**
+  String get regexRefAnchors;
+
+  /// No description provided for @regexRefStartOfString.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of string (or line in multiline mode)'**
+  String get regexRefStartOfString;
+
+  /// No description provided for @regexRefEndOfString.
+  ///
+  /// In en, this message translates to:
+  /// **'End of string (or line in multiline mode)'**
+  String get regexRefEndOfString;
+
+  /// No description provided for @regexRefWordBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'Word boundary'**
+  String get regexRefWordBoundary;
+
+  /// No description provided for @regexRefNonWordBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-word boundary'**
+  String get regexRefNonWordBoundary;
+
+  /// No description provided for @regexRefGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get regexRefGroups;
+
+  /// No description provided for @regexRefCapturingGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Capturing group'**
+  String get regexRefCapturingGroup;
+
+  /// No description provided for @regexRefNonCapturingGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-capturing group'**
+  String get regexRefNonCapturingGroup;
+
+  /// No description provided for @regexRefNamedCapturingGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Named capturing group'**
+  String get regexRefNamedCapturingGroup;
+
+  /// No description provided for @regexRefBackreferenceToGroup1.
+  ///
+  /// In en, this message translates to:
+  /// **'Backreference to group 1'**
+  String get regexRefBackreferenceToGroup1;
+
+  /// No description provided for @regexRefNamedBackreference.
+  ///
+  /// In en, this message translates to:
+  /// **'Named backreference'**
+  String get regexRefNamedBackreference;
+
+  /// No description provided for @regexRefAlternation.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternation (a or b)'**
+  String get regexRefAlternation;
+
+  /// No description provided for @regexRefLookaround.
+  ///
+  /// In en, this message translates to:
+  /// **'Lookaround'**
+  String get regexRefLookaround;
+
+  /// No description provided for @regexRefPositiveLookahead.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive lookahead'**
+  String get regexRefPositiveLookahead;
+
+  /// No description provided for @regexRefNegativeLookahead.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative lookahead'**
+  String get regexRefNegativeLookahead;
+
+  /// No description provided for @regexRefPositiveLookbehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive lookbehind'**
+  String get regexRefPositiveLookbehind;
+
+  /// No description provided for @regexRefNegativeLookbehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative lookbehind'**
+  String get regexRefNegativeLookbehind;
+
+  /// No description provided for @regexRefTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Tab'**
+  String get regexRefTab;
+
+  /// No description provided for @regexRefNewline.
+  ///
+  /// In en, this message translates to:
+  /// **'Newline (LF)'**
+  String get regexRefNewline;
+
+  /// No description provided for @regexRefCarriageReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Carriage return (CR)'**
+  String get regexRefCarriageReturn;
+
+  /// No description provided for @regexRefFormFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Form feed'**
+  String get regexRefFormFeed;
+
+  /// No description provided for @regexRefNullCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Null character'**
+  String get regexRefNullCharacter;
+
+  /// No description provided for @regexRefEscaping.
+  ///
+  /// In en, this message translates to:
+  /// **'Escaping'**
+  String get regexRefEscaping;
+
+  /// No description provided for @regexRefLiteralDot.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal dot'**
+  String get regexRefLiteralDot;
+
+  /// No description provided for @regexRefLiteralAsterisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal asterisk'**
+  String get regexRefLiteralAsterisk;
+
+  /// No description provided for @regexRefLiteralPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal plus'**
+  String get regexRefLiteralPlus;
+
+  /// No description provided for @regexRefLiteralQuestionMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal question mark'**
+  String get regexRefLiteralQuestionMark;
+
+  /// No description provided for @regexRefLiteralParenthesis.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal parenthesis'**
+  String get regexRefLiteralParenthesis;
+
+  /// No description provided for @regexRefLiteralBracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal bracket'**
+  String get regexRefLiteralBracket;
+
+  /// No description provided for @regexRefLiteralBrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal brace'**
+  String get regexRefLiteralBrace;
+
+  /// No description provided for @regexRefLiteralBackslash.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal backslash'**
+  String get regexRefLiteralBackslash;
+
+  /// No description provided for @regexRefLiteralCaret.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal caret'**
+  String get regexRefLiteralCaret;
+
+  /// No description provided for @regexRefLiteralDollarSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal dollar sign'**
+  String get regexRefLiteralDollarSign;
+
+  /// No description provided for @regexRefLiteralPipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Literal pipe'**
+  String get regexRefLiteralPipe;
+
+  /// No description provided for @regexGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {n}'**
+  String regexGroup(int n);
+
+  /// No description provided for @regexHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {example}'**
+  String regexHint(String example);
+
+  /// No description provided for @timestampErrorInteger.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid integer'**
+  String get timestampErrorInteger;
+
+  /// No description provided for @timestampErrorIso.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid ISO 8601 date'**
+  String get timestampErrorIso;
+
+  /// No description provided for @timestampAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{span} ago'**
+  String timestampAgo(String span);
+
+  /// No description provided for @timestampFromNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{span} from now'**
+  String timestampFromNow(String span);
+
+  /// No description provided for @timestampSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}s'**
+  String timestampSeconds(int n);
+
+  /// No description provided for @timestampMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m'**
+  String timestampMinutes(int n);
+
+  /// No description provided for @timestampHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h'**
+  String timestampHours(int n);
+
+  /// No description provided for @timestampDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d'**
+  String timestampDays(int n);
+
+  /// No description provided for @timestampMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}mo'**
+  String timestampMonths(int n);
+
+  /// No description provided for @timestampYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}y'**
+  String timestampYears(int n);
+
+  /// No description provided for @cityLosAngeles.
+  ///
+  /// In en, this message translates to:
+  /// **'Los Angeles'**
+  String get cityLosAngeles;
+
+  /// No description provided for @cityNewYork.
+  ///
+  /// In en, this message translates to:
+  /// **'New York'**
+  String get cityNewYork;
+
+  /// No description provided for @cityLondon.
+  ///
+  /// In en, this message translates to:
+  /// **'London'**
+  String get cityLondon;
+
+  /// No description provided for @cityParis.
+  ///
+  /// In en, this message translates to:
+  /// **'Paris'**
+  String get cityParis;
+
+  /// No description provided for @cityMoscow.
+  ///
+  /// In en, this message translates to:
+  /// **'Moscow'**
+  String get cityMoscow;
+
+  /// No description provided for @cityIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'India'**
+  String get cityIndia;
+
+  /// No description provided for @citySingapore.
+  ///
+  /// In en, this message translates to:
+  /// **'Singapore'**
+  String get citySingapore;
+
+  /// No description provided for @cityTokyo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokyo'**
+  String get cityTokyo;
+
+  /// No description provided for @citySydney.
+  ///
+  /// In en, this message translates to:
+  /// **'Sydney'**
+  String get citySydney;
+
+  /// No description provided for @macErrorDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'OUI database failed to load'**
+  String get macErrorDatabase;
+
+  /// No description provided for @macErrorTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least 6 hex digits (e.g. 00:1A:2B or 001A2B)'**
+  String get macErrorTooShort;
+
+  /// No description provided for @macErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'OUI {prefix} not found in MA-L registry'**
+  String macErrorNotFound(String prefix);
+
+  /// No description provided for @macInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'00:1A:2B:3C:4D:5E or 001A2B'**
+  String get macInputHint;
+
+  /// No description provided for @wifiOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get wifiOpen;
+
+  /// No description provided for @uuidTime.
+  ///
+  /// In en, this message translates to:
+  /// **'time'**
+  String get uuidTime;
+
+  /// No description provided for @uuidRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'random'**
+  String get uuidRandom;
+
+  /// No description provided for @uuidTimeOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'time-ordered'**
+  String get uuidTimeOrdered;
+
+  /// No description provided for @findNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get findNone;
+
+  /// No description provided for @findPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get findPrevious;
+
+  /// No description provided for @findNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get findNext;
+
+  /// No description provided for @findClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get findClose;
+
+  /// No description provided for @findReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get findReplace;
+
+  /// No description provided for @findReplaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace All'**
+  String get findReplaceAll;
+
+  /// No description provided for @xmlParseErrorAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Parse error at line {line}, column {col}: {message}'**
+  String xmlParseErrorAt(int line, int col, String message);
+
+  /// No description provided for @xmlParseError.
+  ///
+  /// In en, this message translates to:
+  /// **'Parse error: {message}'**
+  String xmlParseError(String message);
+
+  /// No description provided for @dockerErrorNoImage.
+  ///
+  /// In en, this message translates to:
+  /// **'No image name found in the command'**
+  String get dockerErrorNoImage;
+
+  /// No description provided for @dockerErrorQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Unterminated quote in command'**
+  String get dockerErrorQuote;
+
+  /// No description provided for @trayShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Dash Tools'**
+  String get trayShow;
+
+  /// No description provided for @trayTransform.
+  ///
+  /// In en, this message translates to:
+  /// **'Transform clipboard with best-match tool'**
+  String get trayTransform;
+
+  /// No description provided for @trayQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get trayQuit;
+
+  /// No description provided for @trayClipboardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard is empty'**
+  String get trayClipboardEmpty;
+
+  /// No description provided for @trayNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No tool matches the clipboard content'**
+  String get trayNoMatch;
+
+  /// No description provided for @trayNoTransform.
+  ///
+  /// In en, this message translates to:
+  /// **'{tool} has no one-shot transform — open it manually'**
+  String trayNoTransform(String tool);
+
+  /// No description provided for @trayCouldNotProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'{tool} could not process the input'**
+  String trayCouldNotProcess(String tool);
+
+  /// No description provided for @trayTransformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard transformed via {tool}'**
+  String trayTransformed(String tool);
+
+  /// No description provided for @trayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Clipboard transform failed'**
+  String get trayFailed;
+
+  /// No description provided for @dockerErrorOther.
+  ///
+  /// In en, this message translates to:
+  /// **'This command could not be converted'**
+  String get dockerErrorOther;
+
+  /// No description provided for @regexRefAnyWhitespace.
+  ///
+  /// In en, this message translates to:
+  /// **'Whitespace (space, tab, newline)'**
+  String get regexRefAnyWhitespace;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

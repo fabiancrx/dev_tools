@@ -63,7 +63,9 @@ class DockerService {
   });
 }
 
-typedef DockerParseResult = ({DockerService? service, String? error});
+enum DockerParseError { noImage, unterminatedQuote, other }
+
+typedef DockerParseResult = ({DockerService? service, DockerParseError? error});
 
 /// Parses a `docker run` command string into a [DockerService].
 DockerParseResult parseDockerRun(String input) {
@@ -73,8 +75,8 @@ DockerParseResult parseDockerRun(String input) {
   List<String> tokens;
   try {
     tokens = _tokenizeShell(trimmed);
-  } on FormatException catch (e) {
-    return (service: null, error: e.message);
+  } on FormatException {
+    return (service: null, error: DockerParseError.unterminatedQuote);
   }
 
   if (tokens.isEmpty) return (service: null, error: null);
@@ -261,7 +263,7 @@ DockerParseResult parseDockerRun(String input) {
   }
 
   if (image == null) {
-    return (service: null, error: 'No image name found in the command');
+    return (service: null, error: DockerParseError.noImage);
   }
 
   return (

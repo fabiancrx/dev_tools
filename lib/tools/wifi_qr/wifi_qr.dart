@@ -1,12 +1,6 @@
 enum WifiAuth { wpa, wep, nopass }
 
 extension WifiAuthX on WifiAuth {
-  String get label => switch (this) {
-    WifiAuth.wpa => 'WPA/WPA2',
-    WifiAuth.wep => 'WEP',
-    WifiAuth.nopass => 'Open',
-  };
-
   String get _code => switch (this) {
     WifiAuth.wpa => 'WPA',
     WifiAuth.wep => 'WEP',

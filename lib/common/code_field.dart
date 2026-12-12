@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:code_forge/code_forge.dart';
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 class ContextMenuItemWidget extends PopupMenuItem<void> implements PreferredSizeWidget {
@@ -84,7 +85,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
 
   Widget _buildFindInputView(BuildContext context) {
     final bool hasMatches = controller.matchCount > 0;
-    final String result = hasMatches ? '${controller.currentMatchIndex + 1}/${controller.matchCount}' : 'none';
+    final String result = hasMatches ? '${controller.currentMatchIndex + 1}/${controller.matchCount}' : context.l10n.findNone;
     return Row(
       children: [
         SizedBox(
@@ -130,14 +131,14 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
               _buildIconButton(
                 onPressed: hasMatches ? controller.previous : null,
                 icon: Icons.arrow_upward,
-                tooltip: 'Previous',
+                tooltip: context.l10n.findPrevious,
               ),
               _buildIconButton(
                 onPressed: hasMatches ? controller.next : null,
                 icon: Icons.arrow_downward,
-                tooltip: 'Next',
+                tooltip: context.l10n.findNext,
               ),
-              _buildIconButton(onPressed: () => controller.isActive = false, icon: Icons.close, tooltip: 'Close'),
+              _buildIconButton(onPressed: () => controller.isActive = false, icon: Icons.close, tooltip: context.l10n.findClose),
             ],
           ),
         ),
@@ -158,11 +159,11 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
             focusNode: controller.replaceInputFocusNode,
           ),
         ),
-        _buildIconButton(onPressed: hasMatches ? controller.replace : null, icon: Icons.done, tooltip: 'Replace'),
+        _buildIconButton(onPressed: hasMatches ? controller.replace : null, icon: Icons.done, tooltip: context.l10n.findReplace),
         _buildIconButton(
           onPressed: hasMatches ? controller.replaceAll : null,
           icon: Icons.done_all,
-          tooltip: 'Replace All',
+          tooltip: context.l10n.findReplaceAll,
         ),
       ],
     );

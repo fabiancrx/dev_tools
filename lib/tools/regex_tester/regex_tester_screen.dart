@@ -165,7 +165,7 @@ class _PatternSection extends StatelessWidget {
               style: const TextStyle(fontFamily: 'monospace'),
               decoration: InputDecoration(
                 labelText: context.l10n.regexPattern,
-                hintText: r'e.g. \b\w+\b',
+                hintText: context.l10n.regexHint(r'\b\w+\b'),
                 errorText: error,
                 prefixText: '/',
                 suffixText: '/',
@@ -334,7 +334,7 @@ class _MatchTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   for (int i = 0; i < match.groups.length; i++)
                     Text(
-                      'Group ${i + 1}: ${match.groups[i] ?? '(null)'}',
+                      '${context.l10n.regexGroup(i + 1)}: ${match.groups[i] ?? '(null)'}',
                       style: TextStyle(fontSize: 12, fontFamily: 'monospace', color: scheme.onSurfaceVariant),
                     ),
                 ],
@@ -355,10 +355,11 @@ class _CheatsheetPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sections = _cheatsheetSections(context.l10n);
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: 16),
-      itemCount: _cheatsheetSections.length,
-      itemBuilder: (context, i) => _SectionTile(section: _cheatsheetSections[i]),
+      itemCount: sections.length,
+      itemBuilder: (context, i) => _SectionTile(section: sections[i]),
     );
   }
 }
@@ -414,69 +415,69 @@ class _CheatsheetSection {
   final List<(String, String)> entries;
 }
 
-const _cheatsheetSections = [
-  _CheatsheetSection('Characters', [
-    ('.', 'Any character except newline'),
-    ('[A-Z]', 'Character range (A to Z)'),
-    ('[abc]', 'Character set (a, b, or c)'),
-    ('[^abc]', 'Negated set (not a, b, or c)'),
-    (r'\d', 'Digit  [0-9]'),
-    (r'\D', 'Non-digit'),
-    (r'\w', 'Word character  [A-Za-z0-9_]'),
-    (r'\W', 'Non-word character'),
-    (r'\s', 'Whitespace (space, tab, newline)'),
-    (r'\S', 'Non-whitespace'),
+List<_CheatsheetSection> _cheatsheetSections(AppLocalizations l10n) => [
+  _CheatsheetSection(l10n.regexRefCharacters, [
+    ('.', l10n.regexRefAnyCharacterExceptNewline),
+    ('[A-Z]', l10n.regexRefCharacterRange),
+    ('[abc]', l10n.regexRefCharacterSet),
+    ('[^abc]', l10n.regexRefNegatedSet),
+    (r'\d', l10n.regexRefDigit),
+    (r'\D', l10n.regexRefNonDigit),
+    (r'\w', l10n.regexRefWordCharacter),
+    (r'\W', l10n.regexRefNonWordCharacter),
+    (r'\s', l10n.regexRefAnyWhitespace),
+    (r'\S', l10n.regexRefNonWhitespace),
   ]),
-  _CheatsheetSection('Quantifiers', [
-    ('a*', 'Zero or more (greedy)'),
-    ('a+', 'One or more (greedy)'),
-    ('a?', 'Zero or one (greedy)'),
-    ('a{2}', 'Exactly 2'),
-    ('a{2,}', 'At least 2'),
-    ('a{2,5}', 'Between 2 and 5'),
-    ('a*?', 'Zero or more (lazy)'),
-    ('a+?', 'One or more (lazy)'),
-    ('a??', 'Zero or one (lazy)'),
+  _CheatsheetSection(l10n.regexRefQuantifiers, [
+    ('a*', l10n.regexRefZeroOrMoreGreedy),
+    ('a+', l10n.regexRefOneOrMoreGreedy),
+    ('a?', l10n.regexRefZeroOrOneGreedy),
+    ('a{2}', l10n.regexRefExactly2),
+    ('a{2,}', l10n.regexRefAtLeast2),
+    ('a{2,5}', l10n.regexRefBetween2And5),
+    ('a*?', l10n.regexRefZeroOrMoreLazy),
+    ('a+?', l10n.regexRefOneOrMoreLazy),
+    ('a??', l10n.regexRefZeroOrOneLazy),
   ]),
-  _CheatsheetSection('Anchors', [
-    ('^', 'Start of string (or line in multiline mode)'),
-    (r'$', 'End of string (or line in multiline mode)'),
-    (r'\b', 'Word boundary'),
-    (r'\B', 'Non-word boundary'),
+  _CheatsheetSection(l10n.regexRefAnchors, [
+    ('^', l10n.regexRefStartOfString),
+    (r'$', l10n.regexRefEndOfString),
+    (r'\b', l10n.regexRefWordBoundary),
+    (r'\B', l10n.regexRefNonWordBoundary),
   ]),
-  _CheatsheetSection('Groups', [
-    ('(abc)', 'Capturing group'),
-    ('(?:abc)', 'Non-capturing group'),
-    ('(?<name>abc)', 'Named capturing group'),
-    (r'\1', 'Backreference to group 1'),
-    (r'\k<name>', 'Named backreference'),
-    ('a|b', 'Alternation (a or b)'),
+  _CheatsheetSection(l10n.regexRefGroups, [
+    ('(abc)', l10n.regexRefCapturingGroup),
+    ('(?:abc)', l10n.regexRefNonCapturingGroup),
+    ('(?<name>abc)', l10n.regexRefNamedCapturingGroup),
+    (r'\1', l10n.regexRefBackreferenceToGroup1),
+    (r'\k<name>', l10n.regexRefNamedBackreference),
+    ('a|b', l10n.regexRefAlternation),
   ]),
-  _CheatsheetSection('Lookaround', [
-    ('(?=abc)', 'Positive lookahead'),
-    ('(?!abc)', 'Negative lookahead'),
-    ('(?<=abc)', 'Positive lookbehind'),
-    ('(?<!abc)', 'Negative lookbehind'),
+  _CheatsheetSection(l10n.regexRefLookaround, [
+    ('(?=abc)', l10n.regexRefPositiveLookahead),
+    ('(?!abc)', l10n.regexRefNegativeLookahead),
+    ('(?<=abc)', l10n.regexRefPositiveLookbehind),
+    ('(?<!abc)', l10n.regexRefNegativeLookbehind),
   ]),
-  _CheatsheetSection('Whitespace', [
-    (r'\t', 'Tab'),
-    (r'\n', 'Newline (LF)'),
-    (r'\r', 'Carriage return (CR)'),
-    (r'\f', 'Form feed'),
-    (r'\0', 'Null character'),
+  _CheatsheetSection(l10n.regexRefWhitespace, [
+    (r'\t', l10n.regexRefTab),
+    (r'\n', l10n.regexRefNewline),
+    (r'\r', l10n.regexRefCarriageReturn),
+    (r'\f', l10n.regexRefFormFeed),
+    (r'\0', l10n.regexRefNullCharacter),
   ]),
-  _CheatsheetSection('Escaping', [
-    (r'\.', 'Literal dot'),
-    (r'\*', 'Literal asterisk'),
-    (r'\+', 'Literal plus'),
-    (r'\?', 'Literal question mark'),
-    (r'\(', 'Literal parenthesis'),
-    (r'\[', 'Literal bracket'),
-    (r'\{', 'Literal brace'),
-    (r'\\', 'Literal backslash'),
-    (r'\^', 'Literal caret'),
-    (r'\$', 'Literal dollar sign'),
-    (r'\|', 'Literal pipe'),
+  _CheatsheetSection(l10n.regexRefEscaping, [
+    (r'\.', l10n.regexRefLiteralDot),
+    (r'\*', l10n.regexRefLiteralAsterisk),
+    (r'\+', l10n.regexRefLiteralPlus),
+    (r'\?', l10n.regexRefLiteralQuestionMark),
+    (r'\(', l10n.regexRefLiteralParenthesis),
+    (r'\[', l10n.regexRefLiteralBracket),
+    (r'\{', l10n.regexRefLiteralBrace),
+    (r'\\', l10n.regexRefLiteralBackslash),
+    (r'\^', l10n.regexRefLiteralCaret),
+    (r'\$', l10n.regexRefLiteralDollarSign),
+    (r'\|', l10n.regexRefLiteralPipe),
   ]),
 ];
 

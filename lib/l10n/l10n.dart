@@ -7,6 +7,15 @@ extension AppLocalizationsX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
 
+/// Strings for code that runs outside the widget tree, like the tray. Picks the
+/// language the same way [WidgetsApp] does.
+AppLocalizations get systemL10n => lookupAppLocalizations(
+  basicLocaleListResolution(
+    WidgetsBinding.instance.platformDispatcher.locales,
+    AppLocalizations.supportedLocales,
+  ),
+);
+
 extension AppLocalizationsToolsX on AppLocalizations {
   String toolName(String id) => switch (id) {
     'base64_text' => toolBase64Name,

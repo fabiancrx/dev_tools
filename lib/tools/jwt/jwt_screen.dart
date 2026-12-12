@@ -4,6 +4,7 @@ import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/json/json_formatter.dart';
 import 'package:dash_tools/tools/jwt/jwt_controller.dart';
+import 'package:dash_tools/tools/jwt/jwt_l10n.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
 import 'package:dash_tools/widgets/flex_action_bar.dart';
 import 'package:dash_tools/widgets/time_remaining.dart';
@@ -406,11 +407,11 @@ class _ColorLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _LegendDot(color: _headerColor, label: context.l10n.jwtHeader, tooltip: 'Base64URL encoded header — algorithm & token type'),
+        _LegendDot(color: _headerColor, label: context.l10n.jwtHeader, tooltip: context.l10n.jwtHeaderHint),
         const SizedBox(width: 16),
-        _LegendDot(color: _payloadColor, label: context.l10n.jwtPayload, tooltip: 'Base64URL encoded payload — your claims'),
+        _LegendDot(color: _payloadColor, label: context.l10n.jwtPayload, tooltip: context.l10n.jwtPayloadHint),
         const SizedBox(width: 16),
-        _LegendDot(color: _signatureColor, label: context.l10n.jwtSignature, tooltip: 'Cryptographic signature of header.payload'),
+        _LegendDot(color: _signatureColor, label: context.l10n.jwtSignature, tooltip: context.l10n.jwtSignatureHint),
       ],
     );
   }
@@ -516,30 +517,13 @@ class _AlgorithmPill extends StatelessWidget {
 
   const _AlgorithmPill({required this.alg});
 
-  String get _tooltip => switch (alg.toUpperCase()) {
-    'HS256' => 'HMAC with SHA-256 — symmetric key',
-    'HS384' => 'HMAC with SHA-384 — symmetric key',
-    'HS512' => 'HMAC with SHA-512 — symmetric key',
-    'RS256' => 'RSA PKCS#1 with SHA-256 — asymmetric key',
-    'RS384' => 'RSA PKCS#1 with SHA-384 — asymmetric key',
-    'RS512' => 'RSA PKCS#1 with SHA-512 — asymmetric key',
-    'ES256' => 'ECDSA with P-256 and SHA-256 — asymmetric key',
-    'ES384' => 'ECDSA with P-384 and SHA-384 — asymmetric key',
-    'ES512' => 'ECDSA with P-521 and SHA-512 — asymmetric key',
-    'PS256' => 'RSA-PSS with SHA-256 — asymmetric key',
-    'PS384' => 'RSA-PSS with SHA-384 — asymmetric key',
-    'PS512' => 'RSA-PSS with SHA-512 — asymmetric key',
-    'NONE' || 'none' => '⚠ No digital signature — insecure, never use in production',
-    _ => 'Algorithm: $alg',
-  };
-
   @override
   Widget build(BuildContext context) {
     final isInsecure = alg.toLowerCase() == 'none';
     final color = isInsecure ? Theme.of(context).colorScheme.error : Theme.of(context).colorScheme.outline;
 
     return Tooltip(
-      message: _tooltip,
+      message: context.l10n.jwtAlgorithmHint(alg),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         decoration: BoxDecoration(
@@ -577,7 +561,7 @@ class _SignatureSection extends StatelessWidget {
           children: [
             TextField(
               controller: secretTec,
-              decoration: InputDecoration(label: Text(l10n.jwtSecret), hintText: 'your-256-bit-secret'),
+              decoration: InputDecoration(label: Text(l10n.jwtSecret), hintText: l10n.jwtSecretExample),
             ),
             const SizedBox(height: 8),
             Tooltip(
@@ -653,7 +637,7 @@ class _EncodeTab extends StatelessWidget {
                           children: [
                             TextField(
                               controller: secretTec,
-                              decoration: InputDecoration(label: Text(l10n.jwtSecret), hintText: 'your-256-bit-secret'),
+                              decoration: InputDecoration(label: Text(l10n.jwtSecret), hintText: l10n.jwtSecretExample),
                             ),
                             const SizedBox(height: 8),
                             Row(
@@ -900,8 +884,12 @@ class _BreakdownEntry extends StatelessWidget {
     final claim = JwtRegisteredClaims.fromKey(key);
     final knownField = JwtKnownField.fromKey(key);
     final displayValue = claim != null ? claim.process(entry) : entry.value.toString();
-    final shortDesc = claim?.shortDescription ?? knownField?.short ?? 'Custom claim';
-    final tooltipMsg = claim != null ? claim.description(context.l10n) : knownField?.tooltip;
+    final l10n = context.l10n;
+    final (shortDesc, tooltipMsg) = switch ((claim, knownField)) {
+      (final claim?, _) => (l10n.jwtClaimName(claim), claim.description(l10n)),
+      (_, final field?) => (l10n.jwtFieldName(field), l10n.jwtFieldHint(field)),
+      _ => (l10n.jwtCustomClaim, null),
+    };
     final cs = Theme.of(context).colorScheme;
 
     return Padding(
@@ -954,15 +942,5 @@ extension JwtRegisteredClaimsX on JwtRegisteredClaims {
     JwtRegisteredClaims.iat => l10n.jwtClaimIat,
     JwtRegisteredClaims.jti => l10n.jwtClaimJti,
     JwtRegisteredClaims.aud => l10n.jwtClaimAud,
-  };
-
-  String get shortDescription => switch (this) {
-    JwtRegisteredClaims.iss => 'Issuer',
-    JwtRegisteredClaims.sub => 'Subject',
-    JwtRegisteredClaims.aud => 'Audience',
-    JwtRegisteredClaims.exp => 'Expiration',
-    JwtRegisteredClaims.nbf => 'Not before',
-    JwtRegisteredClaims.iat => 'Issued at',
-    JwtRegisteredClaims.jti => 'JWT ID',
   };
 }
