@@ -31,7 +31,7 @@ const qrGradients = <LinearGradient>[
 class QrCodeController extends ChangeNotifier {
   static const sample = 'https://example.com';
 
-  String _input = sample;
+  String _input = AppSettings.instance.sampleOnFirstOpen ? sample : '';
   int _errorCorrectionLevel = QrErrorCorrectLevel.M;
   QrShapeType _shapeType = QrShapeType.smooth;
   double _roundFactor = 1.0;

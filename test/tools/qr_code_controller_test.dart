@@ -1,3 +1,4 @@
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/tools/qr_code/qr_code_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +19,15 @@ void main() {
     test('starts with sample input and builds QrImage', () {
       expect(controller.input, QrCodeController.sample);
       expect(controller.qrImage, isNotNull);
+    });
+
+    test('starts empty when example input is turned off', () async {
+      await AppSettings.instance.setSampleOnFirstOpen(false);
+      addTearDown(() => AppSettings.instance.setSampleOnFirstOpen(true));
+      final controller = QrCodeController();
+      addTearDown(controller.dispose);
+      expect(controller.input, isEmpty);
+      expect(controller.qrImage, isNull);
     });
 
     test('setInput with non-empty value builds QrImage', () {
