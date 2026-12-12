@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dash_tools/tools/jwt/jwt_controller.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,6 +93,94 @@ void main() {
       controller.setSecret(_knownSecret);
       controller.setSecret('');
       expect(controller.signatureValid, isNull);
+    });
+  });
+
+  // The badge answers "was this signed with this secret?", nothing else.
+  group('JwtController — signature is judged on its own', () {
+    late JwtController controller;
+
+    setUp(() => controller = JwtController()..clear());
+    tearDown(() => controller.dispose());
+
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+
+    test('expired token signed with the right secret is valid', () {
+      controller.setToken(_buildToken(payload: {'exp': now - 1000}));
+      controller.setSecret(_knownSecret);
+      expect(controller.signatureValid, isTrue);
+    });
+
+    test('not-yet-valid token signed with the right secret is valid', () {
+      controller.setToken(_buildToken(payload: {'nbf': now + 1000}));
+      controller.setSecret(_knownSecret);
+      expect(controller.signatureValid, isTrue);
+    });
+
+    test('token with another typ (e.g. at+jwt) is valid', () {
+      controller.setToken(JWT({'a': 1}, header: {'alg': 'HS256', 'typ': 'at+jwt'}).sign(SecretKey(_knownSecret)));
+      controller.setSecret(_knownSecret);
+      expect(controller.signatureValid, isTrue);
+    });
+
+    test('asymmetric token is unverifiable rather than invalid', () {
+      String part(Object o) => base64Url.encode(utf8.encode(jsonEncode(o))).replaceAll('=', '');
+      controller.setToken('${part({'alg': 'RS256', 'typ': 'JWT'})}.${part({'a': 1})}.c2ln');
+      controller.setSecret(_knownSecret);
+      expect(controller.jwt, isNotNull);
+      expect(controller.signatureValid, isNull);
+    });
+
+    test('base64 secret may be binary, URL-safe and unpadded', () {
+      final standard = base64.encode(List.generate(32, (i) => 255 - i));
+      final urlSafe = base64Url.encode(base64.decode(standard)).replaceAll('=', '');
+      controller.setToken(JWT({'a': 1}).sign(SecretKey(standard, isBase64Encoded: true)));
+      controller.setBase64Secret(true);
+      for (final secret in [standard, urlSafe]) {
+        controller.setSecret(secret);
+        expect(controller.signatureValid, isTrue, reason: secret);
+      }
+    });
+  });
+
+  group('JwtController — encoder signs what the editors show', () {
+    late JwtController controller;
+
+    setUp(() => controller = JwtController()..setSecret(_knownSecret));
+    tearDown(() => controller.dispose());
+
+    test('custom header fields reach the token', () {
+      controller.setHeaderJson('{"alg":"HS256","typ":"JWT","kid":"key-1"}');
+      expect(JWT.decode(controller.encodedResult).header!['kid'], 'key-1');
+    });
+
+    test('iat is kept, not replaced with the current time', () {
+      controller.setPayloadJson('{"iat":1516239022}');
+      expect(JWT.decode(controller.encodedResult).payload['iat'], 1516239022);
+    });
+
+    test('alg typed in the header is used and reflected in the dropdown', () {
+      controller.setHeaderJson('{"alg":"HS512"}');
+      expect(controller.algorithm, 'HS512');
+      expect(JWT.verify(controller.encodedResult, SecretKey(_knownSecret), checkHeaderType: false), isNotNull);
+    });
+
+    test('unsupported alg is an error, not a mislabelled token', () {
+      controller.setHeaderJson('{"alg":"RS256"}');
+      expect(controller.encodedResult, isEmpty);
+      expect(controller.encodeError, contains('RS256'));
+    });
+
+    test('changing the secret re-signs the token', () {
+      controller.setSecret('another');
+      expect(JWT.tryVerify(controller.encodedResult, SecretKey('another')), isNotNull);
+    });
+
+    test('base64 secret signs with the decoded bytes', () {
+      final secret = base64.encode(List.generate(32, (i) => 255 - i));
+      controller.setBase64Secret(true);
+      controller.setSecret(secret);
+      expect(JWT.tryVerify(controller.encodedResult, SecretKey(secret, isBase64Encoded: true)), isNotNull);
     });
   });
 

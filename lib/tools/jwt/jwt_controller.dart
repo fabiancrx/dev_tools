@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dash_tools/common/app_logger.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
+import 'package:dash_tools/tools/jwt/jwt.dart';
 import 'package:flutter/foundation.dart';
 
 class JwtController extends ChangeNotifier {
@@ -46,16 +47,19 @@ class JwtController extends ChangeNotifier {
 
   void setSecret(String value) {
     _secret = value;
-    _signatureValid = null;
-    if (_secret.isNotEmpty && _jwt != null) _verifySignature();
-    notifyListeners();
+    _onSecretChanged();
   }
 
   void setBase64Secret(bool value) {
     _isBase64Secret = value;
+    _onSecretChanged();
+  }
+
+  // Both tabs share the secret, so the generated token depends on it too.
+  void _onSecretChanged() {
     _signatureValid = null;
-    if (_secret.isNotEmpty && _jwt != null) _verifySignature();
-    notifyListeners();
+    if (_jwt != null) _verifySignature();
+    _encode();
   }
 
   void _verifySignature() {
@@ -63,15 +67,7 @@ class JwtController extends ChangeNotifier {
       _signatureValid = null;
       return;
     }
-    try {
-      final key = _isBase64Secret
-          ? SecretKey(utf8.decode(base64Url.decode(base64Url.normalize(_secret))))
-          : SecretKey(_secret);
-      JWT.verify(_token, key);
-      _signatureValid = true;
-    } catch (_) {
-      _signatureValid = false;
-    }
+    _signatureValid = verifyJwtSignature(_token, _secret, isBase64Secret: _isBase64Secret);
   }
 
   // ── Encode state ──────────────────────────────────────────────────────────
@@ -82,7 +78,7 @@ class JwtController extends ChangeNotifier {
   String _encodeError = '';
   String _algorithm = 'HS256';
 
-  static const supportedAlgorithms = ['HS256', 'HS384', 'HS512'];
+  static const supportedAlgorithms = hmacAlgorithms;
 
   String get headerJson => _headerJson;
   String get payloadJson => _payloadJson;
@@ -110,6 +106,7 @@ class JwtController extends ChangeNotifier {
 
   void setHeaderJson(String value) {
     _headerJson = value;
+    _syncAlgorithm();
     _encode();
   }
 
@@ -130,11 +127,22 @@ class JwtController extends ChangeNotifier {
     try {
       _headerJson = const JsonEncoder.withIndent('  ').convert(_jwt!.header ?? {});
       _payloadJson = const JsonEncoder.withIndent('  ').convert(_jwt!.payload);
+      _syncAlgorithm();
       _encode();
     } catch (e, st) {
       log.e('Failed to copy JWT claims to encoder', error: e, stackTrace: st);
     }
     notifyListeners();
+  }
+
+  // Keeps the dropdown on the header's `alg`, which is what gets signed.
+  void _syncAlgorithm() {
+    try {
+      final header = jsonDecode(_headerJson);
+      if (header case {'alg': final String alg} when supportedAlgorithms.contains(alg)) _algorithm = alg;
+    } on FormatException {
+      // Mid-edit; _encode reports it.
+    }
   }
 
   void _updateHeaderAlg() {
@@ -155,14 +163,12 @@ class JwtController extends ChangeNotifier {
       return;
     }
     try {
-      final payload = jsonDecode(_payloadJson);
-      final jwt = JWT(payload);
-      _encodedResult = jwt.sign(SecretKey(_secret), algorithm: JWTAlgorithm.fromName(_algorithm));
+      _encodedResult = signJwt(_headerJson, _payloadJson, _secret, isBase64Secret: _isBase64Secret);
       _encodeError = '';
     } catch (e) {
       log.w('JWT encode failed', error: e);
       _encodedResult = '';
-      _encodeError = e.toString();
+      _encodeError = e is FormatException ? e.message : e.toString();
     }
     notifyListeners();
   }
@@ -198,6 +204,7 @@ class JwtController extends ChangeNotifier {
 
   void clearEncode() {
     _headerJson = '{\n  "alg": "HS256",\n  "typ": "JWT"\n}';
+    _algorithm = 'HS256';
     _payloadJson = '{\n  "sub": "",\n  "iat": 0\n}';
     _encodedResult = '';
     _encodeError = '';
