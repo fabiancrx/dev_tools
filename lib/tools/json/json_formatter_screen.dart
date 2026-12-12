@@ -30,6 +30,8 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   final _cache = CachedInput(_kCacheKey);
   final _outputController = CodeForgeController();
   final _queryController = TextEditingController();
+
+  /// The user's document while the editor shows a query result instead.
   String? _savedJson;
   bool _queryError = false;
   bool _hasError = false;
@@ -60,7 +62,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
 
   void _onOutput() {
     _clearError();
-    _cache.save(_outputController.text);
+    if (_savedJson == null) _cache.save(_outputController.text);
   }
 
   void _onSettingsChanged() => setState(() {});
@@ -129,11 +131,15 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
       _clearQuery();
       return;
     }
-    _savedJson ??= _outputController.text;
+    final document = _savedJson ?? _outputController.text;
     try {
-      final result = _controller.queryJson(_savedJson!, expr);
+      final result = _controller.queryJson(document, expr);
+      // Set before the editor changes, so the result isn't saved.
+      setState(() {
+        _savedJson = document;
+        _queryError = false;
+      });
       _outputController.text = result;
-      if (_queryError) setState(() => _queryError = false);
     } catch (_) {
       if (!_queryError) setState(() => _queryError = true);
     }
@@ -142,10 +148,18 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
   void _clearQuery() {
     if (_savedJson != null) {
       _outputController.text = _savedJson!;
-      _savedJson = null;
     }
     _queryController.clear();
-    if (_queryError) setState(() => _queryError = false);
+    setState(() {
+      _savedJson = null;
+      _queryError = false;
+    });
+  }
+
+  /// Replaces the document, ending any active query on the old one.
+  void _replaceDocument(String text) {
+    _clearQuery();
+    _outputController.text = text;
   }
 
   void _populate() {
@@ -168,15 +182,15 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
         children: [
           FlexActionBar(
             children: <Widget>[
-              YaruOptionButton(onPressed: () => _outputController.text = '', child: const Icon(Icons.clear_rounded)),
+              YaruOptionButton(onPressed: () => _replaceDocument(''), child: const Icon(Icons.clear_rounded)),
               YaruOptionButton(
                 onPressed: () async {
                   final cl = await getClipboardContent();
-                  if (cl != null) _outputController.text = cl;
+                  if (cl != null && mounted) _replaceDocument(cl);
                 },
                 child: const Icon(Icons.paste_rounded),
               ),
-              OutlinedButton(onPressed: () => _outputController.text = _controller.sample, child: Text(l10n.sample)),
+              OutlinedButton(onPressed: () => _replaceDocument(_controller.sample), child: Text(l10n.sample)),
               ListenableBuilder(
                 listenable: _controller,
                 builder: (_, _) => DropdownButton<JsonMode>(
@@ -236,7 +250,7 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
               errorText: _queryError ? l10n.jsonQueryInvalid : null,
               isDense: true,
               prefixIcon: const Icon(Icons.filter_alt_outlined, size: 18),
-              suffixIcon: _savedJson != null
+              suffixIcon: _savedJson != null || _queryError
                   ? IconButton(
                       icon: const Icon(Icons.close, size: 18),
                       tooltip: l10n.jsonQueryClear,
