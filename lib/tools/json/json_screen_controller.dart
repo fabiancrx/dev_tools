@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dash_tools/tools/json/json_formatter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:json_path/json_path.dart';
 
@@ -20,8 +21,6 @@ class JsonFormatError extends JsonFormatResult {
 }
 
 class JsonPageController extends ChangeNotifier {
-  final JsonDecoder _decoder = const JsonDecoder();
-
   JsonMode _mode = JsonMode.twoSpaces;
   JsonMode get mode => _mode;
 
@@ -29,8 +28,7 @@ class JsonPageController extends ChangeNotifier {
 
   JsonFormatResult process(String raw) {
     try {
-      final json = _decoder.convert(raw);
-      return JsonFormatSuccess(JsonEncoder.withIndent(_mode.indent).convert(json));
+      return JsonFormatSuccess(formatJson(raw, indent: _mode.indent));
     } on FormatException catch (e) {
       final (line, col) = e.offset != null ? _offsetToLineCol(raw, e.offset!) : (1, 1);
       return JsonFormatError(message: e.message, line: line, col: col);

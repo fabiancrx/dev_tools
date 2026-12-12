@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:dash_tools/tools/json/json_formatter.dart';
 import 'package:dash_tools/tools/json/json_screen_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -46,6 +49,31 @@ void main() {
       expect(result, contains('"title"'));
       expect(result, contains('"price"'));
       expect(result, isNot(startsWith('[')));
+    });
+  });
+
+  // A formatter may only change whitespace.
+  group('process keeps content exactly', () {
+    String minified(String raw) {
+      controller.changeMode(JsonMode.minify);
+      return (controller.process(raw) as JsonFormatSuccess).output;
+    }
+
+    for (final raw in [
+      '{"id":12345678901234567890}',
+      '[0.1234567890123456789012,1.0,1E400,-0]',
+      '{"a":1,"a":2}',
+      r'["é","\/","a\\","\"{[,:]}\""," spaced  out "]',
+      '"bare"',
+    ]) {
+      test(raw, () => expect(minified(raw), raw));
+    }
+
+    test('layout matches the standard encoder', () {
+      const raw = '{"a":[],"b":{},"c":[1,[2,{"d":null}]],"e":[{}],"f":[ ]}';
+      for (final indent in ['  ', '\t', null]) {
+        expect(formatJson(raw, indent: indent), JsonEncoder.withIndent(indent).convert(jsonDecode(raw)));
+      }
     });
   });
 

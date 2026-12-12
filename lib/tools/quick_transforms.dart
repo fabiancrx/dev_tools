@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dash_tools/tools/html_entity/html_entity.dart';
+import 'package:dash_tools/tools/json/json_formatter.dart';
 
 /// One-shot transforms used by the tray's Quick Action and Instant Replace.
 /// Each function picks the most likely direction (encode vs decode, etc.)
@@ -29,8 +30,7 @@ String? urlQuick(String input) {
 
 String? jsonFormatQuick(String input) {
   try {
-    final decoded = jsonDecode(input);
-    return const JsonEncoder.withIndent('  ').convert(decoded);
+    return formatJson(input);
   } catch (_) {
     return null;
   }
