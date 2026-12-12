@@ -34,14 +34,14 @@ import 'package:flutter/material.dart';
 enum ToolCategory { encoders, formatters, converters, generators, inspectors, network, reference }
 
 extension ToolCategoryX on ToolCategory {
-  String get displayName => switch (this) {
-    ToolCategory.encoders => 'Encoders',
-    ToolCategory.formatters => 'Formatters',
-    ToolCategory.converters => 'Converters',
-    ToolCategory.generators => 'Generators',
-    ToolCategory.inspectors => 'Inspectors',
-    ToolCategory.network => 'Network',
-    ToolCategory.reference => 'Reference',
+  String displayName(AppLocalizations l10n) => switch (this) {
+    ToolCategory.encoders => l10n.categoryEncoders,
+    ToolCategory.formatters => l10n.categoryFormatters,
+    ToolCategory.converters => l10n.categoryConverters,
+    ToolCategory.generators => l10n.categoryGenerators,
+    ToolCategory.inspectors => l10n.categoryInspectors,
+    ToolCategory.network => l10n.categoryNetwork,
+    ToolCategory.reference => l10n.categoryReference,
   };
 }
 

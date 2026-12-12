@@ -83,7 +83,7 @@ class _HashGeneratorScreenState extends State<HashGeneratorScreen> {
           width: 200,
           child: TextField(
             controller: _hmacTec,
-            decoration: const InputDecoration(labelText: 'HMAC key (optional)', isDense: true),
+            decoration: InputDecoration(labelText: context.l10n.hashHmacKey, isDense: true),
           ),
         ),
       ],

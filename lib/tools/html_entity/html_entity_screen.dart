@@ -78,7 +78,7 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
                 YaruCheckButton(
                   value: _controller.encodeNonAscii,
                   onChanged: (v) => _controller.setEncodeNonAscii(v ?? false),
-                  title: const Text('Encode non-ASCII'),
+                  title: Text(context.l10n.htmlEncodeNonAscii),
                 ),
               ],
             ],

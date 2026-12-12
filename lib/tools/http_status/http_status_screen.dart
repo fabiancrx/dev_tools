@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/http_status/http_status.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
 import 'package:flutter/material.dart';
@@ -57,8 +58,8 @@ class _HttpStatusScreenState extends State<HttpStatusScreen> {
               autofocus: true,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
-                labelText: 'Search status codes',
-                hintText: '404, Not Found, redirect…',
+                labelText: context.l10n.httpSearch,
+                hintText: context.l10n.httpSearchHint,
                 suffixIcon: ClearTextIcon(controller: _searchTec, focusNode: _searchFocus),
               ),
             ),

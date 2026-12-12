@@ -1,5 +1,11 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+
+PreviewLocalizationsData _localizations() => PreviewLocalizationsData(
+  supportedLocales: AppLocalizations.supportedLocales,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+);
 
 /// Generates both a light and a dark preview from a single annotation.
 final class MultiBrightnessPreview extends MultiPreview {
@@ -16,6 +22,7 @@ final class MultiBrightnessPreview extends MultiPreview {
     return super.transform().map((preview) {
       final builder = preview.toBuilder()
         ..group = group
+        ..localizations = _localizations
         ..name = '$name · ${(preview.brightness ?? Brightness.light).name}';
       return builder.build();
     }).toList();

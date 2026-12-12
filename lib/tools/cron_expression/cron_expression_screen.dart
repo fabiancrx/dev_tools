@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
@@ -85,7 +86,7 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                           focusNode: _inputFocus,
                           style: AppTheme.of(context).monoStyle,
                           decoration: InputDecoration(
-                            labelText: 'Cron expression',
+                            labelText: context.l10n.cronInput,
                             hintText: '*/5 * * * *',
                             suffixIcon: ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
                           ),
@@ -96,10 +97,10 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
                         listenable: AppSettings.instance,
                         builder: (_, _) => AppSettings.instance.autoRun
                             ? const SizedBox.shrink()
-                            : FilledButton(onPressed: _controller.run, child: const Text('Run')),
+                            : FilledButton(onPressed: _controller.run, child: Text(context.l10n.run)),
                       ),
                       IconButton(
-                        tooltip: _showReference ? 'Hide reference' : 'Cron reference',
+                        tooltip: _showReference ? context.l10n.cronReferenceHide : context.l10n.cronReferenceShow,
                         isSelected: _showReference,
                         icon: const Icon(Icons.info_outline),
                         selectedIcon: const Icon(Icons.info),

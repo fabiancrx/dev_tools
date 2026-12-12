@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/registry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -43,7 +44,7 @@ class _CommandPaletteState extends State<CommandPalette> {
           ? widget.allTools
           : widget.allTools.where((t) {
               if (t.name(context).toLowerCase().contains(q)) return true;
-              if (t.category.displayName.toLowerCase().contains(q)) return true;
+              if (t.category.displayName(context.l10n).toLowerCase().contains(q)) return true;
               return t.aliases.any((a) => a.toLowerCase().contains(q));
             }).toList();
     });
@@ -80,7 +81,7 @@ class _CommandPaletteState extends State<CommandPalette> {
             const Divider(height: 1),
             Flexible(
               child: _results.isEmpty
-                  ? const Padding(padding: EdgeInsets.all(24), child: Text('No tools match'))
+                  ? Padding(padding: EdgeInsets.all(24), child: Text(context.l10n.paletteEmpty))
                   : ListView.builder(
                       controller: _scrollController,
                       itemCount: _results.length,
@@ -128,9 +129,9 @@ class _SearchField extends StatelessWidget {
         child: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(
-            hintText: 'Search tools…',
-            prefixIcon: Icon(Icons.search),
+          decoration: InputDecoration(
+            hintText: context.l10n.paletteHint,
+            prefixIcon: const Icon(Icons.search),
             border: InputBorder.none,
           ),
         ),
@@ -166,13 +167,13 @@ class _ResultTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(tool.name(context), style: const TextStyle(fontWeight: FontWeight.w500)),
-                    Text(tool.category.displayName, style: Theme.of(context).textTheme.bodySmall),
+                    Text(tool.category.displayName(context.l10n), style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
               ),
               if (isHidden)
                 Tooltip(
-                  message: 'Hidden — will be shown when opened',
+                  message: context.l10n.paletteHidden,
                   child: Icon(Icons.visibility_off_outlined, size: 16, color: Theme.of(context).disabledColor),
                 ),
             ],

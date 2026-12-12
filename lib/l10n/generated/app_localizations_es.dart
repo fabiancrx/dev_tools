@@ -118,63 +118,63 @@ class AppLocalizationsEs extends AppLocalizations {
       'Claim de audiencia\nIdentifica los destinatarios para los que está destinado el JWT. Cada principal que pretenda procesar el JWT DEBE identificarse con un valor en el claim de audiencia.';
 
   @override
-  String get jwtDecode => 'Decode';
+  String get jwtDecode => 'Decodificar';
 
   @override
-  String get jwtEncode => 'Encode';
+  String get jwtEncode => 'Codificar';
 
   @override
-  String get jwtValid => 'Valid JWT';
+  String get jwtValid => 'JWT válido';
 
   @override
-  String get jwtInvalid => 'Invalid token';
+  String get jwtInvalid => 'Token no válido';
 
   @override
-  String get jwtSignatureVerified => 'Signature verified';
+  String get jwtSignatureVerified => 'Firma verificada';
 
   @override
-  String get jwtSignatureInvalid => 'Invalid signature';
+  String get jwtSignatureInvalid => 'Firma no válida';
 
   @override
-  String get jwtSecret => 'Secret';
+  String get jwtSecret => 'Secreto';
 
   @override
-  String get jwtSecretBase64 => 'Base64 encoded';
+  String get jwtSecretBase64 => 'Codificado en Base64';
 
   @override
-  String get jwtVerifySignature => 'Verify Signature';
+  String get jwtVerifySignature => 'Verificar firma';
 
   @override
-  String get jwtAlgorithm => 'Algorithm';
+  String get jwtAlgorithm => 'Algoritmo';
 
   @override
-  String get jwtGeneratedToken => 'Generated Token';
+  String get jwtGeneratedToken => 'Token generado';
 
   @override
-  String get jwtEncodePayload => 'Payload';
+  String get jwtEncodePayload => 'Carga útil';
 
   @override
-  String get jwtEncodeHeader => 'Header';
+  String get jwtEncodeHeader => 'Encabezado';
 
   @override
-  String get jwtEditInEncoder => 'Edit in Encoder';
+  String get jwtEditInEncoder => 'Editar en el codificador';
 
   @override
   String jwtNotValidBefore(String date) {
-    return 'Not valid before: $date';
+    return 'No válido antes de: $date';
   }
 
   @override
-  String get jwtNotYetValid => 'Token not yet valid';
+  String get jwtNotYetValid => 'El token aún no es válido';
 
   @override
-  String get jwtInsecureAlgorithmWarning => 'This token uses no signature (alg: none) and cannot be trusted.';
+  String get jwtInsecureAlgorithmWarning => 'Este token no tiene firma (alg: none) y no es de confianza.';
 
   @override
-  String get jwtClaimsBreakdown => 'Claims breakdown';
+  String get jwtClaimsBreakdown => 'Desglose de claims';
 
   @override
-  String get jwtShowJson => 'Show JSON';
+  String get jwtShowJson => 'Mostrar JSON';
 
   @override
   String get hex => 'Hexadecimal';
@@ -400,4 +400,407 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get toolDockerRunComposeDescription => 'Convierte un comando docker run a un archivo Docker Compose';
+
+  @override
+  String get back => 'Atrás';
+
+  @override
+  String get settingsAppearance => 'Apariencia';
+
+  @override
+  String get settingsTools => 'Herramientas';
+
+  @override
+  String get settingsBehavior => 'Comportamiento';
+
+  @override
+  String get settingsKeyboard => 'Teclado';
+
+  @override
+  String get settingsAbout => 'Acerca de';
+
+  @override
+  String get settingsCustomizeTools => 'Personalizar herramientas';
+
+  @override
+  String get settingsCustomizeToolsHint => 'Muestra, oculta y reordena las herramientas de la barra lateral';
+
+  @override
+  String get settingsAutoRun => 'Procesar al escribir';
+
+  @override
+  String get settingsAutoRunHint => 'Desactívalo en herramientas pesadas para usar el botón Ejecutar';
+
+  @override
+  String get settingsWrapOutput => 'Ajustar líneas de salida';
+
+  @override
+  String get settingsWrapOutputHint => 'Ajusta las líneas largas en los campos de salida';
+
+  @override
+  String get settingsSample => 'Mostrar entrada de ejemplo';
+
+  @override
+  String get settingsSampleHint => 'Rellena las herramientas con un ejemplo cuando no tienen una entrada guardada';
+
+  @override
+  String get settingsLicenses => 'Licencias';
+
+  @override
+  String get settingsCompact => 'Modo compacto';
+
+  @override
+  String get settingsCompactHint => 'Reduce el espaciado y la densidad';
+
+  @override
+  String get settingsAccent => 'Color de acento';
+
+  @override
+  String get settingsAccentSystem => 'Sistema (según el SO)';
+
+  @override
+  String get settingsEditorTheme => 'Tema del editor de código';
+
+  @override
+  String get settingsEditorThemeHint => 'Tema de resaltado de sintaxis para los editores de código';
+
+  @override
+  String get settingsFollowSystem => 'Según el sistema';
+
+  @override
+  String get settingsShortcuts => 'Atajos de teclado';
+
+  @override
+  String get shortcutPalette => 'Abrir paleta';
+
+  @override
+  String get shortcutRun => 'Ejecutar herramienta';
+
+  @override
+  String get shortcutToggleWindow => 'Mostrar u ocultar ventana (global)';
+
+  @override
+  String get sidebarExpand => 'Expandir barra lateral';
+
+  @override
+  String get sidebarCollapse => 'Contraer barra lateral';
+
+  @override
+  String get clipboardNoMatch => 'Ninguna herramienta coincide con el portapapeles';
+
+  @override
+  String get paletteEmpty => 'Ninguna herramienta coincide';
+
+  @override
+  String get paletteHint => 'Buscar herramientas…';
+
+  @override
+  String get paletteHidden => 'Oculta: se mostrará al abrirla';
+
+  @override
+  String get run => 'Ejecutar';
+
+  @override
+  String get copy => 'Copiar';
+
+  @override
+  String get copied => '¡Copiado!';
+
+  @override
+  String get saveOutput => 'Guardar salida';
+
+  @override
+  String get saveToFile => 'Guardar en archivo…';
+
+  @override
+  String get wrapDisable => 'Desactivar ajuste de línea';
+
+  @override
+  String get wrapEnable => 'Activar ajuste de línea';
+
+  @override
+  String get dropFile => 'Suelta el archivo para cargarlo';
+
+  @override
+  String get pasteFromClipboard => 'Pegar desde el portapapeles';
+
+  @override
+  String get saveAsPng => 'Guardar como PNG';
+
+  @override
+  String get qrSaveTitle => 'Guardar código QR';
+
+  @override
+  String get qrSaved => 'Código QR guardado';
+
+  @override
+  String get qrInput => 'Texto o URL';
+
+  @override
+  String get qrEmpty => 'Escribe un texto arriba para generar un código QR';
+
+  @override
+  String get qrStyle => 'Estilo: ';
+
+  @override
+  String get qrStyleSmooth => 'Suave';
+
+  @override
+  String get qrStyleSquares => 'Cuadros';
+
+  @override
+  String get qrStyleDots => 'Puntos';
+
+  @override
+  String get qrErrorCorrection => 'Corrección de errores: ';
+
+  @override
+  String get qrErrorCorrectionHint => 'L = 7%  ·  M = 15%  ·  Q = 25%  ·  H = 30% de datos recuperables';
+
+  @override
+  String get qrCorners => 'Esquinas';
+
+  @override
+  String get qrDensity => 'Densidad';
+
+  @override
+  String get qrFill => 'Relleno: ';
+
+  @override
+  String get qrFillSolid => 'Sólido';
+
+  @override
+  String get qrFillGradient => 'Degradado';
+
+  @override
+  String get wifiSsid => 'Nombre de la red (SSID)';
+
+  @override
+  String get wifiPassword => 'Contraseña';
+
+  @override
+  String get wifiSecurity => 'Seguridad';
+
+  @override
+  String get wifiHidden => 'Red oculta';
+
+  @override
+  String get wifiEmpty => 'Escribe un nombre de red para generar el código QR';
+
+  @override
+  String get macLookupTab => 'Buscar OUI';
+
+  @override
+  String get generate => 'Generar';
+
+  @override
+  String get macInput => 'Dirección MAC o prefijo OUI';
+
+  @override
+  String get macCopyVendor => 'Copiar fabricante';
+
+  @override
+  String get macFormat => 'Formato';
+
+  @override
+  String get macLocalUnicast => 'Administrada localmente, unicast';
+
+  @override
+  String get uuidCount => 'Cantidad';
+
+  @override
+  String get uuidCountHint => 'Número de UUIDs';
+
+  @override
+  String get timestampInput => 'Marca de tiempo Unix (segundos)';
+
+  @override
+  String get timestampDate => 'Fecha ISO 8601 (UTC)';
+
+  @override
+  String get timestampNow => 'Ahora';
+
+  @override
+  String get timestampMilliseconds => 'Milisegundos';
+
+  @override
+  String get timestampRelative => 'Relativo';
+
+  @override
+  String get inspectorInput => 'Texto a inspeccionar';
+
+  @override
+  String get statChars => 'Caracteres';
+
+  @override
+  String get statCharsNoSpaces => 'Caracteres (sin espacios)';
+
+  @override
+  String get statWords => 'Palabras';
+
+  @override
+  String get statLines => 'Líneas';
+
+  @override
+  String get statSentences => 'Oraciones';
+
+  @override
+  String get statParagraphs => 'Párrafos';
+
+  @override
+  String get statUniqueChars => 'Caracteres únicos';
+
+  @override
+  String get cronInput => 'Expresión cron';
+
+  @override
+  String get cronReferenceShow => 'Referencia de cron';
+
+  @override
+  String get cronReferenceHide => 'Ocultar referencia';
+
+  @override
+  String get regexTestInput => 'Texto de prueba';
+
+  @override
+  String get regexPattern => 'Expresión regular';
+
+  @override
+  String get regexCaseSensitive => 'Distinguir mayúsculas';
+
+  @override
+  String get regexMultiline => 'Multilínea';
+
+  @override
+  String get regexDotAll => 'Punto incluye saltos';
+
+  @override
+  String get regexCheatsheetShow => 'Guía rápida de regex';
+
+  @override
+  String get regexCheatsheetHide => 'Ocultar guía rápida';
+
+  @override
+  String get regexEmpty => 'Escribe una expresión regular arriba';
+
+  @override
+  String get regexFixPattern => 'Corrige el patrón para ver coincidencias';
+
+  @override
+  String get regexNoMatches => 'Sin coincidencias';
+
+  @override
+  String get queryStringInput => 'Cadena de consulta o URL';
+
+  @override
+  String get caseInput => 'Texto de entrada';
+
+  @override
+  String get caseInputHint => 'un texto para convertir';
+
+  @override
+  String get mimeSearch => 'Buscar tipos MIME';
+
+  @override
+  String get mimeCopy => 'Copiar tipo MIME';
+
+  @override
+  String get httpSearch => 'Buscar códigos de estado';
+
+  @override
+  String get httpSearchHint => '404, Not Found, redirect…';
+
+  @override
+  String get htmlEncodeNonAscii => 'Codificar no ASCII';
+
+  @override
+  String get hashHmacKey => 'Clave HMAC (opcional)';
+
+  @override
+  String get urlTypeComponent => 'Componente';
+
+  @override
+  String get urlTypeFull => 'URL completa';
+
+  @override
+  String get jwtLoadSample => 'Cargar token de ejemplo';
+
+  @override
+  String get jwtSignature => 'Firma';
+
+  @override
+  String get jwtMalformedHint => 'El token está mal formado o no es un JWT válido';
+
+  @override
+  String get jwtVerifiedHint => 'La firma es válida: verificada con el secreto HMAC indicado';
+
+  @override
+  String get jwtSignatureInvalidHint => 'La firma no coincide: el secreto o el token es incorrecto';
+
+  @override
+  String get jwtEnterSecretHint => 'El token es válido: introduce un secreto para verificar la firma';
+
+  @override
+  String get jwtEncodeNeedsSecret => 'Introduce un secreto para generar un token';
+
+  @override
+  String get jwtEncodeInvalid => 'JSON de carga útil o encabezado no válido';
+
+  @override
+  String get jsonValid => 'JSON válido';
+
+  @override
+  String get jsonInvalid => 'JSON no válido';
+
+  @override
+  String get categoryEncoders => 'Codificadores';
+
+  @override
+  String get categoryFormatters => 'Formateadores';
+
+  @override
+  String get categoryConverters => 'Convertidores';
+
+  @override
+  String get categoryGenerators => 'Generadores';
+
+  @override
+  String get categoryInspectors => 'Inspectores';
+
+  @override
+  String get categoryNetwork => 'Red';
+
+  @override
+  String get categoryReference => 'Referencia';
+
+  @override
+  String paletteGoTo(String tool) {
+    return 'Ir a $tool…';
+  }
+
+  @override
+  String clipboardOpenIn(String tool) {
+    return 'Abrir en $tool';
+  }
+
+  @override
+  String savedTo(String path) {
+    return 'Guardado en $path';
+  }
+
+  @override
+  String regexMatchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coincidencias',
+      one: '1 coincidencia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String regexMatchCountCapped(int count) {
+    return '$count coincidencias (se muestran las primeras $count)';
+  }
 }

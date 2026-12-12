@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
@@ -49,11 +50,11 @@ class _OutputTextFieldState extends State<OutputTextField> {
   Future<void> _copy() => pasteContentToClipboard(widget.controller.text);
 
   Future<void> _saveToFile() async {
-    final path = await FilePicker.saveFile(dialogTitle: 'Save output', fileName: 'output.${widget.saveExtension}');
+    final path = await FilePicker.saveFile(dialogTitle: context.l10n.saveOutput, fileName: 'output.${widget.saveExtension}');
     if (path == null) return;
     await File(path).writeAsString(widget.controller.text);
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved to $path')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.savedTo(path))));
     }
   }
 
@@ -64,11 +65,11 @@ class _OutputTextFieldState extends State<OutputTextField> {
         ContextMenuWidget(
           menuProvider: (_) => Menu(
             children: [
-              MenuAction(title: 'Copy', callback: _copy),
-              MenuAction(title: 'Save to file…', callback: _saveToFile),
+              MenuAction(title: context.l10n.copy, callback: _copy),
+              MenuAction(title: context.l10n.saveToFile, callback: _saveToFile),
               MenuSeparator(),
               MenuAction(
-                title: _wrap ? 'Disable line wrap' : 'Enable line wrap',
+                title: _wrap ? context.l10n.wrapDisable : context.l10n.wrapEnable,
                 callback: () => AppSettings.instance.setOutputWrap(!_wrap),
               ),
             ],

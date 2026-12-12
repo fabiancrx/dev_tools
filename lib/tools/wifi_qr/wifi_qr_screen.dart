@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/wifi_qr/wifi_qr.dart';
 import 'package:dash_tools/tools/wifi_qr/wifi_qr_controller.dart';
 import 'package:dash_tools/widgets/flex_action_bar.dart';
@@ -50,12 +51,12 @@ class _WifiQrScreenState extends State<WifiQrScreen> {
     final qrImage = _controller.qrImage;
     if (qrImage == null) return;
     final bytes = await qrImage.toImageAsBytes(size: 1024, decoration: _controller.buildDecoration());
-    if (bytes == null) return;
-    final outputFile = await FilePicker.saveFile(dialogTitle: 'Save QR Code', fileName: 'wifi_qr.png');
+    if (bytes == null || !mounted) return;
+    final outputFile = await FilePicker.saveFile(dialogTitle: context.l10n.qrSaveTitle, fileName: 'wifi_qr.png');
     if (outputFile == null) return;
     await File(outputFile).writeAsBytes(bytes.buffer.asUint8List());
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('QR code saved')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.qrSaved)));
     }
   }
 
@@ -72,7 +73,7 @@ class _WifiQrScreenState extends State<WifiQrScreen> {
               builder: (_, _) => FlexActionBar(
                 children: [
                   Tooltip(
-                    message: 'Copy image to clipboard',
+                    message: context.l10n.copyImageToClipboard,
                     child: YaruOptionButton(
                       onPressed: _controller.qrImage != null ? _copyImage : null,
                       child: const Icon(Icons.copy),
@@ -80,7 +81,7 @@ class _WifiQrScreenState extends State<WifiQrScreen> {
                   ),
                   const SizedBox(width: 8),
                   Tooltip(
-                    message: 'Save as PNG',
+                    message: context.l10n.saveAsPng,
                     child: YaruOptionButton(
                       onPressed: _controller.qrImage != null ? _saveImage : null,
                       child: const Icon(Icons.download_outlined),
@@ -135,7 +136,7 @@ class _FormPanel extends StatelessWidget {
             children: [
               TextField(
                 controller: ssidTec,
-                decoration: const InputDecoration(labelText: 'Network name (SSID)'),
+                decoration: InputDecoration(labelText: context.l10n.wifiSsid),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -143,7 +144,7 @@ class _FormPanel extends StatelessWidget {
                 obscureText: !controller.showPassword,
                 enabled: controller.auth != WifiAuth.nopass,
                 decoration: InputDecoration(
-                  labelText: 'Password',
+                  labelText: context.l10n.wifiPassword,
                   suffixIcon: IconButton(
                     icon: Icon(controller.showPassword ? Icons.visibility_off : Icons.visibility),
                     onPressed: controller.toggleShowPassword,
@@ -151,7 +152,7 @@ class _FormPanel extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Text('Security', style: Theme.of(context).textTheme.bodyMedium),
+              Text(context.l10n.wifiSecurity, style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: 8),
               SegmentedButton<WifiAuth>(
                 showSelectedIcon: false,
@@ -163,7 +164,7 @@ class _FormPanel extends StatelessWidget {
               YaruCheckButton(
                 value: controller.hidden,
                 onChanged: (v) => controller.setHidden(v ?? false),
-                title: const Text('Hidden network'),
+                title: Text(context.l10n.wifiHidden),
               ),
             ],
           ),
@@ -186,7 +187,7 @@ class _QrPreview extends StatelessWidget {
     if (qrImage == null) {
       return Center(
         child: Text(
-          'Enter a network name to generate the QR code',
+          context.l10n.wifiEmpty,
           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       );

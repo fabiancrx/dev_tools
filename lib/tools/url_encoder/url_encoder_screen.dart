@@ -79,18 +79,18 @@ class _UrlEncoderScreenState extends State<UrlEncoderScreen> {
                   value: e,
                   groupValue: _controller.mode,
                   onChanged: (_) => _controller.setMode(e),
-                  title: Text(e == UrlEncodeMode.encode ? 'Encode' : 'Decode'),
+                  title: Text(e == UrlEncodeMode.encode ? context.l10n.base64ModeEncode : context.l10n.base64ModeDecode),
                 ),
               ),
               AppSpacing.gapBox,
               YaruPopupMenuButton<UrlEncodeType>(
-                child: Text(_controller.type == UrlEncodeType.component ? 'Component' : 'Full URL'),
+                child: Text(_controller.type == UrlEncodeType.component ? context.l10n.urlTypeComponent : context.l10n.urlTypeFull),
                 itemBuilder: (_) => UrlEncodeType.values
                     .map(
                       (t) => PopupMenuItem(
                         value: t,
                         onTap: () => _controller.setType(t),
-                        child: Text(t == UrlEncodeType.component ? 'Component' : 'Full URL'),
+                        child: Text(t == UrlEncodeType.component ? context.l10n.urlTypeComponent : context.l10n.urlTypeFull),
                       ),
                     )
                     .toList(),

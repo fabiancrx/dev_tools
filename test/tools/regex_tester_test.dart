@@ -3,6 +3,8 @@ import 'package:dash_tools/tools/regex_tester/regex_tester_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/test_app.dart';
+
 void main() {
   group('runRegex', () {
     test('returns empty result for empty pattern', () {
@@ -77,7 +79,7 @@ void main() {
   });
 
   group('RegexTesterScreen', () {
-    Widget wrap() => const MaterialApp(home: RegexTesterScreen());
+    Widget wrap() => testApp(const RegexTesterScreen());
 
     testWidgets('shows match count after entering pattern and input', (tester) async {
       await tester.pumpWidget(wrap());

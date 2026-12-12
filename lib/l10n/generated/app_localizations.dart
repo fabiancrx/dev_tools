@@ -847,6 +847,780 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Convert a docker run command to a Docker Compose file'**
   String get toolDockerRunComposeDescription;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get settingsTools;
+
+  /// No description provided for @settingsBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Behavior'**
+  String get settingsBehavior;
+
+  /// No description provided for @settingsKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard'**
+  String get settingsKeyboard;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsCustomizeTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize tools'**
+  String get settingsCustomizeTools;
+
+  /// No description provided for @settingsCustomizeToolsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show, hide and reorder sidebar tools'**
+  String get settingsCustomizeToolsHint;
+
+  /// No description provided for @settingsAutoRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Process as you type'**
+  String get settingsAutoRun;
+
+  /// No description provided for @settingsAutoRunHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable for expensive tools to use Run button instead'**
+  String get settingsAutoRunHint;
+
+  /// No description provided for @settingsWrapOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrap output'**
+  String get settingsWrapOutput;
+
+  /// No description provided for @settingsWrapOutputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrap long lines in output fields'**
+  String get settingsWrapOutputHint;
+
+  /// No description provided for @settingsSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Show example input'**
+  String get settingsSample;
+
+  /// No description provided for @settingsSampleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill tools with an example when they have no saved input'**
+  String get settingsSampleHint;
+
+  /// No description provided for @settingsLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get settingsLicenses;
+
+  /// No description provided for @settingsCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact mode'**
+  String get settingsCompact;
+
+  /// No description provided for @settingsCompactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce spacing and density'**
+  String get settingsCompactHint;
+
+  /// No description provided for @settingsAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get settingsAccent;
+
+  /// No description provided for @settingsAccentSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System (follow OS)'**
+  String get settingsAccentSystem;
+
+  /// No description provided for @settingsEditorTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Code editor theme'**
+  String get settingsEditorTheme;
+
+  /// No description provided for @settingsEditorThemeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Syntax highlighting theme for code editors'**
+  String get settingsEditorThemeHint;
+
+  /// No description provided for @settingsFollowSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow system'**
+  String get settingsFollowSystem;
+
+  /// No description provided for @settingsShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard Shortcuts'**
+  String get settingsShortcuts;
+
+  /// No description provided for @shortcutPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Open palette'**
+  String get shortcutPalette;
+
+  /// No description provided for @shortcutRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run tool'**
+  String get shortcutRun;
+
+  /// No description provided for @shortcutToggleWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle window (global)'**
+  String get shortcutToggleWindow;
+
+  /// No description provided for @sidebarExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get sidebarExpand;
+
+  /// No description provided for @sidebarCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get sidebarCollapse;
+
+  /// No description provided for @clipboardNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No clipboard match'**
+  String get clipboardNoMatch;
+
+  /// No description provided for @paletteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tools match'**
+  String get paletteEmpty;
+
+  /// No description provided for @paletteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tools…'**
+  String get paletteHint;
+
+  /// No description provided for @paletteHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden — will be shown when opened'**
+  String get paletteHidden;
+
+  /// No description provided for @run.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get run;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied!'**
+  String get copied;
+
+  /// No description provided for @saveOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Save output'**
+  String get saveOutput;
+
+  /// No description provided for @saveToFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to file…'**
+  String get saveToFile;
+
+  /// No description provided for @wrapDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable line wrap'**
+  String get wrapDisable;
+
+  /// No description provided for @wrapEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable line wrap'**
+  String get wrapEnable;
+
+  /// No description provided for @dropFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop file to load'**
+  String get dropFile;
+
+  /// No description provided for @pasteFromClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from clipboard'**
+  String get pasteFromClipboard;
+
+  /// No description provided for @saveAsPng.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PNG'**
+  String get saveAsPng;
+
+  /// No description provided for @qrSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save QR Code'**
+  String get qrSaveTitle;
+
+  /// No description provided for @qrSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code saved'**
+  String get qrSaved;
+
+  /// No description provided for @qrInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Text or URL'**
+  String get qrInput;
+
+  /// No description provided for @qrEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text above to generate a QR code'**
+  String get qrEmpty;
+
+  /// No description provided for @qrStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style: '**
+  String get qrStyle;
+
+  /// No description provided for @qrStyleSmooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth'**
+  String get qrStyleSmooth;
+
+  /// No description provided for @qrStyleSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'Squares'**
+  String get qrStyleSquares;
+
+  /// No description provided for @qrStyleDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots'**
+  String get qrStyleDots;
+
+  /// No description provided for @qrErrorCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Error correction: '**
+  String get qrErrorCorrection;
+
+  /// No description provided for @qrErrorCorrectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'L = 7%  ·  M = 15%  ·  Q = 25%  ·  H = 30% data recovery'**
+  String get qrErrorCorrectionHint;
+
+  /// No description provided for @qrCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'Corners'**
+  String get qrCorners;
+
+  /// No description provided for @qrDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get qrDensity;
+
+  /// No description provided for @qrFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill: '**
+  String get qrFill;
+
+  /// No description provided for @qrFillSolid.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid'**
+  String get qrFillSolid;
+
+  /// No description provided for @qrFillGradient.
+  ///
+  /// In en, this message translates to:
+  /// **'Gradient'**
+  String get qrFillGradient;
+
+  /// No description provided for @wifiSsid.
+  ///
+  /// In en, this message translates to:
+  /// **'Network name (SSID)'**
+  String get wifiSsid;
+
+  /// No description provided for @wifiPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get wifiPassword;
+
+  /// No description provided for @wifiSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get wifiSecurity;
+
+  /// No description provided for @wifiHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden network'**
+  String get wifiHidden;
+
+  /// No description provided for @wifiEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a network name to generate the QR code'**
+  String get wifiEmpty;
+
+  /// No description provided for @macLookupTab.
+  ///
+  /// In en, this message translates to:
+  /// **'OUI Lookup'**
+  String get macLookupTab;
+
+  /// No description provided for @generate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate'**
+  String get generate;
+
+  /// No description provided for @macInput.
+  ///
+  /// In en, this message translates to:
+  /// **'MAC address or OUI prefix'**
+  String get macInput;
+
+  /// No description provided for @macCopyVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy vendor'**
+  String get macCopyVendor;
+
+  /// No description provided for @macFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get macFormat;
+
+  /// No description provided for @macLocalUnicast.
+  ///
+  /// In en, this message translates to:
+  /// **'Locally administered, unicast'**
+  String get macLocalUnicast;
+
+  /// No description provided for @uuidCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get uuidCount;
+
+  /// No description provided for @uuidCountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of UUIDs'**
+  String get uuidCountHint;
+
+  /// No description provided for @timestampInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Unix timestamp (seconds)'**
+  String get timestampInput;
+
+  /// No description provided for @timestampDate.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO 8601 date (UTC)'**
+  String get timestampDate;
+
+  /// No description provided for @timestampNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get timestampNow;
+
+  /// No description provided for @timestampMilliseconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Milliseconds'**
+  String get timestampMilliseconds;
+
+  /// No description provided for @timestampRelative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative'**
+  String get timestampRelative;
+
+  /// No description provided for @inspectorInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to inspect'**
+  String get inspectorInput;
+
+  /// No description provided for @statChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get statChars;
+
+  /// No description provided for @statCharsNoSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters (no spaces)'**
+  String get statCharsNoSpaces;
+
+  /// No description provided for @statWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get statWords;
+
+  /// No description provided for @statLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get statLines;
+
+  /// No description provided for @statSentences.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentences'**
+  String get statSentences;
+
+  /// No description provided for @statParagraphs.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraphs'**
+  String get statParagraphs;
+
+  /// No description provided for @statUniqueChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique characters'**
+  String get statUniqueChars;
+
+  /// No description provided for @cronInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron expression'**
+  String get cronInput;
+
+  /// No description provided for @cronReferenceShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cron reference'**
+  String get cronReferenceShow;
+
+  /// No description provided for @cronReferenceHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide reference'**
+  String get cronReferenceHide;
+
+  /// No description provided for @regexTestInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Test input'**
+  String get regexTestInput;
+
+  /// No description provided for @regexPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular expression'**
+  String get regexPattern;
+
+  /// No description provided for @regexCaseSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Case sensitive'**
+  String get regexCaseSensitive;
+
+  /// No description provided for @regexMultiline.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiline'**
+  String get regexMultiline;
+
+  /// No description provided for @regexDotAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Dot-all'**
+  String get regexDotAll;
+
+  /// No description provided for @regexCheatsheetShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Regex cheatsheet'**
+  String get regexCheatsheetShow;
+
+  /// No description provided for @regexCheatsheetHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide cheatsheet'**
+  String get regexCheatsheetHide;
+
+  /// No description provided for @regexEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a regular expression above'**
+  String get regexEmpty;
+
+  /// No description provided for @regexFixPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the pattern to see matches'**
+  String get regexFixPattern;
+
+  /// No description provided for @regexNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get regexNoMatches;
+
+  /// No description provided for @queryStringInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Query string or URL'**
+  String get queryStringInput;
+
+  /// No description provided for @caseInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Input text'**
+  String get caseInput;
+
+  /// No description provided for @caseInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'some text to convert'**
+  String get caseInputHint;
+
+  /// No description provided for @mimeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search MIME types'**
+  String get mimeSearch;
+
+  /// No description provided for @mimeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy MIME type'**
+  String get mimeCopy;
+
+  /// No description provided for @httpSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search status codes'**
+  String get httpSearch;
+
+  /// No description provided for @httpSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'404, Not Found, redirect…'**
+  String get httpSearchHint;
+
+  /// No description provided for @htmlEncodeNonAscii.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode non-ASCII'**
+  String get htmlEncodeNonAscii;
+
+  /// No description provided for @hashHmacKey.
+  ///
+  /// In en, this message translates to:
+  /// **'HMAC key (optional)'**
+  String get hashHmacKey;
+
+  /// No description provided for @urlTypeComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Component'**
+  String get urlTypeComponent;
+
+  /// No description provided for @urlTypeFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full URL'**
+  String get urlTypeFull;
+
+  /// No description provided for @jwtLoadSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Load sample token'**
+  String get jwtLoadSample;
+
+  /// No description provided for @jwtSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get jwtSignature;
+
+  /// No description provided for @jwtMalformedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Token structure is malformed or not a valid JWT'**
+  String get jwtMalformedHint;
+
+  /// No description provided for @jwtVerifiedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature is valid — verified using the provided HMAC secret'**
+  String get jwtVerifiedHint;
+
+  /// No description provided for @jwtSignatureInvalidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature check failed — the secret or token is incorrect'**
+  String get jwtSignatureInvalidHint;
+
+  /// No description provided for @jwtEnterSecretHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Token structure is valid — enter a secret to verify the signature'**
+  String get jwtEnterSecretHint;
+
+  /// No description provided for @jwtEncodeNeedsSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a secret to generate a token'**
+  String get jwtEncodeNeedsSecret;
+
+  /// No description provided for @jwtEncodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid payload or header JSON'**
+  String get jwtEncodeInvalid;
+
+  /// No description provided for @jsonValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid JSON'**
+  String get jsonValid;
+
+  /// No description provided for @jsonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid JSON'**
+  String get jsonInvalid;
+
+  /// No description provided for @categoryEncoders.
+  ///
+  /// In en, this message translates to:
+  /// **'Encoders'**
+  String get categoryEncoders;
+
+  /// No description provided for @categoryFormatters.
+  ///
+  /// In en, this message translates to:
+  /// **'Formatters'**
+  String get categoryFormatters;
+
+  /// No description provided for @categoryConverters.
+  ///
+  /// In en, this message translates to:
+  /// **'Converters'**
+  String get categoryConverters;
+
+  /// No description provided for @categoryGenerators.
+  ///
+  /// In en, this message translates to:
+  /// **'Generators'**
+  String get categoryGenerators;
+
+  /// No description provided for @categoryInspectors.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspectors'**
+  String get categoryInspectors;
+
+  /// No description provided for @categoryNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get categoryNetwork;
+
+  /// No description provided for @categoryReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get categoryReference;
+
+  /// No description provided for @paletteGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {tool}…'**
+  String paletteGoTo(String tool);
+
+  /// No description provided for @clipboardOpenIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in {tool}'**
+  String clipboardOpenIn(String tool);
+
+  /// No description provided for @savedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String savedTo(String path);
+
+  /// No description provided for @regexMatchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 match} other{{count} matches}}'**
+  String regexMatchCount(int count);
+
+  /// No description provided for @regexMatchCountCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matches (showing first {count})'**
+  String regexMatchCountCapped(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

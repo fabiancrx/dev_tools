@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/mime_lookup/mime_lookup.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
@@ -58,7 +59,7 @@ class _MimeLookupScreenState extends State<MimeLookupScreen> {
               focusNode: _searchFocus,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
-                labelText: 'Search MIME types',
+                labelText: context.l10n.mimeSearch,
                 hintText: 'json, image/png, pdf…',
                 suffixIcon: ClearTextIcon(controller: _searchTec, focusNode: _searchFocus),
               ),
@@ -96,7 +97,7 @@ class _MimeLookupScreenState extends State<MimeLookupScreen> {
                     subtitle: Text(entry.category, style: TextStyle(fontSize: 11, color: color)),
                     trailing: IconButton(
                       icon: const Icon(Icons.copy, size: 16),
-                      tooltip: 'Copy MIME type',
+                      tooltip: context.l10n.mimeCopy,
                       onPressed: () => pasteContentToClipboard(entry.mimeType),
                     ),
                   );

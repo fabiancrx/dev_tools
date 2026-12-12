@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/platform_keys.dart';
@@ -86,12 +87,12 @@ class _ToolScaffoldState extends State<ToolScaffold> {
                         if (showRun) ...[
                           const SizedBox(width: AppSpacing.gap),
                           Tooltip(
-                            message: 'Run  ${PlatformKeys.run}',
+                            message: '${context.l10n.run}  ${PlatformKeys.run}',
                             child: FilledButton.icon(
                               key: ToolScaffold.runButtonKey,
                               onPressed: widget.onRun,
                               icon: const Icon(Icons.play_arrow, size: 16),
-                              label: const Text('Run'),
+                              label: Text(context.l10n.run),
                             ),
                           ),
                         ],

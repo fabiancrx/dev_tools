@@ -92,7 +92,7 @@ class _XmlFormatterScreenState extends State<XmlFormatterScreen> {
             onChanged: (mode) {
               if (mode != null) _controller.setMode(mode);
             },
-            items: XmlMode.values.map((e) => DropdownMenuItem(value: e, child: Text(e.label))).toList(),
+            items: XmlMode.values.map((e) => DropdownMenuItem(value: e, child: Text(e.label(l10n)))).toList(),
           ),
         ),
         const SizedBox(width: 8),
@@ -182,10 +182,10 @@ class _ParseErrorBanner extends StatelessWidget {
 }
 
 extension XmlModeX on XmlMode {
-  String get label => switch (this) {
-    XmlMode.twoSpaces => '2 Spaces',
-    XmlMode.fourSpaces => '4 Spaces',
-    XmlMode.tab => 'Tab',
-    XmlMode.minify => 'Minify',
+  String label(AppLocalizations l10n) => switch (this) {
+    XmlMode.twoSpaces => l10n.jsonModeTwoSpaces,
+    XmlMode.fourSpaces => l10n.jsonModeFourSpaces,
+    XmlMode.tab => l10n.jsonModeTab,
+    XmlMode.minify => l10n.jsonModeMinify,
   };
 }

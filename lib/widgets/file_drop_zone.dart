@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:desktop_drop/desktop_drop.dart';
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// Wraps [child] in a drop target that reads the first dropped file as UTF-8
@@ -66,7 +67,7 @@ class _FileDropZoneState extends State<FileDropZone> {
                   ),
                   child: Center(
                     child: Text(
-                      'Drop file to load',
+                      context.l10n.dropFile,
                       style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w600),
                     ),
                   ),

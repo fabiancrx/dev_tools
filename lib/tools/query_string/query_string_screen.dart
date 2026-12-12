@@ -67,8 +67,8 @@ class _QueryStringScreenState extends State<QueryStringScreen> {
       input: TextField(
         controller: _inputTec,
         textAlignVertical: TextAlignVertical.top,
-        decoration: const InputDecoration(
-          labelText: 'Query string or URL',
+        decoration: InputDecoration(
+          labelText: context.l10n.queryStringInput,
           hintText: 'foo=bar&baz=qux',
           alignLabelWithHint: true,
         ),

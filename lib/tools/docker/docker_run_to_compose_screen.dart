@@ -1,4 +1,5 @@
 import 'package:code_forge/code_forge.dart';
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/editor_themes.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
@@ -79,7 +80,7 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
       actions: [
         TextButton.icon(
           icon: const Icon(Icons.auto_awesome_outlined, size: 16),
-          label: const Text('Sample'),
+          label: Text(context.l10n.sample),
           onPressed: () => _inputController.text = dockerRunSample.trim(),
         ),
       ],

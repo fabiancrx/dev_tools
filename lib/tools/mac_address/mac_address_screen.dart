@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/mac_address/mac_address.dart';
@@ -41,9 +42,9 @@ class _MacAddressScreenState extends State<MacAddressScreen> with SingleTickerPr
         toolbarHeight: 0,
         bottom: TabBar(
           controller: _tabController,
-          tabs: const [
-            Tab(text: 'OUI Lookup'),
-            Tab(text: 'Generate'),
+          tabs: [
+            Tab(text: context.l10n.macLookupTab),
+            Tab(text: context.l10n.generate),
           ],
         ),
       ),
@@ -79,7 +80,7 @@ class _LookupTab extends StatelessWidget {
                 controller: tec,
                 focusNode: focus,
                 decoration: InputDecoration(
-                  labelText: 'MAC address or OUI prefix',
+                  labelText: context.l10n.macInput,
                   hintText: '00:1A:2B:3C:4D:5E or 001A2B',
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: ClearTextIcon(controller: tec, focusNode: focus),
@@ -140,7 +141,7 @@ class _ResultCard extends StatelessWidget {
             ),
             IconButton(
               icon: const Icon(Icons.copy),
-              tooltip: 'Copy vendor',
+              tooltip: context.l10n.macCopyVendor,
               onPressed: () => pasteContentToClipboard(vendor),
             ),
           ],
@@ -188,7 +189,7 @@ class _GenerateTab extends StatelessWidget {
             children: [
               DropdownButtonFormField<MacFormat>(
                 initialValue: controller.format,
-                decoration: const InputDecoration(labelText: 'Format'),
+                decoration: InputDecoration(labelText: context.l10n.macFormat),
                 items: MacFormat.values
                     .map(
                       (f) => DropdownMenuItem(
@@ -202,7 +203,7 @@ class _GenerateTab extends StatelessWidget {
               const SizedBox(height: 16),
               FilledButton.icon(
                 icon: const Icon(Icons.casino_outlined),
-                label: const Text('Generate'),
+                label: Text(context.l10n.generate),
                 onPressed: controller.generate,
               ),
               if (controller.generatedMac.isNotEmpty) ...[
@@ -217,14 +218,14 @@ class _GenerateTab extends StatelessWidget {
                     ),
                     IconButton(
                       icon: const Icon(Icons.copy),
-                      tooltip: 'Copy',
+                      tooltip: context.l10n.copy,
                       onPressed: () => pasteContentToClipboard(controller.generatedMac),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Locally administered, unicast',
+                  context.l10n.macLocalUnicast,
                   style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ],

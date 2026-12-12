@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/previews.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +20,7 @@ class ClearTextIcon extends StatelessWidget {
           visible: controller.text.trim().isNotEmpty && hasFocus,
           child: IconButton(
             onPressed: onPressed?.call ?? controller.clear,
-            tooltip: 'Clear',
+            tooltip: context.l10n.clear,
             icon: const Icon(Icons.clear),
           ),
         );

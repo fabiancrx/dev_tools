@@ -159,7 +159,7 @@ class _ActionBar extends StatelessWidget {
     return FlexActionBar(
       children: <Widget>[
         Tooltip(
-          message: 'Paste from clipboard',
+          message: context.l10n.pasteFromClipboard,
           child: YaruOptionButton(
             onPressed: () async {
               final text = await getClipboardContent();
@@ -173,11 +173,11 @@ class _ActionBar extends StatelessWidget {
         ),
         CopyButton(showText: false, copyCallback: () => pasteContentToClipboard(controller.token)),
         Tooltip(
-          message: 'Clear',
+          message: context.l10n.clear,
           child: YaruOptionButton(onPressed: controller.clear, child: const Icon(Icons.clear_rounded)),
         ),
         Tooltip(
-          message: 'Load sample token',
+          message: context.l10n.jwtLoadSample,
           child: YaruOptionButton(onPressed: controller.populate, child: const Icon(Icons.data_object_rounded)),
         ),
         const Spacer(),
@@ -246,10 +246,11 @@ class _DecodeTab extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     if (controller.hasToken)
-                      Row(
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           _StatusBadge(controller: controller),
-                          const Spacer(),
                           if (jwt != null)
                             Tooltip(
                               message: l10n.jwtEditInEncoder,
@@ -402,11 +403,11 @@ class _ColorLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _LegendDot(color: _headerColor, label: 'Header', tooltip: 'Base64URL encoded header — algorithm & token type'),
+        _LegendDot(color: _headerColor, label: context.l10n.jwtHeader, tooltip: 'Base64URL encoded header — algorithm & token type'),
         const SizedBox(width: 16),
-        _LegendDot(color: _payloadColor, label: 'Payload', tooltip: 'Base64URL encoded payload — your claims'),
+        _LegendDot(color: _payloadColor, label: context.l10n.jwtPayload, tooltip: 'Base64URL encoded payload — your claims'),
         const SizedBox(width: 16),
-        _LegendDot(color: _signatureColor, label: 'Signature', tooltip: 'Cryptographic signature of header.payload'),
+        _LegendDot(color: _signatureColor, label: context.l10n.jwtSignature, tooltip: 'Cryptographic signature of header.payload'),
       ],
     );
   }
@@ -460,29 +461,30 @@ class _StatusBadge extends StatelessWidget {
         Icons.cancel_outlined,
         l10n.jwtInvalid,
         cs.error,
-        'Token structure is malformed or not a valid JWT',
+        context.l10n.jwtMalformedHint,
       ),
       (true, true) => (
         Icons.verified_outlined,
         l10n.jwtSignatureVerified,
         cs.success,
-        'Signature is valid — verified using the provided HMAC secret',
+        context.l10n.jwtVerifiedHint,
       ),
       (true, false) => (
         Icons.gpp_bad_outlined,
         l10n.jwtSignatureInvalid,
         cs.error,
-        'Signature check failed — the secret or token is incorrect',
+        context.l10n.jwtSignatureInvalidHint,
       ),
       (true, null) => (
         Icons.check_circle_outline,
         l10n.jwtValid,
         cs.success,
-        'Token structure is valid — enter a secret to verify the signature',
+        context.l10n.jwtEnterSecretHint,
       ),
     };
 
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Tooltip(
           message: tooltip,
@@ -710,8 +712,8 @@ class _EncodeTab extends StatelessWidget {
                         child: controller.encodedResult.isEmpty
                             ? Text(
                                 controller.secret.isEmpty
-                                    ? 'Enter a secret to generate a token'
-                                    : 'Invalid payload or header JSON',
+                                    ? context.l10n.jwtEncodeNeedsSecret
+                                    : context.l10n.jwtEncodeInvalid,
                                 style: TextStyle(color: Theme.of(context).colorScheme.outline),
                               )
                             : _ColoredToken(token: controller.encodedResult),
@@ -796,7 +798,7 @@ class _JsonEditor extends StatelessWidget {
           Text(label, style: TextStyle(color: color)),
           const Spacer(),
           Tooltip(
-            message: isValid ? 'Valid JSON' : 'Invalid JSON',
+            message: isValid ? context.l10n.jsonValid : context.l10n.jsonInvalid,
             child: Icon(
               isValid ? Icons.check_circle_outline : Icons.error_outline,
               size: 14,

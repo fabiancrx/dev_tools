@@ -400,4 +400,402 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolDockerRunComposeDescription => 'Convert a docker run command to a Docker Compose file';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsTools => 'Tools';
+
+  @override
+  String get settingsBehavior => 'Behavior';
+
+  @override
+  String get settingsKeyboard => 'Keyboard';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsCustomizeTools => 'Customize tools';
+
+  @override
+  String get settingsCustomizeToolsHint => 'Show, hide and reorder sidebar tools';
+
+  @override
+  String get settingsAutoRun => 'Process as you type';
+
+  @override
+  String get settingsAutoRunHint => 'Disable for expensive tools to use Run button instead';
+
+  @override
+  String get settingsWrapOutput => 'Wrap output';
+
+  @override
+  String get settingsWrapOutputHint => 'Wrap long lines in output fields';
+
+  @override
+  String get settingsSample => 'Show example input';
+
+  @override
+  String get settingsSampleHint => 'Fill tools with an example when they have no saved input';
+
+  @override
+  String get settingsLicenses => 'Licenses';
+
+  @override
+  String get settingsCompact => 'Compact mode';
+
+  @override
+  String get settingsCompactHint => 'Reduce spacing and density';
+
+  @override
+  String get settingsAccent => 'Accent color';
+
+  @override
+  String get settingsAccentSystem => 'System (follow OS)';
+
+  @override
+  String get settingsEditorTheme => 'Code editor theme';
+
+  @override
+  String get settingsEditorThemeHint => 'Syntax highlighting theme for code editors';
+
+  @override
+  String get settingsFollowSystem => 'Follow system';
+
+  @override
+  String get settingsShortcuts => 'Keyboard Shortcuts';
+
+  @override
+  String get shortcutPalette => 'Open palette';
+
+  @override
+  String get shortcutRun => 'Run tool';
+
+  @override
+  String get shortcutToggleWindow => 'Toggle window (global)';
+
+  @override
+  String get sidebarExpand => 'Expand sidebar';
+
+  @override
+  String get sidebarCollapse => 'Collapse sidebar';
+
+  @override
+  String get clipboardNoMatch => 'No clipboard match';
+
+  @override
+  String get paletteEmpty => 'No tools match';
+
+  @override
+  String get paletteHint => 'Search tools…';
+
+  @override
+  String get paletteHidden => 'Hidden — will be shown when opened';
+
+  @override
+  String get run => 'Run';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied!';
+
+  @override
+  String get saveOutput => 'Save output';
+
+  @override
+  String get saveToFile => 'Save to file…';
+
+  @override
+  String get wrapDisable => 'Disable line wrap';
+
+  @override
+  String get wrapEnable => 'Enable line wrap';
+
+  @override
+  String get dropFile => 'Drop file to load';
+
+  @override
+  String get pasteFromClipboard => 'Paste from clipboard';
+
+  @override
+  String get saveAsPng => 'Save as PNG';
+
+  @override
+  String get qrSaveTitle => 'Save QR Code';
+
+  @override
+  String get qrSaved => 'QR code saved';
+
+  @override
+  String get qrInput => 'Text or URL';
+
+  @override
+  String get qrEmpty => 'Enter text above to generate a QR code';
+
+  @override
+  String get qrStyle => 'Style: ';
+
+  @override
+  String get qrStyleSmooth => 'Smooth';
+
+  @override
+  String get qrStyleSquares => 'Squares';
+
+  @override
+  String get qrStyleDots => 'Dots';
+
+  @override
+  String get qrErrorCorrection => 'Error correction: ';
+
+  @override
+  String get qrErrorCorrectionHint => 'L = 7%  ·  M = 15%  ·  Q = 25%  ·  H = 30% data recovery';
+
+  @override
+  String get qrCorners => 'Corners';
+
+  @override
+  String get qrDensity => 'Density';
+
+  @override
+  String get qrFill => 'Fill: ';
+
+  @override
+  String get qrFillSolid => 'Solid';
+
+  @override
+  String get qrFillGradient => 'Gradient';
+
+  @override
+  String get wifiSsid => 'Network name (SSID)';
+
+  @override
+  String get wifiPassword => 'Password';
+
+  @override
+  String get wifiSecurity => 'Security';
+
+  @override
+  String get wifiHidden => 'Hidden network';
+
+  @override
+  String get wifiEmpty => 'Enter a network name to generate the QR code';
+
+  @override
+  String get macLookupTab => 'OUI Lookup';
+
+  @override
+  String get generate => 'Generate';
+
+  @override
+  String get macInput => 'MAC address or OUI prefix';
+
+  @override
+  String get macCopyVendor => 'Copy vendor';
+
+  @override
+  String get macFormat => 'Format';
+
+  @override
+  String get macLocalUnicast => 'Locally administered, unicast';
+
+  @override
+  String get uuidCount => 'Count';
+
+  @override
+  String get uuidCountHint => 'Number of UUIDs';
+
+  @override
+  String get timestampInput => 'Unix timestamp (seconds)';
+
+  @override
+  String get timestampDate => 'ISO 8601 date (UTC)';
+
+  @override
+  String get timestampNow => 'Now';
+
+  @override
+  String get timestampMilliseconds => 'Milliseconds';
+
+  @override
+  String get timestampRelative => 'Relative';
+
+  @override
+  String get inspectorInput => 'Text to inspect';
+
+  @override
+  String get statChars => 'Characters';
+
+  @override
+  String get statCharsNoSpaces => 'Characters (no spaces)';
+
+  @override
+  String get statWords => 'Words';
+
+  @override
+  String get statLines => 'Lines';
+
+  @override
+  String get statSentences => 'Sentences';
+
+  @override
+  String get statParagraphs => 'Paragraphs';
+
+  @override
+  String get statUniqueChars => 'Unique characters';
+
+  @override
+  String get cronInput => 'Cron expression';
+
+  @override
+  String get cronReferenceShow => 'Cron reference';
+
+  @override
+  String get cronReferenceHide => 'Hide reference';
+
+  @override
+  String get regexTestInput => 'Test input';
+
+  @override
+  String get regexPattern => 'Regular expression';
+
+  @override
+  String get regexCaseSensitive => 'Case sensitive';
+
+  @override
+  String get regexMultiline => 'Multiline';
+
+  @override
+  String get regexDotAll => 'Dot-all';
+
+  @override
+  String get regexCheatsheetShow => 'Regex cheatsheet';
+
+  @override
+  String get regexCheatsheetHide => 'Hide cheatsheet';
+
+  @override
+  String get regexEmpty => 'Enter a regular expression above';
+
+  @override
+  String get regexFixPattern => 'Fix the pattern to see matches';
+
+  @override
+  String get regexNoMatches => 'No matches';
+
+  @override
+  String get queryStringInput => 'Query string or URL';
+
+  @override
+  String get caseInput => 'Input text';
+
+  @override
+  String get caseInputHint => 'some text to convert';
+
+  @override
+  String get mimeSearch => 'Search MIME types';
+
+  @override
+  String get mimeCopy => 'Copy MIME type';
+
+  @override
+  String get httpSearch => 'Search status codes';
+
+  @override
+  String get httpSearchHint => '404, Not Found, redirect…';
+
+  @override
+  String get htmlEncodeNonAscii => 'Encode non-ASCII';
+
+  @override
+  String get hashHmacKey => 'HMAC key (optional)';
+
+  @override
+  String get urlTypeComponent => 'Component';
+
+  @override
+  String get urlTypeFull => 'Full URL';
+
+  @override
+  String get jwtLoadSample => 'Load sample token';
+
+  @override
+  String get jwtSignature => 'Signature';
+
+  @override
+  String get jwtMalformedHint => 'Token structure is malformed or not a valid JWT';
+
+  @override
+  String get jwtVerifiedHint => 'Signature is valid — verified using the provided HMAC secret';
+
+  @override
+  String get jwtSignatureInvalidHint => 'Signature check failed — the secret or token is incorrect';
+
+  @override
+  String get jwtEnterSecretHint => 'Token structure is valid — enter a secret to verify the signature';
+
+  @override
+  String get jwtEncodeNeedsSecret => 'Enter a secret to generate a token';
+
+  @override
+  String get jwtEncodeInvalid => 'Invalid payload or header JSON';
+
+  @override
+  String get jsonValid => 'Valid JSON';
+
+  @override
+  String get jsonInvalid => 'Invalid JSON';
+
+  @override
+  String get categoryEncoders => 'Encoders';
+
+  @override
+  String get categoryFormatters => 'Formatters';
+
+  @override
+  String get categoryConverters => 'Converters';
+
+  @override
+  String get categoryGenerators => 'Generators';
+
+  @override
+  String get categoryInspectors => 'Inspectors';
+
+  @override
+  String get categoryNetwork => 'Network';
+
+  @override
+  String get categoryReference => 'Reference';
+
+  @override
+  String paletteGoTo(String tool) {
+    return 'Go to $tool…';
+  }
+
+  @override
+  String clipboardOpenIn(String tool) {
+    return 'Open in $tool';
+  }
+
+  @override
+  String savedTo(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String regexMatchCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count matches', one: '1 match');
+    return '$_temp0';
+  }
+
+  @override
+  String regexMatchCountCapped(int count) {
+    return '$count matches (showing first $count)';
+  }
 }

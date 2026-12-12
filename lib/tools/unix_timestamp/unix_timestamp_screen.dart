@@ -76,7 +76,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     decoration: InputDecoration(
-                      labelText: 'Unix timestamp (seconds)',
+                      labelText: context.l10n.timestampInput,
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -92,7 +92,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                   child: FilledButton.icon(
                     onPressed: _controller.useNow,
                     icon: const Icon(Icons.access_time),
-                    label: const Text('Now'),
+                    label: Text(context.l10n.timestampNow),
                   ),
                 ),
               ],
@@ -102,7 +102,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
               controller: _dtTec,
               focusNode: _dtFocus,
               decoration: InputDecoration(
-                labelText: 'ISO 8601 date (UTC)',
+                labelText: context.l10n.timestampDate,
                 hintText: '2024-01-01T00:00:00.000Z',
                 suffixIcon: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -139,9 +139,9 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
                             const Divider(height: 16),
                             CopyableValue(label: 'RFC 7231', value: c.rfc7231),
                             const Divider(height: 16),
-                            CopyableValue(label: 'Milliseconds', value: c.milliseconds.toString()),
+                            CopyableValue(label: context.l10n.timestampMilliseconds, value: c.milliseconds.toString()),
                             const Divider(height: 16),
-                            CopyableValue(label: 'Relative', value: c.relativeDisplay),
+                            CopyableValue(label: context.l10n.timestampRelative, value: c.relativeDisplay),
                           ],
                         ),
                       ),

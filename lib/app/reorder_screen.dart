@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/app/tray.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/editor_themes.dart';
@@ -26,33 +27,33 @@ class ReorderScreen extends StatelessWidget {
           if (defaultTargetPlatform == TargetPlatform.macOS)
             IconButton(
               icon: const Icon(Icons.arrow_back),
-              tooltip: 'Back',
+              tooltip: context.l10n.back,
               onPressed: () => Navigator.of(context).pop(),
             ),
         ],
-        title: const Text('Settings'),
+        title: Text(context.l10n.settings),
       ),
       body: ListView(
         children: [
-          _SectionHeader('Appearance'),
+          _SectionHeader(context.l10n.settingsAppearance),
           _AppearanceSection(),
           const Divider(height: 1),
-          _SectionHeader('Tools'),
+          _SectionHeader(context.l10n.settingsTools),
           ListTile(
             leading: const Icon(Icons.reorder),
-            title: const Text('Customize tools'),
-            subtitle: const Text('Show, hide and reorder sidebar tools'),
+            title: Text(context.l10n.settingsCustomizeTools),
+            subtitle: Text(context.l10n.settingsCustomizeToolsHint),
             trailing: const Icon(Icons.arrow_forward_ios, size: 14),
             onTap: () => _showToolsDialog(context, notifier),
           ),
           const Divider(height: 1),
-          _SectionHeader('Behavior'),
+          _SectionHeader(context.l10n.settingsBehavior),
           ListenableBuilder(
             listenable: AppSettings.instance,
             builder: (context, _) => SwitchListTile(
               secondary: const Icon(Icons.bolt_outlined),
-              title: const Text('Process as you type'),
-              subtitle: const Text('Disable for expensive tools to use Run button instead'),
+              title: Text(context.l10n.settingsAutoRun),
+              subtitle: Text(context.l10n.settingsAutoRunHint),
               value: AppSettings.instance.autoRun,
               onChanged: AppSettings.instance.setAutoRun,
             ),
@@ -61,8 +62,8 @@ class ReorderScreen extends StatelessWidget {
             listenable: AppSettings.instance,
             builder: (context, _) => SwitchListTile(
               secondary: const Icon(Icons.wrap_text),
-              title: const Text('Wrap output'),
-              subtitle: const Text('Wrap long lines in output fields'),
+              title: Text(context.l10n.settingsWrapOutput),
+              subtitle: Text(context.l10n.settingsWrapOutputHint),
               value: AppSettings.instance.outputWrap,
               onChanged: AppSettings.instance.setOutputWrap,
             ),
@@ -71,20 +72,20 @@ class ReorderScreen extends StatelessWidget {
             listenable: AppSettings.instance,
             builder: (context, _) => SwitchListTile(
               secondary: const Icon(Icons.article_outlined),
-              title: const Text('Sample input on first open'),
-              subtitle: const Text('Pre-fill tools with an example when opened for the first time'),
+              title: Text(context.l10n.settingsSample),
+              subtitle: Text(context.l10n.settingsSampleHint),
               value: AppSettings.instance.sampleOnFirstOpen,
               onChanged: AppSettings.instance.setSampleOnFirstOpen,
             ),
           ),
           const Divider(height: 1),
-          _SectionHeader('Keyboard'),
+          _SectionHeader(context.l10n.settingsKeyboard),
           const _ShortcutsSection(),
           const Divider(height: 1),
-          _SectionHeader('About'),
+          _SectionHeader(context.l10n.settingsAbout),
           ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('Licenses'),
+            title: Text(context.l10n.settingsLicenses),
             onTap: () => showLicensePage(
               context: context,
               applicationIcon: const Padding(padding: EdgeInsets.all(8.0), child: AppLogo()),
@@ -124,7 +125,7 @@ class _ToolsDialog extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 16, 12, 12),
               child: Row(
                 children: [
-                  Expanded(child: Text('Tools', style: Theme.of(context).textTheme.titleMedium)),
+                  Expanded(child: Text(context.l10n.settingsTools, style: Theme.of(context).textTheme.titleMedium)),
                   IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.of(context).pop()),
                 ],
               ),
@@ -190,8 +191,8 @@ class _AppearanceSection extends StatelessWidget {
           children: [
             SwitchListTile(
               secondary: const Icon(Icons.compress_outlined),
-              title: const Text('Compact mode'),
-              subtitle: const Text('Reduce spacing and density'),
+              title: Text(context.l10n.settingsCompact),
+              subtitle: Text(context.l10n.settingsCompactHint),
               value: AppSettings.instance.compactMode,
               onChanged: AppSettings.instance.setCompactMode,
             ),
@@ -206,14 +207,14 @@ class _AppearanceSection extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Accent color', style: Theme.of(context).textTheme.bodyMedium),
+                        Text(context.l10n.settingsAccent, style: Theme.of(context).textTheme.bodyMedium),
                         const SizedBox(height: 10),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
                           children: [
                             _AccentSwatch(
-                              label: 'System (follow OS)',
+                              label: context.l10n.settingsAccentSystem,
                               selected: selectedName == null,
                               isSystem: true,
                               onTap: () => AppSettings.instance.setAccentVariant(null),
@@ -235,13 +236,13 @@ class _AppearanceSection extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.code),
-              title: const Text('Code editor theme'),
-              subtitle: const Text('Syntax highlighting theme for code editors'),
+              title: Text(context.l10n.settingsEditorTheme),
+              subtitle: Text(context.l10n.settingsEditorThemeHint),
               trailing: DropdownButton<String?>(
                 value: AppSettings.instance.codeEditorTheme,
                 onChanged: AppSettings.instance.setCodeEditorTheme,
                 items: [
-                  const DropdownMenuItem<String?>(value: null, child: Text('Follow system')),
+                  DropdownMenuItem<String?>(value: null, child: Text(context.l10n.settingsFollowSystem)),
                   for (final t in kEditorThemes) DropdownMenuItem<String?>(value: t.id, child: Text(t.label)),
                 ],
               ),
@@ -321,11 +322,11 @@ class _ShortcutsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExpansionTile(
       leading: const Icon(Icons.keyboard_outlined),
-      title: const Text('Keyboard Shortcuts'),
+      title: Text(context.l10n.settingsShortcuts),
       children: [
-        _row(context, 'Open palette', [PlatformKeys.palette, PlatformKeys.paletteAlt]),
-        _row(context, 'Run tool', [PlatformKeys.run]),
-        if (isTraySupported) _row(context, 'Toggle window (global)', [PlatformKeys.toggleWindow]),
+        _row(context, context.l10n.shortcutPalette, [PlatformKeys.palette, PlatformKeys.paletteAlt]),
+        _row(context, context.l10n.shortcutRun, [PlatformKeys.run]),
+        if (isTraySupported) _row(context, context.l10n.shortcutToggleWindow, [PlatformKeys.toggleWindow]),
         const SizedBox(height: 8),
       ],
     );

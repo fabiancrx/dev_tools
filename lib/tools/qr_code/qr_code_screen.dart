@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
@@ -61,12 +62,12 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
     final qrImage = _controller.qrImage;
     if (qrImage == null) return;
     final bytes = await qrImage.toImageAsBytes(size: 1024, decoration: _controller.buildDecoration());
-    if (bytes == null) return;
-    final outputFile = await FilePicker.saveFile(dialogTitle: 'Save QR Code', fileName: 'qr_code.png');
+    if (bytes == null || !mounted) return;
+    final outputFile = await FilePicker.saveFile(dialogTitle: context.l10n.qrSaveTitle, fileName: 'qr_code.png');
     if (outputFile == null) return;
     await File(outputFile).writeAsBytes(bytes.buffer.asUint8List());
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('QR code saved')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.qrSaved)));
     }
   }
 
@@ -93,7 +94,7 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
                     controller: _inputTec,
                     focusNode: _inputFocus,
                     decoration: InputDecoration(
-                      labelText: 'Text or URL',
+                      labelText: context.l10n.qrInput,
                       hintText: 'https://example.com',
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -105,7 +106,7 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
                               if (text != null) _inputTec.text = text;
                             },
                             icon: const Icon(Icons.content_paste_outlined),
-                            tooltip: 'Paste from clipboard',
+                            tooltip: context.l10n.pasteFromClipboard,
                           ),
                         ],
                       ),
@@ -119,7 +120,7 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Tooltip(
-                        message: 'Copy image to clipboard',
+                        message: context.l10n.copyImageToClipboard,
                         child: YaruOptionButton(
                           onPressed: _controller.qrImage != null ? _copyImage : null,
                           child: const Icon(Icons.copy),
@@ -127,7 +128,7 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
                       ),
                       const SizedBox(width: 8),
                       Tooltip(
-                        message: 'Save as PNG',
+                        message: context.l10n.saveAsPng,
                         child: YaruOptionButton(
                           onPressed: _controller.qrImage != null ? _saveImage : null,
                           child: const Icon(Icons.download_outlined),
@@ -150,7 +151,7 @@ class _QrCodeScreenState extends State<QrCodeScreen> {
                   builder: (_, _) {
                     final qrImage = _controller.qrImage;
                     if (qrImage == null) {
-                      return const Text('Enter text above to generate a QR code');
+                      return Text(context.l10n.qrEmpty);
                     }
                     return ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 400, maxHeight: 400),
@@ -190,13 +191,13 @@ class _StylePanel extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Style: ', style: labelStyle),
+            Text(context.l10n.qrStyle, style: labelStyle),
             SegmentedButton<QrShapeType>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: QrShapeType.smooth, label: Text('Smooth')),
-                ButtonSegment(value: QrShapeType.squares, label: Text('Squares')),
-                ButtonSegment(value: QrShapeType.dots, label: Text('Dots')),
+              segments: [
+                ButtonSegment(value: QrShapeType.smooth, label: Text(context.l10n.qrStyleSmooth)),
+                ButtonSegment(value: QrShapeType.squares, label: Text(context.l10n.qrStyleSquares)),
+                ButtonSegment(value: QrShapeType.dots, label: Text(context.l10n.qrStyleDots)),
               ],
               selected: {controller.shapeType},
               onSelectionChanged: (s) => controller.setShapeType(s.first),
@@ -205,11 +206,11 @@ class _StylePanel extends StatelessWidget {
         ),
         // Error correction
         Tooltip(
-          message: 'L = 7%  ·  M = 15%  ·  Q = 25%  ·  H = 30% data recovery',
+          message: context.l10n.qrErrorCorrectionHint,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Error correction: ', style: labelStyle),
+              Text(context.l10n.qrErrorCorrection, style: labelStyle),
               SegmentedButton<int>(
                 showSelectedIcon: false,
                 segments: const [
@@ -227,23 +228,23 @@ class _StylePanel extends StatelessWidget {
         // Rounding (smooth + squares)
         if (controller.shapeType != QrShapeType.dots)
           _LabeledSlider(
-            label: 'Corners',
+            label: context.l10n.qrCorners,
             value: controller.shapeType == QrShapeType.smooth ? controller.roundFactor : controller.rounding,
             onChanged: controller.shapeType == QrShapeType.smooth ? controller.setRoundFactor : controller.setRounding,
           ),
         // Density (squares + dots)
         if (controller.shapeType != QrShapeType.smooth)
-          _LabeledSlider(label: 'Density', value: controller.density, onChanged: controller.setDensity),
+          _LabeledSlider(label: context.l10n.qrDensity, value: controller.density, onChanged: controller.setDensity),
         // Fill type
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Fill: ', style: labelStyle),
+            Text(context.l10n.qrFill, style: labelStyle),
             SegmentedButton<QrFillType>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: QrFillType.solid, label: Text('Solid')),
-                ButtonSegment(value: QrFillType.gradient, label: Text('Gradient')),
+              segments: [
+                ButtonSegment(value: QrFillType.solid, label: Text(context.l10n.qrFillSolid)),
+                ButtonSegment(value: QrFillType.gradient, label: Text(context.l10n.qrFillGradient)),
               ],
               selected: {controller.fillType},
               onSelectionChanged: (s) => controller.setFillType(s.first),

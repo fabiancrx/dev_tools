@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/breakpoints.dart';
 import 'package:dash_tools/common/platform_keys.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +33,7 @@ class PaletteSearchPrompt extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Go to $currentToolName…',
+                    context.l10n.paletteGoTo(currentToolName),
                     style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
                     overflow: TextOverflow.ellipsis,
                   ),

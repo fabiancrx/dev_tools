@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
@@ -59,8 +60,8 @@ class _CaseConverterScreenState extends State<CaseConverterScreen> {
             controller: _inputTec,
             focusNode: _inputFocus,
             decoration: InputDecoration(
-              labelText: 'Input text',
-              hintText: 'some text to convert',
+              labelText: context.l10n.caseInput,
+              hintText: context.l10n.caseInputHint,
               suffixIcon: ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
             ),
           ),

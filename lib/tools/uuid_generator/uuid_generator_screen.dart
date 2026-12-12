@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
 import 'package:dash_tools/tools/uuid_generator/uuid_generator.dart';
 import 'package:dash_tools/tools/uuid_generator/uuid_generator_controller.dart';
@@ -45,13 +46,13 @@ class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
                   ),
                   const Spacer(),
                   Tooltip(
-                    message: 'Number of UUIDs',
+                    message: context.l10n.uuidCountHint,
                     child: SizedBox(
                       width: 80,
                       child: TextField(
                         textAlign: TextAlign.center,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Count'),
+                        decoration: InputDecoration(labelText: context.l10n.uuidCount),
                         controller: _countTec,
                         onSubmitted: (v) => _controller.setCount(int.tryParse(v) ?? 5),
                       ),
@@ -61,7 +62,7 @@ class _UuidGeneratorScreenState extends State<UuidGeneratorScreen> {
                   IconButton.filled(
                     onPressed: _controller.generate,
                     icon: const Icon(Icons.refresh),
-                    tooltip: 'Generate',
+                    tooltip: context.l10n.generate,
                   ),
                   CopyButton(copyCallback: () => pasteContentToClipboard(_controller.uuids.join('\n'))),
                 ],

@@ -173,7 +173,7 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
             pageBuilder: (context, index) => YaruDetailPage(
               appBar: YaruWindowTitleBar(
                 leading: IconButton(
-                  tooltip: _forceCollapsed ? 'Expand sidebar' : 'Collapse sidebar',
+                  tooltip: _forceCollapsed ? context.l10n.sidebarExpand : context.l10n.sidebarCollapse,
                   icon: SvgPicture.asset(
                     _forceCollapsed
                         ? 'assets/icons/sidebar-right-svgrepo-com.svg'
@@ -284,10 +284,10 @@ class _ClipboardMatchButtonState extends State<_ClipboardMatchButton>
 
         final tooltip = hasMatch
             ? [
-                'Open in ${match!.name(context)}',
+                context.l10n.clipboardOpenIn(match!.name(context)),
                 if (widget.recognizer.matchedExcerpt case final e?) '"$e"',
               ].join('\n')
-            : 'No clipboard match';
+            : context.l10n.clipboardNoMatch;
 
         return Tooltip(
           message: tooltip,

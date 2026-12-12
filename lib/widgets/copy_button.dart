@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/previews.dart';
 import 'package:flutter/material.dart';
 import 'package:yaru/widgets.dart';
@@ -26,9 +27,9 @@ class _CopyButtonState extends State<CopyButton> {
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: BoxConstraints.tightFor(width: widget.showText ? 96 : 48),
+      constraints: BoxConstraints.tightFor(width: widget.showText ? 120 : 48),
       child: Tooltip(
-        message: _copied ? 'Copied!' : 'Copy',
+        message: _copied ? context.l10n.copied : context.l10n.copy,
         child: YaruOptionButton(
           onPressed: _onTap,
           child: Padding(
@@ -37,13 +38,11 @@ class _CopyButtonState extends State<CopyButton> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Flexible(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 200),
-                    child: Icon(_copied ? Icons.check : Icons.content_copy_outlined, key: ValueKey(_copied)),
-                  ),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: Icon(_copied ? Icons.check : Icons.content_copy_outlined, key: ValueKey(_copied)),
                 ),
-                if (widget.showText) Flexible(child: Text(_copied ? 'Copied!' : 'Copy')),
+                if (widget.showText) Flexible(child: Text(_copied ? context.l10n.copied : context.l10n.copy, softWrap: false)),
               ],
             ),
           ),

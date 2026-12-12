@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
@@ -66,7 +67,7 @@ class _StringInspectorScreenState extends State<StringInspectorScreen> {
                 maxLines: null,
                 minLines: null,
                 decoration: InputDecoration(
-                  labelText: 'Text to inspect',
+                  labelText: context.l10n.inspectorInput,
                   alignLabelWithHint: true,
                   suffixIcon: ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
                 ),
@@ -94,14 +95,14 @@ class _StatsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      ('Characters', stats.charCount),
-      ('Characters (no spaces)', stats.charCountNoSpaces),
+      (context.l10n.statChars, stats.charCount),
+      (context.l10n.statCharsNoSpaces, stats.charCountNoSpaces),
       ('Bytes (UTF-8)', stats.byteCountUtf8),
-      ('Words', stats.wordCount),
-      ('Lines', stats.lineCount),
-      ('Sentences', stats.sentenceCount),
-      ('Paragraphs', stats.paragraphCount),
-      ('Unique characters', stats.uniqueCharCount),
+      (context.l10n.statWords, stats.wordCount),
+      (context.l10n.statLines, stats.lineCount),
+      (context.l10n.statSentences, stats.sentenceCount),
+      (context.l10n.statParagraphs, stats.paragraphCount),
+      (context.l10n.statUniqueChars, stats.uniqueCharCount),
     ];
 
     return GridView.builder(

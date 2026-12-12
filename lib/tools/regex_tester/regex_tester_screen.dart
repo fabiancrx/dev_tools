@@ -1,3 +1,4 @@
+import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/common/app_theme.dart';
 import 'package:dash_tools/common/tool_input_cache.dart';
@@ -101,7 +102,7 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
                       focusNode: _inputFocus,
                       textAlignVertical: TextAlignVertical.top,
                       decoration: InputDecoration(
-                        labelText: 'Test input',
+                        labelText: context.l10n.regexTestInput,
                         alignLabelWithHint: true,
                         suffixIcon: ClearTextIcon(controller: _inputTec, focusNode: _inputFocus),
                       ),
@@ -163,7 +164,7 @@ class _PatternSection extends StatelessWidget {
               controller: tec,
               style: const TextStyle(fontFamily: 'monospace'),
               decoration: InputDecoration(
-                labelText: 'Regular expression',
+                labelText: context.l10n.regexPattern,
                 hintText: r'e.g. \b\w+\b',
                 errorText: error,
                 prefixText: '/',
@@ -178,22 +179,22 @@ class _PatternSection extends StatelessWidget {
                     spacing: 6,
                     children: [
                       _FlagChip(
-                        label: 'Case sensitive',
+                        label: context.l10n.regexCaseSensitive,
                         selected: controller.caseSensitive,
                         onSelected: controller.setCaseSensitive,
                       ),
                       _FlagChip(
-                        label: 'Multiline',
+                        label: context.l10n.regexMultiline,
                         selected: controller.multiLine,
                         onSelected: controller.setMultiLine,
                       ),
-                      _FlagChip(label: 'Dot-all', selected: controller.dotAll, onSelected: controller.setDotAll),
+                      _FlagChip(label: context.l10n.regexDotAll, selected: controller.dotAll, onSelected: controller.setDotAll),
                       _FlagChip(label: 'Unicode', selected: controller.unicode, onSelected: controller.setUnicode),
                     ],
                   ),
                 ),
                 IconButton(
-                  tooltip: cheatsheetActive ? 'Hide cheatsheet' : 'Regex cheatsheet',
+                  tooltip: cheatsheetActive ? context.l10n.regexCheatsheetHide : context.l10n.regexCheatsheetShow,
                   isSelected: cheatsheetActive,
                   icon: const Icon(Icons.info_outline),
                   selectedIcon: const Icon(Icons.info),
@@ -239,28 +240,27 @@ class _MatchList extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     if (controller.pattern.isEmpty) {
-      return const Center(child: Text('Enter a regular expression above'));
+      return Center(child: Text(context.l10n.regexEmpty));
     }
     if (result.error != null) {
       return Center(
-        child: Text('Fix the pattern to see matches', style: TextStyle(color: scheme.onSurfaceVariant)),
+        child: Text(context.l10n.regexFixPattern, style: TextStyle(color: scheme.onSurfaceVariant)),
       );
     }
     if (result.matches.isEmpty) {
       return Center(
-        child: Text('No matches', style: TextStyle(color: scheme.onSurfaceVariant)),
+        child: Text(context.l10n.regexNoMatches, style: TextStyle(color: scheme.onSurfaceVariant)),
       );
     }
 
     final count = result.matches.length;
-    final suffix = result.capped ? ' (showing first $count)' : '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.gap),
           child: Text(
-            '$count match${count == 1 ? '' : 'es'}$suffix',
+            result.capped ? context.l10n.regexMatchCountCapped(count) : context.l10n.regexMatchCount(count),
             style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
           ),
         ),
