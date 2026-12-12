@@ -15,6 +15,7 @@ void main() {
 
       final robot = RegexRobot(tester);
       await robot.enterPattern('(abc');
+      await pumpUntilFound(tester, find.text('Fix the pattern to see matches'));
       await robot.verifyPatternHasError();
       await robot.verifyErrorHelperVisible();
     });
@@ -29,6 +30,7 @@ void main() {
       final robot = RegexRobot(tester);
       await robot.enterPattern(r'\d+');
       await robot.enterTestInput('abc 123 def 456');
+      await pumpUntilFound(tester, find.text('2 matches'));
       await robot.verifyPatternHasNoError();
       await robot.verifyMatchCount('2 matches');
     });
@@ -41,6 +43,7 @@ void main() {
       final robot = RegexRobot(tester);
       await robot.enterPattern(r'\d+');
       await robot.enterTestInput('hello world');
+      await pumpUntilFound(tester, find.text('No matches'));
       await robot.verifyNoMatchesVisible();
     });
   });

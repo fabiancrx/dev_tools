@@ -10,6 +10,7 @@ class RegexTesterController extends ChangeNotifier {
   String _pattern = '';
   String _input = '';
   RegexResult _result = RegexResult.empty;
+  void Function()? _stopRun;
   bool _caseSensitive = true;
   bool _multiLine = false;
   bool _dotAll = false;
@@ -17,6 +18,8 @@ class RegexTesterController extends ChangeNotifier {
 
   String get pattern => _pattern;
   String get input => _input;
+
+  /// The latest finished result; the previous one while a new run is going.
   RegexResult get result => _result;
   bool get caseSensitive => _caseSensitive;
   bool get multiLine => _multiLine;
@@ -67,14 +70,31 @@ class RegexTesterController extends ChangeNotifier {
   }
 
   void _update() {
-    _result = runRegex(
-      _pattern,
-      _input,
-      caseSensitive: _caseSensitive,
-      multiLine: _multiLine,
-      dotAll: _dotAll,
-      unicode: _unicode,
-    );
+    _stopRun?.call();
+    _stopRun = null;
+    if (_pattern.isEmpty) {
+      _result = RegexResult.empty;
+    } else {
+      _stopRun = runRegexInBackground(
+        _pattern,
+        _input,
+        caseSensitive: _caseSensitive,
+        multiLine: _multiLine,
+        dotAll: _dotAll,
+        unicode: _unicode,
+        onResult: (result) {
+          _stopRun = null;
+          _result = result;
+          notifyListeners();
+        },
+      );
+    }
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _stopRun?.call();
+    super.dispose();
   }
 }

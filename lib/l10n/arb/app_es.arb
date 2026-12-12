@@ -252,6 +252,7 @@
     "regexCheatsheetHide": "Ocultar guía rápida",
     "regexEmpty": "Escribe una expresión regular arriba",
     "regexFixPattern": "Corrige el patrón para ver coincidencias",
+    "regexTimedOut": "Detenido: este patrón tarda demasiado con este texto",
     "regexNoMatches": "Sin coincidencias",
     "queryStringInput": "Cadena de consulta o URL",
     "caseInput": "Texto de entrada",

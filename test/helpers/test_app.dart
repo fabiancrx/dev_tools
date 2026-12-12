@@ -66,6 +66,16 @@ Future<void> setUpTestEnv() async {
   await AppSettings.init();
 }
 
+/// Pumps until [finder] matches, letting work in other isolates finish: a test's
+/// fake clock doesn't wait for that.
+Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 200 && finder.evaluate().isEmpty; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.pump();
+  }
+  expect(finder, findsWidgets);
+}
+
 /// Sets the test view to a desktop-sized window to prevent layout overflows
 /// in screens with wide action bars. Call at the start of each testWidgets.
 void setUpView(WidgetTester tester) {

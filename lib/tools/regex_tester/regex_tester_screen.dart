@@ -247,6 +247,11 @@ class _MatchList extends StatelessWidget {
         child: Text(context.l10n.regexFixPattern, style: TextStyle(color: scheme.onSurfaceVariant)),
       );
     }
+    if (result.timedOut) {
+      return Center(
+        child: Text(context.l10n.regexTimedOut, style: TextStyle(color: scheme.error)),
+      );
+    }
     if (result.matches.isEmpty) {
       return Center(
         child: Text(context.l10n.regexNoMatches, style: TextStyle(color: scheme.onSurfaceVariant)),

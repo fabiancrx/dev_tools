@@ -1,7 +1,12 @@
+import 'dart:async';
+
+import 'package:dash_tools/common/app_settings.dart';
 import 'package:dash_tools/tools/regex_tester/regex_tester.dart';
+import 'package:dash_tools/tools/regex_tester/regex_tester_controller.dart';
 import 'package:dash_tools/tools/regex_tester/regex_tester_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/test_app.dart';
 
@@ -78,7 +83,59 @@ void main() {
     });
   });
 
+  // One runaway pattern used to freeze the whole app until it was killed.
+  group('RegexTesterController', () {
+    const runaway = r'(a+)+$';
+    final trap = '${'a' * 40}!';
+
+    late RegexTesterController controller;
+    setUp(() => controller = RegexTesterController());
+    tearDown(() => controller.dispose());
+
+    Future<RegexResult> resultWhere(bool Function(RegexResult) test) {
+      final done = Completer<RegexResult>();
+      controller.addListener(() {
+        if (!done.isCompleted && test(controller.result)) done.complete(controller.result);
+      });
+      return done.future.timeout(const Duration(seconds: 10));
+    }
+
+    test('a runaway pattern is stopped and reported', () async {
+      controller.setInput(trap);
+      final result = resultWhere((r) => r.timedOut);
+      controller.setPattern(runaway);
+      expect((await result).matches, isEmpty);
+    });
+
+    test('editing a runaway pattern replaces the run without waiting for it', () async {
+      var timedOut = false;
+      controller.addListener(() => timedOut |= controller.result.timedOut);
+      controller.setInput(trap);
+      controller.setPattern(runaway);
+      final result = resultWhere((r) => r.matches.isNotEmpty);
+      controller.setPattern('a+');
+      expect((await result).matches.single.full, 'a' * 40);
+      await Future<void>.delayed(const Duration(milliseconds: 2500));
+      expect(timedOut, isFalse);
+    });
+
+    test('clearing the pattern clears the matches at once', () async {
+      controller.setInput('abc');
+      final result = resultWhere((r) => r.matches.isNotEmpty);
+      controller.setPattern('b');
+      await result;
+      controller.setPattern('');
+      expect(controller.result.matches, isEmpty);
+    });
+  });
+
   group('RegexTesterScreen', () {
+    // No sample, so it can't replace what a test types.
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({'sample_on_first_open': false});
+      await AppSettings.init();
+    });
+
     Widget wrap() => testApp(const RegexTesterScreen());
 
     testWidgets('shows match count after entering pattern and input', (tester) async {
@@ -90,7 +147,7 @@ void main() {
       await tester.enterText(fields.at(1), 'hello world');
       await tester.pump();
 
-      expect(find.text('2 matches'), findsOneWidget);
+      await pumpUntilFound(tester, find.text('2 matches'));
     });
 
     testWidgets('toggling multiline chip updates matches without crashing', (tester) async {
@@ -102,17 +159,17 @@ void main() {
       await tester.enterText(fields.at(1), 'hello\nworld\nhello again');
       await tester.pump();
 
-      expect(find.text('1 match'), findsOneWidget);
+      await pumpUntilFound(tester, find.text('1 match'));
 
       await tester.tap(find.widgetWithText(FilterChip, 'Multiline'));
       await tester.pump();
 
-      expect(find.text('2 matches'), findsOneWidget);
+      await pumpUntilFound(tester, find.text('2 matches'));
 
       await tester.tap(find.widgetWithText(FilterChip, 'Multiline'));
       await tester.pump();
 
-      expect(find.text('1 match'), findsOneWidget);
+      await pumpUntilFound(tester, find.text('1 match'));
     });
 
     testWidgets('cycling all flag chips does not crash', (tester) async {
@@ -139,7 +196,7 @@ void main() {
       await tester.enterText(find.byType(TextField).at(0), r'[invalid');
       await tester.pump();
 
-      expect(find.text('Fix the pattern to see matches'), findsOneWidget);
+      await pumpUntilFound(tester, find.text('Fix the pattern to see matches'));
     });
   });
 }

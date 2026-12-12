@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:isolate';
+
 const _kMaxMatches = 500;
 
 class RegexMatchResult {
@@ -13,8 +16,9 @@ class RegexResult {
   final List<RegexMatchResult> matches;
   final String? error;
   final bool capped;
+  final bool timedOut;
 
-  const RegexResult({required this.matches, this.error, this.capped = false});
+  const RegexResult({required this.matches, this.error, this.capped = false, this.timedOut = false});
 
   static const empty = RegexResult(matches: []);
 }
@@ -45,4 +49,56 @@ RegexResult runRegex(
   } catch (e) {
     return RegexResult(matches: [], error: e is FormatException ? e.message : e.toString());
   }
+}
+
+/// Runs [runRegex] without blocking the caller, and gives up after [timeout].
+///
+/// Some patterns, like `(a+)+$`, take practically forever on some inputs, and
+/// a running match can only be stopped by killing its isolate.
+///
+/// Returns a function that stops the run; [onResult] isn't called after that.
+void Function() runRegexInBackground(
+  String pattern,
+  String input, {
+  bool caseSensitive = true,
+  bool multiLine = false,
+  bool dotAll = false,
+  bool unicode = false,
+  Duration timeout = const Duration(seconds: 2),
+  required void Function(RegexResult result) onResult,
+}) {
+  final port = ReceivePort();
+  final isolate = Isolate.spawn(_runInIsolate, (
+    port.sendPort,
+    pattern,
+    input,
+    caseSensitive: caseSensitive,
+    multiLine: multiLine,
+    dotAll: dotAll,
+    unicode: unicode,
+  ));
+  late final Timer timer;
+  void stop() {
+    timer.cancel();
+    port.close();
+    isolate.then((i) => i.kill(priority: Isolate.immediate));
+  }
+
+  timer = Timer(timeout, () {
+    stop();
+    onResult(const RegexResult(matches: [], timedOut: true));
+  });
+  port.listen((result) {
+    stop();
+    onResult(result as RegexResult);
+  });
+  return stop;
+}
+
+void _runInIsolate((SendPort, String, String, {bool caseSensitive, bool multiLine, bool dotAll, bool unicode}) args) {
+  final (port, pattern, input, :caseSensitive, :multiLine, :dotAll, :unicode) = args;
+  Isolate.exit(
+    port,
+    runRegex(pattern, input, caseSensitive: caseSensitive, multiLine: multiLine, dotAll: dotAll, unicode: unicode),
+  );
 }

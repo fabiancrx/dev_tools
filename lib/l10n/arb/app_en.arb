@@ -497,6 +497,7 @@
     "regexCheatsheetHide": "Hide cheatsheet",
     "regexEmpty": "Enter a regular expression above",
     "regexFixPattern": "Fix the pattern to see matches",
+    "regexTimedOut": "Stopped: this pattern takes too long on this text",
     "regexNoMatches": "No matches",
     "queryStringInput": "Query string or URL",
     "caseInput": "Input text",
