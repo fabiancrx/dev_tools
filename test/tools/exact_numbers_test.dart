@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:dash_tools/tools/json/json_screen_controller.dart';
 import 'package:dash_tools/tools/json_yaml/json_yaml_converter.dart';
+import 'package:dash_tools/tools/jwt/jwt.dart';
 import 'package:dash_tools/tools/jwt/jwt_controller.dart';
 import 'package:dash_tools/tools/quick_transforms.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -87,6 +89,28 @@ void main() {
       expect(controller.headerJson, contains(_id));
       controller.setAlgorithm('HS512');
       expect(controller.headerJson, allOf(contains(_id), contains('"HS512"')));
+    });
+
+    // The signing input is built here rather than by the library, so check it
+    // against the library's own token.
+    test('signs ordinary tokens exactly like the library', () {
+      const payload = '{"sub":"1","iat":1516239022}';
+      for (final alg in hmacAlgorithms) {
+        final header = {'alg': alg, 'typ': 'JWT', 'kid': 'é'};
+        for (final isBase64 in [false, true]) {
+          final expected = JWT(
+            payload,
+            header: header,
+          ).sign(SecretKey('c2VjcmV0', isBase64Encoded: isBase64), algorithm: JWTAlgorithm.fromName(alg));
+          expect(signJwt(jsonEncode(header), payload, 'c2VjcmV0', isBase64Secret: isBase64), expected);
+        }
+      }
+    });
+
+    test('a token with large numbers verifies', () {
+      final token = signJwt('{"alg":"HS256","kid":$_id}', '{"id":$_id}', 'secret');
+      expect(verifyJwtSignature(token, 'secret'), isTrue);
+      expect(verifyJwtSignature(token, 'other'), isFalse);
     });
 
     test('signing keeps header and payload numbers exactly', () {
