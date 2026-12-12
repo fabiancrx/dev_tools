@@ -8,7 +8,10 @@ import 'package:yaru/yaru.dart';
 
 class HexTextScreen extends StatefulWidget {
   @Preview(name: 'Hex/Text Converter', group: 'Tools', size: Size(900, 600))
-  const HexTextScreen({super.key});
+  const HexTextScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<HexTextScreen> createState() => _HexTextScreenState();
@@ -24,6 +27,7 @@ class _HexTextScreenState extends State<HexTextScreen> {
     super.initState();
     _inputTec.addListener(() => _controller.setInput(_inputTec.text));
     _controller.addListener(() => _outputTec.text = _controller.output);
+    if (widget.initialInput case final input?) _inputTec.text = input;
   }
 
   @override

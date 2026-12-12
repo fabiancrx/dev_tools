@@ -31,6 +31,9 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
   bool _isMovingDown = true;
   bool _forceCollapsed = false;
 
+  /// The tool opened from the clipboard and the text it was opened with.
+  ({String toolId, String input})? _openedWith;
+
   @override
   void initState() {
     super.initState();
@@ -82,13 +85,18 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
     );
   }
 
-  Future<void> _navigateTo(String toolId) async {
+  Future<void> _navigateTo(String toolId, {String? input}) async {
     if (widget.toolOrder.isHidden(toolId)) {
       await widget.toolOrder.unhide(toolId);
     }
     if (!mounted) return;
     final idx = widget.toolOrder.visibleTools.indexWhere((t) => t.id == toolId);
-    if (idx >= 0) setState(() => selectedIndex = idx);
+    if (idx >= 0) {
+      setState(() {
+        selectedIndex = idx;
+        _openedWith = input == null ? null : (toolId: toolId, input: input);
+      });
+    }
     if (widget.clipboardRecognizer.match?.id == toolId) {
       widget.clipboardRecognizer.clearMatch();
     }
@@ -146,6 +154,7 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
               setState(() {
                 _isMovingDown = value > selectedIndex;
                 selectedIndex = value;
+                _openedWith = null;
               });
               if (widget.clipboardRecognizer.match?.id == toolId) {
                 widget.clipboardRecognizer.clearMatch();
@@ -185,7 +194,7 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
                     children: [
                       _ClipboardMatchButton(
                         recognizer: widget.clipboardRecognizer,
-                        onNavigate: _navigateTo,
+                        onNavigate: (id) => _navigateTo(id, input: widget.clipboardRecognizer.matchedText),
                         currentToolId: tools[index].id,
                       ),
                       const SizedBox(width: 8),
@@ -199,7 +208,10 @@ class _AdaptiveNavigationPaneState extends State<AdaptiveNavigationPane> {
                   ),
                 ),
               ),
-              body: tools[index].builder(context),
+              body: switch ((tools[index].openWith, _openedWith)) {
+                (final openWith?, (:final toolId, :final input)) when toolId == tools[index].id => openWith(input),
+                _ => tools[index].builder(context),
+              },
             ),
           ),
         );

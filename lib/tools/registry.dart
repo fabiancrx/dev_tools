@@ -60,6 +60,10 @@ class ToolDescriptor {
   final List<String> aliases;
   final ClipboardDetector? detector;
 
+  /// Builds the tool already loaded with text its [detector] matched. Null for
+  /// tools that take no input.
+  final Widget Function(String input)? openWith;
+
   /// Optional one-shot transform for tray Quick Actions. If null, the tool
   /// has no obvious "do the default thing" behavior (e.g. needs a config choice).
   final QuickTransform? quickTransform;
@@ -73,6 +77,7 @@ class ToolDescriptor {
     required this.builder,
     this.aliases = const [],
     this.detector,
+    this.openWith,
     this.quickTransform,
   });
 }
@@ -85,6 +90,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.encoders,
     icon: Icons.compare_arrows,
     builder: (ctx) => const Base64ConverterScreen(),
+    openWith: (input) => Base64ConverterScreen(initialInput: input),
     aliases: ['b64', 'encode', 'decode'],
     detector: const _Base64TextDetector(),
     quickTransform: base64Quick,
@@ -96,6 +102,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.formatters,
     icon: Icons.data_object,
     builder: (ctx) => const JsonFormatterScreen(key: ValueKey('json_formatter')),
+    openWith: (input) => JsonFormatterScreen(key: const ValueKey('json_formatter'), initialInput: input),
     aliases: ['json', 'prettify', 'minify', 'format'],
     detector: const _JsonDetector(matchConfidence: 0.6),
     quickTransform: jsonFormatQuick,
@@ -128,6 +135,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.converters,
     icon: Icons.compare_arrows,
     builder: (ctx) => const HexTextScreen(),
+    openWith: (input) => HexTextScreen(initialInput: input),
     aliases: ['hex', 'ascii', 'text'],
     detector: const _HexAsciiDetector(),
     quickTransform: hexAsciiQuick,
@@ -149,6 +157,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.inspectors,
     icon: Icons.security_outlined,
     builder: (ctx) => const JwtScreen(),
+    openWith: (input) => JwtScreen(initialInput: input),
     aliases: ['jwt', 'token', 'bearer'],
     detector: const _JwtDetector(),
     quickTransform: jwtQuick,
@@ -161,6 +170,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.encoders,
     icon: Icons.link,
     builder: (_) => const UrlEncoderScreen(),
+    openWith: (input) => UrlEncoderScreen(initialInput: input),
     aliases: ['url', 'encode', 'decode', 'percent', 'uri'],
     detector: const _UrlEncodedDetector(),
     quickTransform: urlQuick,
@@ -172,6 +182,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.converters,
     icon: Icons.schedule,
     builder: (_) => const UnixTimestampScreen(),
+    openWith: (input) => UnixTimestampScreen(initialInput: input),
     aliases: ['timestamp', 'epoch', 'date', 'time', 'iso'],
     detector: const _UnixTimestampDetector(),
   ),
@@ -182,6 +193,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.converters,
     icon: Icons.question_mark,
     builder: (_) => const QueryStringScreen(),
+    openWith: (input) => QueryStringScreen(initialInput: input),
     aliases: ['query', 'params', 'url params', 'qs'],
     detector: const _QueryStringDetector(),
   ),
@@ -242,6 +254,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.generators,
     icon: Icons.repeat,
     builder: (_) => const CronExpressionScreen(),
+    openWith: (input) => CronExpressionScreen(initialInput: input),
     aliases: ['cron', 'schedule', 'crontab'],
     detector: const _CronDetector(),
   ),
@@ -262,6 +275,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.formatters,
     icon: Icons.code,
     builder: (_) => const XmlFormatterScreen(),
+    openWith: (input) => XmlFormatterScreen(initialInput: input),
     aliases: ['xml', 'prettify', 'format', 'minify'],
     detector: const _XmlDetector(),
   ),
@@ -272,6 +286,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.formatters,
     icon: Icons.article_outlined,
     builder: (_) => const YamlFormatterScreen(),
+    openWith: (input) => YamlFormatterScreen(initialInput: input),
     aliases: ['yaml', 'yml', 'format'],
     detector: const _YamlDetector(),
   ),
@@ -312,6 +327,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.encoders,
     icon: Icons.code,
     builder: (_) => const HtmlEntityScreen(),
+    openWith: (input) => HtmlEntityScreen(initialInput: input),
     aliases: ['html', 'entity', 'encode', 'decode', 'escape', '&amp;', '&lt;'],
     detector: const _HtmlEntityDetector(),
     quickTransform: htmlEntityQuick,
@@ -323,6 +339,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.inspectors,
     icon: Icons.search,
     builder: (_) => const RegexTesterScreen(),
+    openWith: (input) => RegexTesterScreen(initialInput: input),
     aliases: ['regex', 'regexp', 'pattern', 'match', 'test'],
     detector: const _RegexDetector(),
   ),
@@ -343,6 +360,7 @@ final List<ToolDescriptor> toolRegistry = [
     category: ToolCategory.converters,
     icon: Icons.dock_outlined,
     builder: (_) => const DockerRunToComposeScreen(),
+    openWith: (input) => DockerRunToComposeScreen(initialInput: input),
     aliases: ['docker', 'compose', 'container', 'docker run', 'docker-compose'],
     detector: const _DockerRunDetector(),
   ),

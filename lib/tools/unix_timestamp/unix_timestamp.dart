@@ -31,6 +31,13 @@ class TimestampConversion {
   });
 }
 
+/// Converts a millisecond timestamp to seconds; anything else is unchanged.
+/// Values past the year 2100 in seconds are taken to be milliseconds.
+String normalizeToSeconds(String timestamp) {
+  final n = int.tryParse(timestamp);
+  return n != null && n > 4102444800 ? '${n ~/ 1000}' : timestamp;
+}
+
 TimestampConversion fromSeconds(int seconds) {
   final dt = DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
   return _build(dt, seconds * 1000);

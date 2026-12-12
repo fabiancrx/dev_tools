@@ -16,7 +16,10 @@ import 'package:re_highlight/languages/yaml.dart';
 const _kCacheKey = 'docker_run_compose';
 
 class DockerRunToComposeScreen extends StatefulWidget {
-  const DockerRunToComposeScreen({super.key});
+  const DockerRunToComposeScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<DockerRunToComposeScreen> createState() => _DockerRunToComposeScreenState();
@@ -39,7 +42,9 @@ class _DockerRunToComposeScreenState extends State<DockerRunToComposeScreen> {
     });
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _inputController.text = input;
+      } else if (v != null && v.isNotEmpty) {
         _inputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _inputController.text = _cache.prefill(dockerRunSample.trim());

@@ -10,7 +10,10 @@ const _kCacheKeyPattern = 'regex_pattern';
 const _kCacheKeyInput = 'regex_input';
 
 class RegexTesterScreen extends StatefulWidget {
-  const RegexTesterScreen({super.key});
+  const RegexTesterScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<RegexTesterScreen> createState() => _RegexTesterScreenState();
@@ -41,7 +44,10 @@ class _RegexTesterScreenState extends State<RegexTesterScreen> {
     });
     ToolInputCache.load(_kCacheKeyPattern).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _controller.openLiteral(input);
+        _patternTec.text = _controller.pattern;
+      } else if (v != null && v.isNotEmpty) {
         _patternTec.text = _patternCache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _patternTec.text = _patternCache.prefill(RegexTesterController.samplePattern);

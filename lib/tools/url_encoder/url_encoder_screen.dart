@@ -12,7 +12,10 @@ import 'package:yaru/widgets.dart';
 const _kCacheKey = 'url_encoder';
 
 class UrlEncoderScreen extends StatefulWidget {
-  const UrlEncoderScreen({super.key});
+  const UrlEncoderScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<UrlEncoderScreen> createState() => _UrlEncoderScreenState();
@@ -35,7 +38,10 @@ class _UrlEncoderScreenState extends State<UrlEncoderScreen> {
     });
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _controller.setMode(UrlEncodeMode.decode);
+        _inputTec.text = input;
+      } else if (v != null && v.isNotEmpty) {
         _inputTec.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _inputTec.text = _cache.prefill(UrlEncoderController.sample);

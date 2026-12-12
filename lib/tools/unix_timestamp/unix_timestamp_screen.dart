@@ -1,5 +1,6 @@
 import 'package:dash_tools/l10n/l10n.dart';
 import 'package:dash_tools/tools/clipboard_service.dart';
+import 'package:dash_tools/tools/unix_timestamp/unix_timestamp.dart';
 import 'package:dash_tools/tools/unix_timestamp/unix_timestamp_controller.dart';
 import 'package:dash_tools/widgets/clear_text.dart';
 import 'package:dash_tools/widgets/copy_button.dart';
@@ -9,7 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class UnixTimestampScreen extends StatefulWidget {
-  const UnixTimestampScreen({super.key});
+  const UnixTimestampScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<UnixTimestampScreen> createState() => _UnixTimestampScreenState();
@@ -33,6 +37,7 @@ class _UnixTimestampScreenState extends State<UnixTimestampScreen> {
     });
     _controller.addListener(_syncFromController);
     _syncFromController();
+    if (widget.initialInput case final input?) _controller.setTimestamp(normalizeToSeconds(input));
   }
 
   void _syncFromController() {

@@ -9,7 +9,10 @@ import 'package:yaru/yaru.dart';
 const _kCacheKey = 'html_entity';
 
 class HtmlEntityScreen extends StatefulWidget {
-  const HtmlEntityScreen({super.key});
+  const HtmlEntityScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<HtmlEntityScreen> createState() => _HtmlEntityScreenState();
@@ -29,7 +32,12 @@ class _HtmlEntityScreenState extends State<HtmlEntityScreen> {
     _controller.addListener(() => _outputTec.text = _controller.output);
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) _inputTec.text = _cache.prefill(v);
+      if (widget.initialInput case final input?) {
+        _controller.setMode(HtmlEntityMode.decode);
+        _inputTec.text = input;
+      } else if (v != null && v.isNotEmpty) {
+        _inputTec.text = _cache.prefill(v);
+      }
     });
   }
 

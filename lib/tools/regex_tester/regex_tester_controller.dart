@@ -28,6 +28,19 @@ class RegexTesterController extends ChangeNotifier {
     _update();
   }
 
+  /// Loads a `/pattern/flags` literal. Flags Dart has no equivalent for, like
+  /// `g`, are ignored. Anything else is taken as a bare pattern.
+  void openLiteral(String literal) {
+    final match = RegExp(r'^/(.+)/([a-z]*)$').firstMatch(literal);
+    final flags = match?[2] ?? '';
+    _pattern = match?[1] ?? literal;
+    _caseSensitive = !flags.contains('i');
+    _multiLine = flags.contains('m');
+    _dotAll = flags.contains('s');
+    _unicode = flags.contains('u');
+    _update();
+  }
+
   void setInput(String v) {
     _input = v;
     _update();

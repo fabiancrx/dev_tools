@@ -16,7 +16,10 @@ import 'json_screen_controller.dart';
 const _kCacheKey = 'json_formatter';
 
 class JsonFormatterScreen extends StatefulWidget {
-  const JsonFormatterScreen({super.key});
+  const JsonFormatterScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<JsonFormatterScreen> createState() => _JsonFormatterScreenState();
@@ -42,7 +45,12 @@ class _JsonFormatterScreenState extends State<JsonFormatterScreen> {
     AppSettings.instance.addListener(_onSettingsChanged);
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _outputController.text = switch (_controller.process(input)) {
+          JsonFormatSuccess(:final output) => output,
+          JsonFormatError() => input,
+        };
+      } else if (v != null && v.isNotEmpty) {
         _outputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _populate();

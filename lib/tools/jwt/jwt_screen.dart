@@ -56,7 +56,10 @@ class _JwtTokenController extends TextEditingController {
 // ── Screen ────────────────────────────────────────────────────────────────────
 
 class JwtScreen extends StatefulWidget {
-  const JwtScreen({super.key});
+  const JwtScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<JwtScreen> createState() => _JwtScreenState();
@@ -94,6 +97,11 @@ class _JwtScreenState extends State<JwtScreen> with SingleTickerProviderStateMix
       if (_headerTec.text != _controller.headerJson) _headerTec.text = _controller.headerJson;
       if (_payloadTec.text != _controller.payloadJson) _payloadTec.text = _controller.payloadJson;
     });
+    if (widget.initialInput case final input?) {
+      // Drop the sample's secret, or the token would show as wrongly signed.
+      _controller.setSecret('');
+      _controller.setToken(input);
+    }
   }
 
   @override

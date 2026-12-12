@@ -11,6 +11,9 @@ class ClipboardRecognizer extends ChangeNotifier {
 
   ToolDescriptor? get match => _match;
 
+  /// The full clipboard text that produced the current [match].
+  String? get matchedText => _match == null ? null : _lastChecked?.trim();
+
   /// The clipboard text that produced the current [match], truncated to 60 chars.
   String? get matchedExcerpt {
     final t = _lastChecked;

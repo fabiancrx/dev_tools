@@ -75,7 +75,7 @@ lib/
 └── l10n/           — ARB files and generated localizations
 ```
 
-**Clipboard detection** — on app focus, `ClipboardRecognizer` runs all registered `ClipboardDetector`s against the clipboard and surfaces a `MaterialBanner` routing to the best-matching tool.
+**Clipboard detection** — on app focus, `ClipboardRecognizer` runs all registered `ClipboardDetector`s against the clipboard and lights up the bolt button in the title bar. Clicking it opens the best-matching tool loaded with the clipboard text (`ToolDescriptor.openWith`).
 
 **⌘K palette** — each tool registers aliases used by the command palette for fuzzy search.
 

@@ -13,7 +13,10 @@ const _kCacheKey = 'base64';
 
 class Base64ConverterScreen extends StatefulWidget {
   @Preview(name: 'Base64 Converter', group: 'Tools', size: Size(900, 700))
-  const Base64ConverterScreen({super.key});
+  const Base64ConverterScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<Base64ConverterScreen> createState() => _Base64ConverterScreenState();
@@ -32,7 +35,10 @@ class _Base64ConverterScreenState extends State<Base64ConverterScreen> {
     _controller.addListener(() => _outputTec.text = _controller.output);
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _controller.setMode(Base64ConverterMode.decode);
+        _inputTec.text = input;
+      } else if (v != null && v.isNotEmpty) {
         _inputTec.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _inputTec.text = _cache.prefill(Base64Controller.sample);

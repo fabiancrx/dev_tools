@@ -9,7 +9,10 @@ import 'package:flutter/material.dart';
 const _kCacheKey = 'query_string';
 
 class QueryStringScreen extends StatefulWidget {
-  const QueryStringScreen({super.key});
+  const QueryStringScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<QueryStringScreen> createState() => _QueryStringScreenState();
@@ -32,7 +35,9 @@ class _QueryStringScreenState extends State<QueryStringScreen> {
     });
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _inputTec.text = input;
+      } else if (v != null && v.isNotEmpty) {
         _inputTec.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _inputTec.text = _cache.prefill(QueryStringController.sample);

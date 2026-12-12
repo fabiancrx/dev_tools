@@ -20,7 +20,10 @@ const _kFieldColors = [
 const _kFieldLabels = ['min', 'hour', 'day', 'mon', 'wkd'];
 
 class CronExpressionScreen extends StatefulWidget {
-  const CronExpressionScreen({super.key});
+  const CronExpressionScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<CronExpressionScreen> createState() => _CronExpressionScreenState();
@@ -39,7 +42,9 @@ class _CronExpressionScreenState extends State<CronExpressionScreen> {
     _inputTec.addListener(_onInput);
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _inputTec.text = input;
+      } else if (v != null && v.isNotEmpty) {
         _inputTec.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _inputTec.text = _cache.prefill(CronExpressionController.sample);

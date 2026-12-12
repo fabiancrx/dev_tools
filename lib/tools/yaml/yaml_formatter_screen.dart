@@ -16,7 +16,10 @@ import 'package:re_highlight/languages/yaml.dart';
 const _kCacheKey = 'yaml_formatter';
 
 class YamlFormatterScreen extends StatefulWidget {
-  const YamlFormatterScreen({super.key});
+  const YamlFormatterScreen({super.key, this.initialInput});
+
+  /// Text to open with instead of the saved input or the sample.
+  final String? initialInput;
 
   @override
   State<YamlFormatterScreen> createState() => _YamlFormatterScreenState();
@@ -39,7 +42,9 @@ class _YamlFormatterScreenState extends State<YamlFormatterScreen> {
     });
     ToolInputCache.load(_kCacheKey).then((v) {
       if (!mounted) return;
-      if (v != null && v.isNotEmpty) {
+      if (widget.initialInput case final input?) {
+        _inputController.text = input;
+      } else if (v != null && v.isNotEmpty) {
         _inputController.text = _cache.prefill(v);
       } else if (AppSettings.instance.sampleOnFirstOpen) {
         _inputController.text = _cache.prefill(kSampleYaml);
