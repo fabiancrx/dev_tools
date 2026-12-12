@@ -1436,11 +1436,23 @@ abstract class AppLocalizations {
   /// **'Fix the pattern to see matches'**
   String get regexFixPattern;
 
-  /// No description provided for @regexTimedOut.
+  /// No description provided for @regexSlow.
   ///
   /// In en, this message translates to:
-  /// **'Stopped: this pattern takes too long on this text'**
-  String get regexTimedOut;
+  /// **'This pattern is taking a long time…'**
+  String get regexSlow;
+
+  /// No description provided for @regexStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get regexStop;
+
+  /// No description provided for @regexStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Edit the pattern or text to try again'**
+  String get regexStopped;
 
   /// No description provided for @regexNoMatches.
   ///

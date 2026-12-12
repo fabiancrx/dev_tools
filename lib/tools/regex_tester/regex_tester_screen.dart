@@ -242,14 +242,31 @@ class _MatchList extends StatelessWidget {
     if (controller.pattern.isEmpty) {
       return Center(child: Text(context.l10n.regexEmpty));
     }
+    if (controller.isSlow) {
+      return Center(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+            const SizedBox(width: 12),
+            Flexible(child: Text(context.l10n.regexSlow)),
+            IconButton(
+              icon: const Icon(Icons.stop_circle_outlined),
+              tooltip: context.l10n.regexStop,
+              onPressed: controller.stop,
+            ),
+          ],
+        ),
+      );
+    }
     if (result.error != null) {
       return Center(
         child: Text(context.l10n.regexFixPattern, style: TextStyle(color: scheme.onSurfaceVariant)),
       );
     }
-    if (result.timedOut) {
+    if (result.stopped) {
       return Center(
-        child: Text(context.l10n.regexTimedOut, style: TextStyle(color: scheme.error)),
+        child: Text(context.l10n.regexStopped, style: TextStyle(color: scheme.onSurfaceVariant)),
       );
     }
     if (result.matches.isEmpty) {

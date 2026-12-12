@@ -100,23 +100,30 @@ void main() {
       return done.future.timeout(const Duration(seconds: 10));
     }
 
-    test('a runaway pattern is stopped and reported', () async {
+    test('a slow run can be stopped, and does not stop by itself', () async {
       controller.setInput(trap);
-      final result = resultWhere((r) => r.timedOut);
       controller.setPattern(runaway);
-      expect((await result).matches, isEmpty);
+      expect(controller.isSlow, isFalse);
+
+      await Future<void>.delayed(const Duration(seconds: 3));
+      expect(controller.isSlow, isTrue);
+      expect(controller.result.stopped, isFalse);
+
+      controller.stop();
+      expect(controller.isSlow, isFalse);
+      expect(controller.result.stopped, isTrue);
     });
 
-    test('editing a runaway pattern replaces the run without waiting for it', () async {
-      var timedOut = false;
-      controller.addListener(() => timedOut |= controller.result.timedOut);
+    test('editing a slow pattern replaces the run', () async {
       controller.setInput(trap);
       controller.setPattern(runaway);
+      await Future<void>.delayed(const Duration(milliseconds: 2500));
+      expect(controller.isSlow, isTrue);
+
       final result = resultWhere((r) => r.matches.isNotEmpty);
       controller.setPattern('a+');
+      expect(controller.isSlow, isFalse);
       expect((await result).matches.single.full, 'a' * 40);
-      await Future<void>.delayed(const Duration(milliseconds: 2500));
-      expect(timedOut, isFalse);
     });
 
     test('clearing the pattern clears the matches at once', () async {
@@ -188,6 +195,20 @@ void main() {
       }
 
       expect(find.byType(RegexTesterScreen), findsOneWidget);
+    });
+
+    testWidgets('a slow pattern offers a stop button', (tester) async {
+      await tester.pumpWidget(wrap());
+      await tester.enterText(find.byType(TextField).at(1), '${'a' * 40}!');
+      await tester.enterText(find.byType(TextField).at(0), r'(a+)+$');
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byTooltip('Stop'), findsNothing);
+
+      await tester.pump(const Duration(seconds: 2));
+      await tester.tap(find.byTooltip('Stop'));
+      await tester.pump();
+      expect(find.byTooltip('Stop'), findsNothing);
+      expect(find.textContaining('Stopped'), findsOneWidget);
     });
 
     testWidgets('invalid pattern shows error state', (tester) async {

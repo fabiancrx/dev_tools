@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:isolate';
 
 const _kMaxMatches = 500;
@@ -16,9 +15,11 @@ class RegexResult {
   final List<RegexMatchResult> matches;
   final String? error;
   final bool capped;
-  final bool timedOut;
 
-  const RegexResult({required this.matches, this.error, this.capped = false, this.timedOut = false});
+  /// Whether the user stopped the run before it finished.
+  final bool stopped;
+
+  const RegexResult({required this.matches, this.error, this.capped = false, this.stopped = false});
 
   static const empty = RegexResult(matches: []);
 }
@@ -51,7 +52,7 @@ RegexResult runRegex(
   }
 }
 
-/// Runs [runRegex] without blocking the caller, and gives up after [timeout].
+/// Runs [runRegex] without blocking the caller.
 ///
 /// Some patterns, like `(a+)+$`, take practically forever on some inputs, and
 /// a running match can only be stopped by killing its isolate.
@@ -64,7 +65,6 @@ void Function() runRegexInBackground(
   bool multiLine = false,
   bool dotAll = false,
   bool unicode = false,
-  Duration timeout = const Duration(seconds: 2),
   required void Function(RegexResult result) onResult,
 }) {
   final port = ReceivePort();
@@ -77,17 +77,11 @@ void Function() runRegexInBackground(
     dotAll: dotAll,
     unicode: unicode,
   ));
-  late final Timer timer;
   void stop() {
-    timer.cancel();
     port.close();
     isolate.then((i) => i.kill(priority: Isolate.immediate));
   }
 
-  timer = Timer(timeout, () {
-    stop();
-    onResult(const RegexResult(matches: [], timedOut: true));
-  });
   port.listen((result) {
     stop();
     onResult(result as RegexResult);

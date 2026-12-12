@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dash_tools/tools/regex_tester/regex_tester.dart';
 import 'package:flutter/foundation.dart';
 
@@ -11,6 +13,8 @@ class RegexTesterController extends ChangeNotifier {
   String _input = '';
   RegexResult _result = RegexResult.empty;
   void Function()? _stopRun;
+  Timer? _slowTimer;
+  bool _isSlow = false;
   bool _caseSensitive = true;
   bool _multiLine = false;
   bool _dotAll = false;
@@ -21,6 +25,9 @@ class RegexTesterController extends ChangeNotifier {
 
   /// The latest finished result; the previous one while a new run is going.
   RegexResult get result => _result;
+
+  /// Whether the current run has taken long enough to offer stopping it.
+  bool get isSlow => _isSlow;
   bool get caseSensitive => _caseSensitive;
   bool get multiLine => _multiLine;
   bool get dotAll => _dotAll;
@@ -70,8 +77,7 @@ class RegexTesterController extends ChangeNotifier {
   }
 
   void _update() {
-    _stopRun?.call();
-    _stopRun = null;
+    _endRun();
     if (_pattern.isEmpty) {
       _result = RegexResult.empty;
     } else {
@@ -83,18 +89,37 @@ class RegexTesterController extends ChangeNotifier {
         dotAll: _dotAll,
         unicode: _unicode,
         onResult: (result) {
-          _stopRun = null;
+          _endRun();
           _result = result;
           notifyListeners();
         },
       );
+      _slowTimer = Timer(const Duration(seconds: 2), () {
+        _isSlow = true;
+        notifyListeners();
+      });
     }
     notifyListeners();
   }
 
+  /// Stops the current run. Some patterns would otherwise never finish.
+  void stop() {
+    if (_stopRun == null) return;
+    _endRun();
+    _result = const RegexResult(matches: [], stopped: true);
+    notifyListeners();
+  }
+
+  void _endRun() {
+    _stopRun?.call();
+    _stopRun = null;
+    _slowTimer?.cancel();
+    _isSlow = false;
+  }
+
   @override
   void dispose() {
-    _stopRun?.call();
+    _endRun();
     super.dispose();
   }
 }

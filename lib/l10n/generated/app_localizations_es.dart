@@ -697,7 +697,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get regexFixPattern => 'Corrige el patrón para ver coincidencias';
 
   @override
-  String get regexTimedOut => 'Detenido: este patrón tarda demasiado con este texto';
+  String get regexSlow => 'Este patrón está tardando mucho…';
+
+  @override
+  String get regexStop => 'Detener';
+
+  @override
+  String get regexStopped => 'Detenido. Edita el patrón o el texto para volver a intentarlo';
 
   @override
   String get regexNoMatches => 'Sin coincidencias';

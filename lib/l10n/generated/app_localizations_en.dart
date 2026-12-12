@@ -697,7 +697,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get regexFixPattern => 'Fix the pattern to see matches';
 
   @override
-  String get regexTimedOut => 'Stopped: this pattern takes too long on this text';
+  String get regexSlow => 'This pattern is taking a long time…';
+
+  @override
+  String get regexStop => 'Stop';
+
+  @override
+  String get regexStopped => 'Stopped. Edit the pattern or text to try again';
 
   @override
   String get regexNoMatches => 'No matches';
